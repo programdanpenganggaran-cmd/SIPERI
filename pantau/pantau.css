@@ -152,6 +152,7 @@ button svg, a svg, .tab-icon svg, .cari svg { width: 18px; height: 18px; fill: n
 #petaID path[data-wakil="1"], #petaProv path[data-wakil="1"] { stroke: var(--map-stroke); stroke-dasharray: 2 1.6; }
 #petaID path:hover, #petaProv path:hover { stroke: var(--map-hover); stroke-width: 1.4px; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.legend-isi { display: contents; }
 .sw { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; vertical-align: -2px; }
 .sw-kosong { background: var(--map-empty); box-shadow: inset 0 0 0 1px var(--line); }
 .legend-bantu { margin-left: auto; }

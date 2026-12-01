@@ -20,24 +20,35 @@ function pctT(r,p){ return p>0 ? (r/p*100).toFixed(2).replace('.',',')+'%' : '�
 function pctN(r,p){ return p>0 ? r/p*100 : null; }
 /* Skala BERBATAS TETAP: kalau dinamis, satu wilayah >100% merusak gradasi peta.
    Palet divergen oranye -> biru: tetap terbaca oleh penderita buta warna merah-hijau,
-   dan urutannya monoton (makin biru makin tinggi realisasinya). */
+   dan urutannya monoton (makin biru makin tinggi realisasinya).
+   Kelas 60–100% dipecah tiga (Desember 2026): di akhir tahun hampir semua kantah
+   berada di 80–95%, sehingga satu kelas 60–100% membuat peta seragam biru.
+   b = batas atas kelas (eksklusif), kecuali kelas 90–100% yang memuat 100% tepat. */
 var SKALA = [
   {b:30,  isi:'#c8553d', teks:'#a8402b', gelap:'#ff9e86', t:'<30%'},
-  {b:45,  isi:'#f0a868', teks:'#97561b', gelap:'#ffc48d', t:'30–45%'},
-  {b:60,  isi:'#b7d2ef', teks:'#3d6fa6', gelap:'#aacdf4', t:'45–60%'},
-  {b:100, isi:'#3f7fcf', teks:'#1f5aa5', gelap:'#84b7f2', t:'60–100%'},
-  {b:Infinity, isi:'#163a6b', teks:'#163a6b', gelap:'#c9dcf7', t:'>100%'}
+  {b:45,  isi:'#ec9a5b', teks:'#94501a', gelap:'#ffb57a', t:'30–45%'},
+  {b:60,  isi:'#f6d3ac', teks:'#86560f', gelap:'#f5cf9f', t:'45–60%'},
+  {b:80,  isi:'#b9d3f0', teks:'#3d6fa6', gelap:'#b4d2f5', t:'60–80%'},
+  {b:90,  isi:'#6c9fdf', teks:'#2a5ea6', gelap:'#8fbaf0', t:'80–90%'},
+  {b:100, isi:'#2d63b3', teks:'#1f4f96', gelap:'#6ea6ec', t:'90–100%'},
+  {b:Infinity, isi:'#13294f', teks:'#13294f', gelap:'#c9dcf7', t:'>100%'}
 ];
 var KOSONG = {isi:'#e3e8ee', teks:'#6b7a8c', gelap:'#9fb1c6', t:'tanpa data'};
+var LEBIH = SKALA.length-1;
 function kelas(pc){ if(pc===null) return KOSONG;
-  if(pc>100) return SKALA[4]; if(pc<30) return SKALA[0];
-  if(pc<45) return SKALA[1]; if(pc<60) return SKALA[2]; return SKALA[3]; }
+  if(pc>100) return SKALA[LEBIH];
+  for(var i=0;i<LEBIH-1;i++) if(pc<SKALA[i].b) return SKALA[i];
+  return SKALA[LEBIH-1]; }
+/* Legenda di halaman dibangun dari SKALA agar selalu sama dengan warna peta. */
+function isiLegenda(){ var w=el('legendaIsi'); if(!w) return;
+  w.innerHTML=SKALA.map(function(s){ return '<span><i class="sw" style="background:'+s.isi+'"></i>'+s.t.replace('<','&lt;').replace('>','&gt;')+'</span>'; }).join('')+
+    '<span><i class="sw sw-kosong"></i>tanpa data</span>'; }
 function warnaHex(pc){ return kelas(pc).isi; }
 /* Warna teks di layar (ikut tema terang/gelap) dan di kertas laporan (selalu terang). */
 function warnaTeks(pc){ var k=kelas(pc);
   return document.documentElement.dataset.theme==='dark' ? k.gelap : k.teks; }
 function warnaCetak(pc){ return kelas(pc).teks; }
-function gayaPill(pc){ var k=kelas(pc), terang=(k===SKALA[1]||k===SKALA[2]||k===KOSONG);
+function gayaPill(pc){ var k=kelas(pc), terang=(k===KOSONG||(k!==SKALA[0]&&SKALA.indexOf(k)<=4));
   return 'background:'+k.isi+';color:'+(terang?'#14304f':'#fff'); }
 
 /* ============ filter multi-pilih ============ */
@@ -1380,8 +1391,8 @@ function buatLaporan(h){
      '(misalnya rata-rata '+(RATA||'50%')+', tetapi realisasinya di bawah '+(pc!==null?fpc(pc-10,1):'40%')+').</li>'+
    '<li>Peringkat dan perbandingan hanya memuat satker, RO, atau kelompok dengan pagu efektif minimal '+thrTeks+
      ', agar pagu yang sangat kecil tidak mendominasi.</li>'+
-   '<li>Warna mengikuti skala peta: di bawah 30% merah, 30–45% oranye, 45–60% kuning, 60% ke atas hijau, '+
-     'di atas 100% ungu.</li>'+
+   '<li>Warna mengikuti skala peta: di bawah 30% merah bata, 30–45% oranye, 45–60% krem, '+
+     '60–80% biru muda, 80–90% biru, 90–100% biru tua, di atas 100% navy.</li>'+
    '<li>Catatan analisis disusun otomatis dari angka dengan aturan tetap, bukan analisis manusia.</li>'+
    '<li>Sumber pagu: ADK SatuDJA. Sumber realisasi: MyIntress (SP2D). Bila berbeda dengan sumber utama, '+
      'yang berlaku adalah data SPAN/SAKTI.</li></ul></div>'+
@@ -1587,4 +1598,5 @@ addEventListener('hashchange',function(){ bukaTab(location.hash.slice(1),true); 
 })();
 
 bukaTab(location.hash.slice(1),true);
+isiLegenda();
 muat();
