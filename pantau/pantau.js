@@ -475,7 +475,7 @@ function renderPeta(h){
    bertumpuk, dan saat diperbesar ke satu provinsi hampir semuanya terbaca. */
 function unduhPeta(){
   if(!svg||!VB){ alert('Peta belum siap.'); return; }
-  var SKALA=2, w=1600, h=Math.round(w*VB.h/VB.w);
+  var KALI=2, w=1600, h=Math.round(w*VB.h/VB.w);
   var judul=el('petaTtl').textContent, ket=ringkasFilter();
   var pad=26, atas=88, bawah=58;
 
@@ -496,8 +496,8 @@ function unduhPeta(){
   var teks=new XMLSerializer().serializeToString(klon);
 
   var cv=document.createElement('canvas');
-  cv.width=(w+pad*2)*SKALA; cv.height=(h+atas+bawah)*SKALA;
-  var g=cv.getContext('2d'); g.scale(SKALA,SKALA);
+  cv.width=(w+pad*2)*KALI; cv.height=(h+atas+bawah)*KALI;
+  var g=cv.getContext('2d'); g.scale(KALI,KALI);
   g.fillStyle='#ffffff'; g.fillRect(0,0,cv.width,cv.height);
 
   var img=new Image();
@@ -1403,10 +1403,10 @@ function rgkBuka(){
   var h=HTERAKHIR||hitung();
   el('rgkIsi').innerHTML=buatLaporan(h);
   el('rgkSub').textContent='· sesuai filter aktif · '+D.tgl_update;
-  el('rgk').style.display='block'; el('rgk').scrollTop=0;
+  el('rgk').hidden=false; el('rgk').scrollTop=0;
   document.body.style.overflow='hidden';
 }
-function rgkTutup(){ el('rgk').style.display='none'; document.body.style.overflow=''; }
+function rgkTutup(){ el('rgk').hidden=true; document.body.style.overflow=''; }
 /* Nama berkas: Ringkasan_Eksekutif_PANTAU_<yyyymmdd>[_<cakupan>].
    Cakupan ditulis bila hanya SATU nilai pada SATU filter (mis. satu provinsi
    atau satu satker); filter lain cukup "_terfilter" agar nama tetap pendek. */
