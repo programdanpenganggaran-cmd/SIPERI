@@ -118,7 +118,7 @@ function category(title) {
   return 'Materi & informasi';
 }
 function sourceType(url) {
-  if (url.includes('script.google.com/macros/')) return 'Aplikasi PANTAU';
+  if (url.includes('script.google.com/macros/') || url.includes('siperi.id/pantau')) return 'Aplikasi PANTAU';
   if (url.includes('script.google.com/d/')) return 'Editor Apps Script';
   const host = new URL(url).hostname;
   if (host === 'docs.google.com') return 'Google Sheets';

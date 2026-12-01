@@ -16,3 +16,26 @@ for(const file of ['styles.css','app.js','portal-motion.js','scroll-scenes.js','
   html = html.replace(new RegExp('(["\\\'])'+file.replaceAll('.','\\.')+'(?:\\?[^"\\\']*)?(["\\\'])','g'), '$1'+file+'?v='+version+'$2');
 }
 fs.writeFileSync(indexPath,html);
+
+// PANTAU ATR/BPN (siperi.id/pantau/). Data tidak ada di branch main: workflow
+// mengambil payload.json dan meta.json dari branch pantau-data yang diterbitkan Apps Script.
+{
+  const src = path.join(__dirname, 'pantau');
+  const out = path.join(directory, 'pantau');
+  fs.mkdirSync(path.join(out, 'data'), { recursive: true });
+  for (const file of ['index.html', 'pantau.css', 'pantau.js', 'peta-kab.svg', 'peta-prov.svg']) fs.copyFileSync(path.join(src, file), path.join(out, file));
+  const hash = file => crypto.createHash('sha256').update(fs.readFileSync(path.join(out, file))).digest('hex').slice(0, 12);
+  // Peta dimuat lewat fetch dari pantau.js; versinya ikut agar cache browser tidak basi.
+  // Ditulis lebih dulu, karena hash pantau.js di index.html harus dari isi akhirnya.
+  const js = path.join(out, 'pantau.js');
+  let code = fs.readFileSync(js, 'utf8');
+  for (const file of ['peta-kab.svg', 'peta-prov.svg']) code = code.replace("'" + file + "'", "'" + file + '?v=' + hash(file) + "'");
+  fs.writeFileSync(js, code);
+  const pantauIndex = path.join(out, 'index.html');
+  let page = fs.readFileSync(pantauIndex, 'utf8');
+  for (const file of ['pantau.css', 'pantau.js', 'peta-kab.svg', 'peta-prov.svg']) {
+    page = page.split('"' + file + '"').join('"' + file + '?v=' + hash(file) + '"');
+  }
+  fs.writeFileSync(pantauIndex, page);
+  console.log('PANTAU prepared in public/pantau/');
+}

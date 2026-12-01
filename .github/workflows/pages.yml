@@ -28,6 +28,17 @@ jobs:
       - run: node cloudflare/build-knowledge.mjs
       - run: node cloudflare/check.mjs
       - run: node prepare.cjs
+      # Data PANTAU diterbitkan Apps Script ke branch pantau-data (satu commit, ditimpa
+      # tiap pembaruan) lalu workflow ini dipicu lewat workflow_dispatch.
+      - name: Ambil data PANTAU
+        run: |
+          if git fetch --depth=1 origin pantau-data; then
+            git show FETCH_HEAD:payload.json > public/pantau/data/payload.json
+            git show FETCH_HEAD:meta.json > public/pantau/data/meta.json
+            ls -l public/pantau/data
+          else
+            echo "::warning::Branch pantau-data belum ada; PANTAU tampil tanpa data."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
