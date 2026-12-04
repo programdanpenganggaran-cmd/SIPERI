@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://siperi.id/kawal/">
 <link rel="preload" href="data/payload.json" as="fetch" crossorigin>
@@ -324,8 +324,35 @@ table.t.x-sat td[data-c="sat"],table.t.x-py td[data-c="py"],table.t.x-ur td[data
 .galat{background:#fff3f0;border:1px solid #f2c4b8;color:#8a2b17;padding:12px 14px;border-radius:10px;margin-bottom:14px}
 .hal-v{display:none}.hal-v.on{display:block}
 .memuat{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:99;color:var(--ink2)}
-@media (max-width:860px){.app{grid-template-columns:1fr}.rel{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}
- .nav{display:flex;flex-wrap:wrap}.nav button{width:auto}.rel .bawah{display:none}.isi{padding:14px}}
+.nav .lbl-s{display:none}
+/* ---- HP & tablet tegak: kepala ringkas di atas, navigasi lima tab di bawah (seperti PANTAU) ---- */
+@media (max-width:860px){
+ :root{--tab-h:calc(62px + env(safe-area-inset-bottom,0px))}
+/* body dikunci height:100%, jadi jarak untuk navigasi bawah dipasang di area isi */
+ .app{grid-template-columns:1fr}
+ .rel{position:static;height:auto;padding:12px 14px 10px}
+ .merek{padding:0}
+ .merek .logo,.merek .logo img{width:40px;height:40px}
+ .rel .bawah{display:none}
+ .isi{padding:14px 14px calc(18px + var(--tab-h))}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--side);
+  border-top:1px solid var(--side2);box-shadow:0 -6px 18px -8px rgba(17,40,39,.45)}
+ .nav button{position:relative;flex-direction:column;justify-content:center;gap:3px;width:auto;min-height:50px;
+  padding:5px 2px;border-radius:12px;text-align:center;font-size:11px;line-height:1.2;color:#b8cfca;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .nav button:hover{background:none;color:#fff}
+ .nav button.on{background:none;color:#fff;font-weight:600}
+ /* ikon aktif diberi pil terang, label tetap putih */
+ .nav svg{width:22px;height:22px;padding:3px 10px;box-sizing:content-box;border-radius:999px;transition:background-color .2s ease}
+ .nav button.on svg{background:#e9f2ef;color:var(--side)}
+ .nav .lbl-p{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .nav .lbl-s{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .nav .jml{position:absolute;top:2px;left:calc(50% + 8px);margin:0;font-size:10px;line-height:16px;min-width:18px;padding:0 5px;text-align:center}
+ .nav .jml:empty{display:none}
+ .laci{bottom:0}
+}
+@media (max-width:360px){.nav button{font-size:10px}.nav svg{padding:3px 7px}}
 @media print{.rel,.aksi,.pita,.zoom,.laci,.tirai{display:none!important}.app{display:block}}
 </style>
 </head>
@@ -339,11 +366,11 @@ table.t.x-sat td[data-c="sat"],table.t.x-py td[data-c="py"],table.t.x-ur td[data
    <div><b>KAWAL</b><small>Kendali Akrual &amp; Kontrak<br>ATR/BPN</small></div>
   </div>
   <nav class="nav" id="nav">
-   <button data-h="realisasi" class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/></svg>Realisasi Akrual</button>
-   <button data-h="kontrak"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg>Kontrak</button>
-   <button data-h="penyedia"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="3"/><circle cx="14.5" cy="8.5" r="2.3"/><path d="M2 17c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M12.5 13.2c2.6-.4 4.7.8 5.3 3.8"/></svg>Penyedia</button>
-   <button data-h="peringatan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.8 18 17H2z"/><path d="M10 8v4.2M10 14.6v.2"/></svg>Perlu Perhatian<span class="jml" id="jmlPr"></span></button>
-   <button data-h="catatan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg>Catatan Data</button>
+   <button data-h="realisasi" class="on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/></svg><span class="lbl-p">Realisasi Akrual</span><span class="lbl-s" aria-hidden="true">Realisasi</span></button>
+   <button data-h="kontrak"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M8 9h5M8 12h5M8 15h3"/></svg><span class="lbl-p">Kontrak</span><span class="lbl-s" aria-hidden="true">Kontrak</span></button>
+   <button data-h="penyedia"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="3"/><circle cx="14.5" cy="8.5" r="2.3"/><path d="M2 17c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5M12.5 13.2c2.6-.4 4.7.8 5.3 3.8"/></svg><span class="lbl-p">Penyedia</span><span class="lbl-s" aria-hidden="true">Penyedia</span></button>
+   <button data-h="peringatan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.8 18 17H2z"/><path d="M10 8v4.2M10 14.6v.2"/></svg><span class="lbl-p">Perlu Perhatian</span><span class="lbl-s" aria-hidden="true">Perhatian</span><span class="jml" id="jmlPr"></span></button>
+   <button data-h="catatan"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.2"/></svg><span class="lbl-p">Catatan Data</span><span class="lbl-s" aria-hidden="true">Catatan</span></button>
   </nav>
   <div class="bawah">
    <div>Data per <b id="tglData" style="color:#fff"></b></div>
@@ -2370,7 +2397,11 @@ function mulai(){
   el('hariIni').textContent=tglTeks(ACUAN);
   var bf=el('bilahF'); window.addEventListener('scroll',function(){ bf.classList.toggle('lekat',bf.getBoundingClientRect().top<=0.5); },{passive:true});
   ketAcuan();
-  document.querySelectorAll('#nav button').forEach(function(b){ b.addEventListener('click',function(){ keHal(b.dataset.h); }); });
+  document.querySelectorAll('#nav button').forEach(function(b){ b.addEventListener('click',function(){
+    keHal(b.dataset.h);
+    // HP: navigasi di bawah, jadi halaman baru dimulai dari atas.
+    if(window.matchMedia('(max-width:860px)').matches) window.scrollTo(0,0);
+  }); });
   pasangPeta();
   var h=(location.hash||'').slice(1); HAL=JUDUL[h]?h:'realisasi';
   el('memuat').style.display='none';

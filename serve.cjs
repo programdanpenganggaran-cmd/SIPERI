@@ -6,6 +6,7 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-
 files['/robots.txt'] = 'robots.txt';
 files['/sitemap.xml'] = 'sitemap.xml';
 files['/pantau-preview.webp'] = 'pantau-preview.webp';
+files['/kawal-preview.webp'] = 'kawal-preview.webp';
 files['/scroll-scenes.js'] = 'scroll-scenes.js';
 for (const file of ['light.css', 'themes.css', 'themes.js', 'clarity.css', 'mobile-nav.css', 'mobile-nav.js', 'siklus.css', 'siklus.js', 'peta-persil.svg', 'peta-kontur.svg', 'fonts/gantari-latin.woff2', 'fonts/gantari-latin-ext.woff2']) files['/' + file] = file;
 types['.svg'] = 'image/svg+xml';

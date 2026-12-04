@@ -5,7 +5,7 @@ fs.mkdirSync(directory,{recursive:true});
 for(const file of ['index.html','styles.css','app.js','portal-motion.js','catalog-sources.json','services.json','atr-bpn.png','buku-saku.js','buku-saku.json','buku-saku-revisi-2026.pdf','book-cover.webp','bot.js','bot-config.js','peri-asn.webp','.nojekyll']) fs.copyFileSync(path.join(__dirname,file),path.join(directory,file));
 console.log('Static website prepared in public/');
 fs.mkdirSync(path.join(directory, 'fonts'), { recursive: true });
-for (const file of ['robots.txt', 'sitemap.xml', 'pantau-preview.webp', 'scroll-scenes.js', 'light.css', 'themes.css', 'themes.js', 'clarity.css', 'mobile-nav.css', 'mobile-nav.js', 'siklus.css', 'siklus.js', 'peta-persil.svg', 'peta-kontur.svg', 'fonts/gantari-latin.woff2', 'fonts/gantari-latin-ext.woff2']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'pantau-preview.webp', 'kawal-preview.webp', 'scroll-scenes.js', 'light.css', 'themes.css', 'themes.js', 'clarity.css', 'mobile-nav.css', 'mobile-nav.js', 'siklus.css', 'siklus.js', 'peta-persil.svg', 'peta-kontur.svg', 'fonts/gantari-latin.woff2', 'fonts/gantari-latin-ext.woff2']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(directory, file));
 }
 // Halaman lama yang tidak ditautkan portal tetapi masih bisa dibuka lewat URL langsung.
