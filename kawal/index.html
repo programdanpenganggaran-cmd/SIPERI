@@ -352,6 +352,44 @@ table.t.x-sat td[data-c="sat"],table.t.x-py td[data-c="py"],table.t.x-ur td[data
  .nav .jml:empty{display:none}
  .laci{bottom:0}
 }
+/* ---- HP: tidak ada yang lebih lebar dari layar ----
+   1fr = minmax(auto,1fr) membiarkan konten lebar menarik seluruh halaman; minmax(0,1fr) menahannya.
+   Komponen yang memang lebar (diagram, tabel) digulir di dalam wadahnya sendiri. */
+@media (max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .isi,.kartu,.hal-v{min-width:0;max-width:100%}
+ .bilah-f{margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important}
+ .bilah-f .pita{min-width:0;flex-basis:100%}
+ /* Rincian: label, pilihan kelompok (digeser), pencarian dan ekspor masing-masing satu baris */
+ .kj>.alat-t{flex-basis:100%;min-width:0;justify-content:flex-start}
+ .alat-t>*{min-width:0}
+ .alat-t .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+ .alat-t .seg::-webkit-scrollbar{display:none}
+ .alat-t .seg button{flex:none;white-space:nowrap}
+ .alat-t .cariw{flex:1 1 100%}
+ .cariw{max-width:100%}
+ .cariw input{width:100%}
+ /* Kategori progres: nama dan angka satu baris, batang di bawahnya selebar kartu */
+ #kategori .rk{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"nm pc" "bt bt";row-gap:6px;padding:7px 2px}
+ #kategori .rk .nm{grid-area:nm}
+ #kategori .rk .bt{grid-area:bt}
+ #kategori .rk .pc{grid-area:pc;white-space:nowrap}
+ /* Catatan Data: daftar komponen jadi dua baris (penanda, nama, nilai / penjelasan) */
+ .defn li{grid-template-columns:18px minmax(0,1fr) auto;column-gap:10px;row-gap:3px}
+ .defn li>i{grid-column:1;grid-row:1}
+ .defn li>b{grid-column:2;grid-row:1}
+ .defn li>.nil{grid-column:3;grid-row:1}
+ .defn li>span:not(.nil){grid-column:2 / -1;grid-row:2;color:var(--ink2);font-size:12.5px}
+ .defn li.anak{padding-left:16px}
+ .defn li.anak i{margin-left:0}
+ .defn li.anak b{padding-left:0}
+ /* Diagram komponen pagu: tidak berskala, jadi boleh digeser ke samping */
+ .ilus{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .ilus>.krg,.ilus>.brs{min-width:560px}
+ .ilus .cat{position:sticky;left:0;max-width:calc(100vw - 92px)}
+ .ilus .cat::before{content:"Geser diagram ke samping untuk melihat seluruhnya. "}
+ #catatan table{display:block;max-width:100%;overflow-x:auto}
+}
 @media (max-width:360px){.nav button{font-size:10px}.nav svg{padding:3px 7px}}
 @media print{.rel,.aksi,.pita,.zoom,.laci,.tirai{display:none!important}.app{display:block}}
 </style>
