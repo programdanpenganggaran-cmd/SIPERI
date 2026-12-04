@@ -26,6 +26,11 @@ fs.writeFileSync(indexPath,html);
 fs.mkdirSync(path.join(directory, 'bidik'), { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'bidik', 'index.html'), path.join(directory, 'bidik', 'index.html'));
 
+// KAWAL ATR/BPN (siperi.id/kawal/). Halaman dibangun dari kawal-src/build-static.cjs;
+// data diambil workflow dari branch kawal-data yang diterbitkan Apps Script KAWAL.
+fs.mkdirSync(path.join(directory, 'kawal', 'data'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'kawal', 'index.html'), path.join(directory, 'kawal', 'index.html'));
+
 // PANTAU ATR/BPN (siperi.id/pantau/). Data tidak ada di branch main: workflow
 // mengambil payload.json dan meta.json dari branch pantau-data yang diterbitkan Apps Script.
 {

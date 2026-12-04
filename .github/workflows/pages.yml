@@ -39,6 +39,16 @@ jobs:
           else
             echo "::warning::Branch pantau-data belum ada; PANTAU tampil tanpa data."
           fi
+      # Data KAWAL diterbitkan Apps Script KAWAL ke branch kawal-data (satu commit,
+      # ditimpa tiap pembaruan) lalu workflow ini dipicu lewat workflow_dispatch.
+      - name: Ambil data KAWAL
+        run: |
+          if git fetch --depth=1 origin kawal-data; then
+            git show FETCH_HEAD:payload.json > public/kawal/data/payload.json
+            ls -l public/kawal/data
+          else
+            echo "::warning::Branch kawal-data belum ada; KAWAL tampil tanpa data."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
