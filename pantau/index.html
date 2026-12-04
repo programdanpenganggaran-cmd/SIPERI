@@ -47,12 +47,20 @@
  <section class="tampil" data-v="ringkas" aria-labelledby="judul-ringkas">
   <h1 id="judul-ringkas" class="judul-bagian">Ringkasan anggaran</h1>
   <div class="kpi" aria-live="polite">
-   <div class="kpi-sel"><span class="lbl">Pagu total</span><button type="button" class="val" id="k1">—</button><span class="note" id="k1n"></span></div>
-   <div class="kpi-sel"><span class="lbl"><i class="titik" style="--w:#e0a526"></i>Blokir</span><button type="button" class="val" id="k2">—</button><span class="note" id="k2n"></span></div>
+   <div class="kpi-sel"><span class="lbl"><i class="titik titik-garis" aria-hidden="true"></i>Pagu total</span><button type="button" class="val" id="k1">—</button><span class="note" id="k1n"></span></div>
+   <div class="kpi-sel"><span class="lbl"><i class="titik" style="--w:var(--c-blokir)" aria-hidden="true"></i>Blokir</span><button type="button" class="val" id="k2">—</button><span class="note" id="k2n"></span></div>
    <div class="kpi-sel"><span class="lbl">Pagu efektif</span><button type="button" class="val" id="k3">—</button><span class="note" id="k3n"></span></div>
-   <div class="kpi-sel"><span class="lbl"><i class="titik" style="--w:#3f7fcf"></i>Realisasi</span><button type="button" class="val" id="k4">—</button><span class="note" id="k4n"></span></div>
-   <div class="kpi-sel kpi-utama" id="k5c"><span class="lbl">% Realisasi</span><button type="button" class="val" id="k5">—</button><span class="note" id="k5n"></span>
+   <div class="kpi-sel"><span class="lbl"><i class="titik" style="--w:var(--c-real)" aria-hidden="true"></i>Realisasi</span><button type="button" class="val" id="k4">—</button><span class="note" id="k4n"></span></div>
+   <div class="kpi-sel kpi-utama" id="k5c"><span class="baris-kelas"><span class="lbl">% Realisasi</span><span class="kelas" id="k5k" hidden><i></i><span></span></span></span><button type="button" class="val" id="k5">—</button><span class="note" id="k5n"></span>
     <span class="meter" aria-hidden="true"><i id="k5m"></i></span></div>
+   <div class="komposisi" id="kmp" hidden>
+    <div class="komposisi-kepala"><b id="kmpJudul">Isi pagu total</b><span class="petunjuk-kursor">Arahkan kursor ke batang untuk nilai</span><span class="petunjuk-sentuh">Ketuk batang untuk nilai</span></div>
+    <div class="kurung" aria-hidden="true"><span id="kmpKurung"><em id="kmpKurungTeks"></em></span></div>
+    <div class="batang" id="kmpBatang" role="img">
+     <span class="seg" id="kmpR" tabindex="0" style="--w:var(--c-real)"></span><span class="seg seg-sisa" id="kmpS" tabindex="0"></span><span class="seg" id="kmpB" tabindex="0" style="--w:var(--c-blokir)"></span>
+    </div>
+    <div class="legenda-kpi"><span><i style="--w:var(--c-real)"></i><span id="kmpLR"></span></span><span><i class="sisa"></i><span id="kmpLS"></span></span><span><i style="--w:var(--c-blokir)"></i><span id="kmpLB"></span></span></div>
+   </div>
   </div>
   <div class="aksi-hp">
    <button type="button" class="tbl tbl-utama" onclick="rgkBuka()">

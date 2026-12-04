@@ -1140,11 +1140,11 @@ function grafikProgres(T,L){
   function w(x){ return (Math.max(0,x)/T.pt*100).toFixed(2)+'%'; }
   var rl=Math.min(T.rl,T.pe), sisa=Math.max(0,T.pe-T.rl);
   return '<div class="prog"><div style="width:'+w(rl)+';background:#1f5aa5"></div>'+
-    '<div style="width:'+w(sisa)+';background:#c9d4df"></div><div style="width:'+w(T.bl)+';background:#e0a526"></div>'+
+    '<div style="width:'+w(sisa)+';background:#c9d4df"></div><div style="width:'+w(T.bl)+';background:#c47f0f"></div>'+
     (L?'<div class="mk" style="left:'+w(T.pe*L.pc/100)+'" title="Acuan"></div>':'')+'</div>'+
     '<div class="leg"><span style="--w:#1f5aa5">Realisasi Rp'+rp(T.rl)+'</span>'+
     '<span style="--w:#c9d4df">Belum terealisasi Rp'+rp(Math.max(0,T.pe-T.rl))+'</span>'+
-    '<span style="--w:#e0a526">Diblokir Rp'+rp(T.bl)+'</span>'+
+    '<span style="--w:#c47f0f">Diblokir Rp'+rp(T.bl)+'</span>'+
     (L?'<span style="--w:#c8553d">Acuan '+fpc(L.pc,1)+'</span>':'')+'</div>';
 }
 function tabelLap(rows,kolKet,judulKet){
@@ -1339,7 +1339,7 @@ function buatLaporan(h){
   if(!W.length) W.push('Tidak ada temuan menonjol.');
 
   // ---------- rakit
-  var kp=[['Pagu total',rp(T.pt),'#5c6a79'],['Blokir',rp(T.bl),'#e0a526'],['Pagu efektif',rp(T.pe),'#155cb5'],
+  var kp=[['Pagu total',rp(T.pt),'#5c6a79'],['Blokir',rp(T.bl),'#c47f0f'],['Pagu efektif',rp(T.pe),'#155cb5'],
           ['Realisasi',rp(T.rl),'#1f5aa5'],['% Realisasi',fpc(pc,2),warnaCetak(pc)]];
   var skr=new Date(), cetak=skr.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' '+
     skr.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
@@ -1507,13 +1507,77 @@ function render(){
   el('k4n').textContent='sisa '+rp(T.pe-T.rl);
   kartu('k5',pctT(T.rl,T.pe),pctT(T.rl,T.pe),
         T.pe>0?(T.rl/T.pe*100).toFixed(4).replace('.',','):'');
-  el('k5').style.color=warnaTeks(pc);
+  // Kotak % Realisasi berwarna biru tetap; kelas warna peta tampil sebagai label kecil.
   el('k5c').style.setProperty('--aksen',warnaHex(pc));
+  var kls=el('k5k'); kls.hidden=pc===null; kls.lastChild.textContent='Kelas '+kelas(pc).t;
   el('k5m').style.width=(pc===null?0:Math.min(pc,100))+'%';
   el('k5n').textContent='terhadap pagu efektif';
+  renderKomposisi(T);
   renderPeta(h); renderBar(h); renderTabel(h);
   tandaFilterAktif();
   if(INFO && document.contains(INFO)) infoWilayah(INFO);
+}
+/* Batang komposisi di bawah angka utama: pagu total = realisasi | sisa pagu efektif | blokir.
+   Lebar memakai flex-grow sehingga celah 2px tidak membuat batang meluber. */
+function renderKomposisi(T){
+  var box=el('kmp'); if(!box) return;
+  box.hidden=!(T.pt>0); if(box.hidden) return;
+  var r=Math.max(0,Math.min(T.rl,T.pe)), s=Math.max(0,T.pe-T.rl), b=Math.max(0,T.bl);
+  function pp(n){ return (n/T.pt*100).toFixed(n/T.pt<.1?2:1).replace('.',',')+'%'; }
+  [['kmpR',r,'Realisasi Rp '+rp(T.rl)+' · '+pp(T.rl)],
+   ['kmpS',s,'Sisa pagu efektif Rp '+rp(s)+' · '+pp(s)],
+   ['kmpB',b,'Blokir Rp '+rp(b)+' · '+pp(b)]].forEach(function(x){
+    var seg=el(x[0]); seg.hidden=!(x[1]>0); seg.style.flex=x[1]+' 1 0'; seg.dataset.tip=x[2]; seg.setAttribute('aria-label',x[2]);
+  });
+  el('kmpJudul').textContent='Isi pagu total Rp '+rp(T.pt);
+  el('kmpLR').textContent='Realisasi '+rp(T.rl);
+  el('kmpLS').textContent='Sisa pagu efektif '+rp(s);
+  el('kmpLB').textContent='Blokir '+rp(b);
+  el('kmpKurung').style.width='calc('+((r+s)/T.pt*100).toFixed(3)+'% - 2px)';
+  el('kmpKurungTeks').textContent='Pagu efektif '+rp(T.pe);
+  el('kmpBatang').setAttribute('aria-label','Pagu total Rp '+rp(T.pt)+': realisasi '+rp(T.rl)+', sisa pagu efektif '+rp(s)+', blokir '+rp(b));
+  var tip=el('kmpTip'); if(tip) tip.remove();
+}
+/* Tooltip segmen batang: hover dan fokus keyboard. Tetap di dalam lebar batang. */
+function pasangTipKomposisi(){
+  var batang=el('kmpBatang'); if(!batang) return;
+  function hilang(){ var t=el('kmpTip'); if(t) t.remove(); }
+  function tampil(seg){ hilang();
+    var t=document.createElement('span'); t.id='kmpTip'; t.className='tip-kpi'; t.textContent=seg.dataset.tip;
+    t.style.left=(seg.offsetLeft+seg.offsetWidth/2)+'px'; batang.appendChild(t);
+    var a=t.getBoundingClientRect(), w=batang.getBoundingClientRect();
+    if(a.right>w.right) t.style.left=(parseFloat(t.style.left)-(a.right-w.right))+'px';
+    if(a.left<w.left) t.style.left=(parseFloat(t.style.left)+(w.left-a.left))+'px'; }
+  batang.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('pointerenter',function(){ tampil(seg); });
+    seg.addEventListener('pointerleave',hilang);
+    seg.addEventListener('focus',function(){ tampil(seg); });
+    seg.addEventListener('blur',hilang);
+  });
+}
+/* Animasi pembuka angka utama: sekali, setelah data pertama tampil. Pergantian filter
+   tidak dianimasikan. Mengikuti prefers-reduced-motion dan tombol jeda animasi SiPERI. */
+function animasiPembuka(){
+  var kpi=document.querySelector('.kpi'); if(!kpi) return;
+  var diam=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{ if(localStorage.getItem('siperi-motion')==='off') diam=true; }catch(e){}
+  if(diam) return;
+  kpi.classList.add('anim');
+  setTimeout(function(){ kpi.classList.remove('anim'); },1800);
+  // Angka % menghitung naik bersama meterannya. aria-live dimatikan sementara
+  // supaya pembaca layar hanya mendengar nilai akhir.
+  var e=el('k5'), akhir=e.textContent, n=parseFloat(akhir.replace(',','.'));
+  if(!isFinite(n)) return;
+  kpi.setAttribute('aria-live','off');
+  var mulai=performance.now()+250, lama=950, tertulis=akhir;
+  function langkah(now){
+    // Filter diganti saat angka masih menghitung: berhenti, biarkan angka baru.
+    if(e.textContent!==tertulis){ kpi.setAttribute('aria-live','polite'); return; }
+    var t=Math.min(1,Math.max(0,(now-mulai)/lama)), k=t===1?1:1-Math.pow(2,-10*t);
+    tertulis=e.textContent=t===1?akhir:(n*k).toFixed(2).replace('.',',')+'%';
+    if(t<1) requestAnimationFrame(langkah); else kpi.setAttribute('aria-live','polite');
+  }
+  requestAnimationFrame(langkah);
 }
 /* Jumlah filter aktif: lencana di tab Filter (HP) dan di tombol Reset. */
 function tandaFilterAktif(){
@@ -1537,8 +1601,10 @@ function init(){
   siapkanTurunan();
   buatFilter(); pasangPeta();
   el('cari').oninput=function(){ renderTabel(hitung()); tandaFilterAktif(); };
+  pasangTipKomposisi();
   render();
   document.body.classList.remove('memuat');
+  animasiPembuka();
 }
 
 /* ============ pemuatan ============
