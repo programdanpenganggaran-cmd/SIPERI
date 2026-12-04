@@ -22,6 +22,10 @@ for(const file of ['styles.css','app.js','portal-motion.js','scroll-scenes.js','
 }
 fs.writeFileSync(indexPath,html);
 
+// BIDIK ATR/BPN (siperi.id/bidik/): halaman penerus ke aplikasi Apps Script.
+fs.mkdirSync(path.join(directory, 'bidik'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'bidik', 'index.html'), path.join(directory, 'bidik', 'index.html'));
+
 // PANTAU ATR/BPN (siperi.id/pantau/). Data tidak ada di branch main: workflow
 // mengambil payload.json dan meta.json dari branch pantau-data yang diterbitkan Apps Script.
 {

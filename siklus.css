@@ -188,6 +188,51 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
   .lane-links a { min-height: 44px; }
 }
 
+/* ---------- Pengalih periode (siklus.js menambahkan .is-tabbed) ----------
+   Enam periode menjadi satu deret sumbu waktu; hanya periode terpilih yang tampil di bawahnya. */
+.period-tabs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 0 clamp(6px, 1.2vw, 14px); }
+.period-tab { position: relative; display: grid; justify-items: center; align-content: start; gap: 10px; min-height: 0; padding: 6px 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-weight: 600; text-align: center; transition: color .2s ease; }
+.period-tab::before { content: ''; position: absolute; top: 12px; left: 0; right: 0; height: 2px; background: var(--line); }
+.period-tab:first-child::before { left: 50%; }
+.period-tab:last-child::before { right: 50%; }
+.period-tab.is-past::before { background: var(--lane-now); }
+.period-tab[aria-selected="true"]::before { background: linear-gradient(90deg, var(--lane-now) 50%, var(--line) 50%); }
+.period-tab:first-child[aria-selected="true"]::before { background: var(--line); }
+.period-tab:hover { background: none; color: var(--text); }
+.period-tab:focus-visible { outline-offset: 0; }
+.period-tab-dot { position: relative; width: 14px; height: 14px; border: 2px solid var(--line); border-radius: 50%; background: var(--surface); transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.period-tab.is-past .period-tab-dot { border-color: var(--lane-now); }
+.period-tab[aria-selected="true"] { color: var(--text); }
+.period-tab[aria-selected="true"] .period-tab-dot { border-color: var(--lane-now); background: var(--lane-now); box-shadow: 0 0 0 5px color-mix(in srgb, var(--lane-now) 22%, transparent); }
+.period-tab-label { font-size: clamp(.9rem, 1.25vw, 1.08rem); line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+.period-tab-now { padding: 3px 9px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .7rem; font-weight: 700; line-height: 1.4; }
+.cycle.is-tabbed { --cycle-cols: minmax(0, 1fr) minmax(0, 1fr); }
+.cycle.is-tabbed .cycle-lanes { position: static; }
+.cycle.is-tabbed .cycle-lanes > span:first-child, .cycle.is-tabbed .cycle-list::before { display: none; }
+.cycle.is-tabbed .period { min-height: 0; padding: clamp(26px, 3vw, 36px) 0 clamp(30px, 3.4vw, 40px); }
+.cycle.is-tabbed .period-month { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.motion-ok .period-tab[aria-selected="true"] .period-tab-dot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: var(--lane-now); opacity: 0; pointer-events: none; animation: siperi-pulse 2.2s ease-out infinite; }
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) and (max-width: 1000px) {
+  .period-tabs { display: flex; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .period-tabs::-webkit-scrollbar { display: none; }
+  .period-tab { flex: 0 0 auto; width: 118px; min-height: 76px; scroll-snap-align: start; }
+  .cycle.is-tabbed .period { padding: 18px 0 28px; gap: 22px; }
+}
+
+/* Katalog terlipat di beranda (app.js). */
+.catalog-gate { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 22px 24px; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; }
+.catalog-gate p { display: grid; gap: 4px; max-width: 64ch; margin: 0; }
+.catalog-gate strong { color: var(--text); font-size: 1.05rem; font-weight: 700; }
+.catalog-gate p span { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.catalog-gate button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; border-radius: 6px; }
+.catalog-gate button::after { content: ''; width: 9px; height: 9px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .25s cubic-bezier(.22, 1, .36, 1), margin .25s ease; }
+.catalog-gate button[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.catalog-gate + .catalog-body:not([hidden]) { margin-top: 24px; }
+@media (max-width: 700px) {
+  .catalog-gate { flex-direction: column; align-items: stretch; padding: 18px; }
+  .catalog-gate button { justify-content: center; }
+}
+
 /* Tema gelap. */
 [data-theme=dark] .is-home .intro h1 { color: #fff; }
 [data-theme=dark] .cycle { --lane-now: #8fc0ff; --lane-next: #ffd67a; --now-tint: #1f3a52; }

@@ -5,6 +5,8 @@ let resources = [];
 let serviceResources = [];
 let page = 'beranda';
 let knowledgeTopic = 'all';
+// Di beranda katalog dilipat. Terbuka saat diminta, saat ada pencarian, atau saat tautan membawa filter.
+let catalogOpen = false;
 const knowledgeTopics = {
   regulasi: /peraturan|pedoman|referensi|kodefikasi|struktur/i,
   biaya: /\bsbk\b|\bsbm\b/i,
@@ -74,6 +76,7 @@ function route() {
   if(page === 'pagu' && ['all','Pagu Anggaran','Pagu Alokasi'].includes(params.get('tahap'))) elements.stage.value = params.get('tahap');
   if(['all','Pagu & TPNBP','Template & referensi','Kelengkapan & reviu','Materi & informasi'].includes(params.get('kelompok'))) elements.category.value = params.get('kelompok');
   elements.search.value = params.get('cari') || '';
+  catalogOpen = page !== 'beranda' || params.size > 0;
   document.getElementById('share-panel').hidden = true;
   render();
   animatePage();
@@ -158,6 +161,18 @@ function render() {
     row.append(copy, textElement('span', sourceType(item.url), 'result-type'));
     elements.results.append(row);
   }
+  if (query) catalogOpen = true;
+  const folded = page === 'beranda' && !catalogOpen;
+  document.getElementById('catalog-gate').hidden = page !== 'beranda';
+  document.getElementById('catalog-body').hidden = folded;
+  document.getElementById('share').hidden = folded;
+  document.getElementById('reset').hidden = folded;
+  const poolYears = pool.map(item => item.year).filter(Boolean);
+  const span = poolYears.length ? `, ${Math.min(...poolYears)}⁠–⁠${Math.max(...poolYears)}` : '';
+  document.getElementById('catalog-gate-count').textContent = `${pool.length} tautan dokumen dan aplikasi${span}.`;
+  const toggle = document.getElementById('catalog-toggle');
+  toggle.textContent = folded ? 'Tampilkan katalog' : 'Sembunyikan katalog';
+  toggle.setAttribute?.('aria-expanded', String(!folded));
   elements.empty.hidden = matches.length > 0;
   elements.status.textContent = `${matches.length} akses ditemukan${query ? ` untuk “${elements.search.value}”` : ''}`;
   elements['catalog-title'].textContent = `${pageInfo[page][0]} · ${elements.year.value === 'all' ? 'Semua tahun' : elements.year.value}`;
@@ -199,7 +214,16 @@ async function load() {
     elements.status.textContent = 'Katalog belum tersedia.';
   } finally { elements.retry.disabled = false; document.getElementById('catalog-loading').hidden = true; }
 }
-document.getElementById('search-form').addEventListener('submit', event => {event.preventDefault(); render(); document.getElementById('katalog').scrollIntoView({block:'start'});});
+document.getElementById('catalog-toggle').addEventListener('click', () => {
+  catalogOpen = !catalogOpen;
+  // Menutup katalog juga mengosongkan pencarian dan filter, agar tidak langsung terbuka lagi.
+  if (!catalogOpen) {elements.search.value='';elements.year.value='all';elements.stage.value='all';elements.category.value='all';history.replaceState(null,'','#'+page);}
+  render();
+  if (catalogOpen && document.documentElement?.classList?.contains('motion-ok')) {
+    document.getElementById('catalog-body').animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}], {duration:260,easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+});
+document.getElementById('search-form').addEventListener('submit', event => {event.preventDefault(); catalogOpen = true; render(); document.getElementById('katalog').scrollIntoView({block:'start'});});
 document.getElementById('scroll-data').addEventListener('click', event => {
   event.preventDefault();
   const target = document.getElementById(page === 'beranda' ? 'siklus' : 'katalog');

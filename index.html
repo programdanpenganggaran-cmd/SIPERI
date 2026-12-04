@@ -52,6 +52,7 @@
       <a href="#pok" data-page="pok">POK SEKJEN</a>
       <a href="#realisasi" data-page="realisasi">Realisasi Anggaran</a>
       <a href="pantau/">PANTAU ATR/BPN</a>
+      <a href="bidik/">BIDIK ATR/BPN</a>
       <a href="#arsip" data-page="arsip">Arsip dokumen</a>
     </nav></details>
   </header>
@@ -88,7 +89,7 @@
       <ol class="cycle-list">
         <li class="period" data-months="1 2">
           <h3 class="period-month">Januari–Februari</h3>
-          <div class="lane lane-now"><p class="lane-tag">Tahun berjalan</p><p class="lane-work">Pelajari DIPA baru, buka blokir, revisi awal, pemutakhiran RPD triwulan I.</p><p class="lane-links"><a href="#pok">POK SEKJEN</a><a href="https://script.google.com/macros/s/AKfycbw_xb4JSWwhl--TwrRItLuWvHPLDeTDuM2DORX93IiLHONuSgl6_FNGaYiVu_v-zwO3OQ/exec">Bedah DIPA di BIDIK</a><a href="#revisi">Revisi Anggaran</a></p></div>
+          <div class="lane lane-now"><p class="lane-tag">Tahun berjalan</p><p class="lane-work">Pelajari DIPA baru, buka blokir, revisi awal, pemutakhiran RPD triwulan I.</p><p class="lane-links"><a href="#pok">POK SEKJEN</a><a href="bidik/">Bedah DIPA di BIDIK</a><a href="#revisi">Revisi Anggaran</a></p></div>
           <div class="lane lane-next"><p class="lane-tag">Tahun depan</p><p class="lane-work">Evaluasi kinerja tahun lalu.</p><p class="lane-links"><a href="#realisasi">Realisasi Anggaran</a><a href="pantau/">PANTAU ATR/BPN</a></p></div>
         </li>
         <li class="period" data-months="3 4 5">
@@ -114,7 +115,7 @@
         <li class="period" data-months="12">
           <h3 class="period-month">Desember</h3>
           <div class="lane lane-now"><p class="lane-tag">Tahun berjalan</p><p class="lane-work">Langkah akhir tahun, revisi administrasi.</p><p class="lane-links"><a href="#revisi">Revisi Anggaran</a></p></div>
-          <div class="lane lane-next"><p class="lane-tag">Tahun depan</p><p class="lane-work">Penyerahan DIPA.</p><p class="lane-links"><a href="#pok">POK SEKJEN</a><a href="https://script.google.com/macros/s/AKfycbw_xb4JSWwhl--TwrRItLuWvHPLDeTDuM2DORX93IiLHONuSgl6_FNGaYiVu_v-zwO3OQ/exec">Bedah DIPA di BIDIK</a></p></div>
+          <div class="lane lane-next"><p class="lane-tag">Tahun depan</p><p class="lane-work">Penyerahan DIPA.</p><p class="lane-links"><a href="#pok">POK SEKJEN</a><a href="bidik/">Bedah DIPA di BIDIK</a></p></div>
         </li>
       </ol>
       <p class="cycle-source">Rentang perencanaan tahun depan adalah pola umum siklus APBN; tanggal pastinya mengikuti surat bersama Kemenkeu dan Bappenas setiap tahun. Sumber: <a href="#buku-saku?halaman=54">Buku Saku Revisi Anggaran, Bab 14.3</a>.</p>
@@ -136,7 +137,7 @@
     </section>
     <section id="dipa-shortcut" class="app-showcase" aria-labelledby="dipa-title">
       <div class="app-showcase-copy"><h2 id="dipa-title">BIDIK ATR/BPN</h2><p>Bedah dan Identifikasi DIPA</p><p class="app-access-note">Masuk dengan akun Google yang memiliki akses.</p></div>
-      <a class="app-preview" href="https://script.google.com/macros/s/AKfycbw_xb4JSWwhl--TwrRItLuWvHPLDeTDuM2DORX93IiLHONuSgl6_FNGaYiVu_v-zwO3OQ/exec" aria-label="Buka aplikasi Bidik ATR/BPN">
+      <a class="app-preview" href="bidik/" aria-label="Buka aplikasi Bidik ATR/BPN">
         <span class="bidik-screen" aria-hidden="true">
           <span class="bidik-brand"><img src="atr-bpn.png" alt="" width="40" height="40"><span><strong>BIDIK ATR/BPN</strong><small>Bedah dan Identifikasi DIPA</small></span></span>
           <span class="bidik-screen-title">Bedah DIPA Satker <em>TA 2027</em></span>
@@ -175,6 +176,11 @@
     <section id="page-note" class="page-note" hidden aria-label="Informasi layanan"></section>
     <section id="katalog" class="catalog" aria-labelledby="catalog-title" tabindex="-1">
       <div class="section-heading"><div><p class="eyebrow">Katalog dokumen</p><h2 id="catalog-title">Pagu Anggaran · 2026</h2></div><div class="catalog-actions"><button id="share" class="secondary" type="button">Bagikan halaman</button><button id="reset" class="secondary" type="button">Reset filter</button></div></div>
+      <div id="catalog-gate" class="catalog-gate" hidden>
+        <p><strong id="catalog-gate-count">Katalog dokumen</strong><span>Daftar ini disembunyikan di beranda. Buka saat dibutuhkan, atau ketik judul di kolom Cari di SiPERI.</span></p>
+        <button id="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalog-body">Tampilkan katalog</button>
+      </div>
+      <div id="catalog-body" class="catalog-body">
       <div id="share-panel" class="share-panel" hidden><label for="share-url">Tautan dengan tahun, tahap, dan pencarian yang dipilih</label><input id="share-url" type="url" readonly><p role="status">Salin tautan ini untuk dibagikan ke grup.</p></div>
       <div class="filters">
         <div><label for="year">Tahun sumber</label><select id="year"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="all">Semua tahun</option></select></div>
@@ -187,6 +193,7 @@
       <div id="empty" class="notice" hidden><h3>Belum ada hasil yang cocok</h3><p>Coba kata yang lebih singkat, ubah tahap, atau pilih semua tahun. Tautan 2021 belum tersedia dalam katalog ini.</p><button id="clear-search" type="button">Cari di semua tahun dan tahap</button></div>
       <ul id="results" class="results" aria-label="Dokumen dan akses kerja"></ul>
       <details class="sources"><summary>Lihat halaman sumber katalog</summary><p>Tahun mengikuti halaman sumber. Periksa periode pada dokumen sebelum digunakan. Beberapa halaman dapat memuat dokumen dari tahun lain.</p><ul id="source-list"></ul></details>
+      </div>
     </section>
     <footer><div class="footer-identity"><strong>SiPERI</strong><span>Biro Perencanaan dan Kerja Sama</span><span class="footer-unit">Bagian Penganggaran</span></div><span>Ruang kerja penyusunan, revisi, dan realisasi anggaran. Hak akses dokumen mengikuti sumber.</span><a href="#arsip">Telusuri arsip</a></footer>
   </main>

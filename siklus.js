@@ -57,6 +57,84 @@
     }
   }
 
+  // Pengalih periode: enam periode diringkas menjadi satu panel agar siklus tidak memanjang ke bawah.
+  // Bawaannya periode bulan ini. Tanpa JavaScript, daftar lengkap tetap tampil.
+  const cycle = list.closest('.cycle');
+  const tabs = document.createElement('div');
+  tabs.className = 'period-tabs';
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Periode tahun anggaran');
+  const buttons = periods.map((period, index) => {
+    const heading = period.querySelector('.period-month');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = `periode-${index + 1}`;
+    button.className = 'period-tab';
+    button.setAttribute('role', 'tab');
+    period.id = `${button.id}-isi`;
+    period.setAttribute('role', 'tabpanel');
+    period.setAttribute('aria-labelledby', button.id);
+    button.setAttribute('aria-controls', period.id);
+    const dot = document.createElement('span');
+    dot.className = 'period-tab-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'period-tab-label';
+    label.textContent = heading.firstChild.textContent.trim();
+    button.append(dot, label);
+    if (period === current) {
+      const mark = document.createElement('span');
+      mark.className = 'period-tab-now';
+      mark.textContent = 'Bulan ini';
+      button.append(mark);
+      button.classList.add('is-now');
+    }
+    return button;
+  });
+  tabs.append(...buttons);
+  (cycle.querySelector('.cycle-lanes') || list).before(tabs);
+  list.setAttribute('role', 'presentation');
+  cycle.classList.add('is-tabbed');
+
+  let selected = -1;
+  function select(index, focus) {
+    if (index === selected) { if (focus) buttons[index].focus({ preventScroll: true }); return; }
+    const first = selected < 0;
+    selected = index;
+    buttons.forEach((button, i) => {
+      const on = i === index;
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+      button.classList.toggle('is-past', i < index);
+      periods[i].hidden = !on;
+      periods[i].classList.toggle('is-active', on);
+    });
+    // Di ponsel deret periode bisa digeser; periode terpilih dibawa ke dalam pandangan tanpa menggulir halaman.
+    if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: Math.max(0, buttons[index].offsetLeft - 24), behavior: first || !motion() ? 'auto' : 'smooth' });
+    if (focus) buttons[index].focus({ preventScroll: true });
+    if (first) return;
+    // Perpindahan periode: panel baru langsung utuh, isinya bergeser masuk sedikit searah pilihan.
+    const panel = periods[index];
+    panel.classList.add('is-in');
+    if (motion() && panel.animate) {
+      for (const [i, lane] of [...panel.querySelectorAll('.lane')].entries()) {
+        lane.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 360, delay: i * 60, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+      }
+    }
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => select(index, false));
+    button.addEventListener('keydown', event => {
+      const last = buttons.length - 1;
+      const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+  select(Math.max(0, periods.indexOf(current)), false);
+
   // Peta dimuat sebagai SVG inline agar garis persil dapat digambar saat halaman dibuka.
   // Bila gagal, lapisan kembali memakai gambar latar biasa.
   const layers = [...document.querySelectorAll('.map-layer')];
@@ -102,10 +180,6 @@
   }
 
   const hero = document.querySelector('.intro');
-  const rail = document.createElement('li');
-  rail.className = 'cycle-rail';
-  rail.setAttribute('aria-hidden', 'true');
-  list.prepend(rail);
   // Lapisan parallax dan kecepatannya (bagian dari tinggi layar per satu layar gulir).
   const drift = [
     ...[...document.querySelectorAll('.map-far')].map(node => ({ node, speed: .16, prop: 'transform' })),
@@ -114,23 +188,12 @@
     ...(document.getElementById('now-card') ? [{ node: document.getElementById('now-card'), speed: -.03, prop: 'translate' }] : [])
   ];
   let frame = 0;
-  let listVisible = false;
   let heroVisible = true;
   let viewHeight = innerHeight;
-  let lastRail = -1;
   let lastHero = -1;
 
   function render() {
     frame = 0;
-    const middle = viewHeight * .45;
-    if (listVisible) {
-      const box = list.getBoundingClientRect();
-      const progress = Math.round(Math.max(0, Math.min(1, (middle - box.top) / box.height)) * 1000) / 1000;
-      if (progress !== lastRail) { rail.style.transform = `scaleY(${progress})`; lastRail = progress; }
-      let active = null;
-      for (const period of periods) if (period.getBoundingClientRect().top <= middle) active = period;
-      for (const period of periods) if (period.classList.contains('is-active') !== (period === active)) period.classList.toggle('is-active', period === active);
-    }
     // Kemajuan gulir di hero (0 di atas, 1 setelah satu layar) menggeser lapisan parallax secara langsung.
     if (hero && heroVisible) {
       const on = motion();
@@ -149,11 +212,8 @@
   }
   const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { listVisible = entry.isIntersecting; schedule(); }, { rootMargin: '20% 0px' }).observe(list);
-    if (hero) new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; schedule(); }).observe(hero);
-  } else {
-    listVisible = true;
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; schedule(); }).observe(hero);
   }
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('siperi-motion', () => { lastHero = -1; schedule(); });

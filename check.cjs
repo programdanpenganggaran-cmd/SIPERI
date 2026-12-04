@@ -64,6 +64,22 @@ const tick = () => new Promise(resolve=>setImmediate(resolve));
   }
   location.hash='#beranda';vm.runInContext('route()',context);
   assert.equal(document.getElementById('results').children.length,138);
+  // Beranda: katalog terlipat sampai diminta, lalu bisa dilipat lagi.
+  assert.equal(document.getElementById('catalog-body').hidden,true);
+  assert.equal(document.getElementById('catalog-gate').hidden,false);
+  assert.match(document.getElementById('catalog-gate-count').textContent,/^138 tautan/);
+  document.getElementById('catalog-toggle').handlers.click();
+  assert.equal(document.getElementById('catalog-body').hidden,false);
+  document.getElementById('catalog-toggle').handlers.click();
+  assert.equal(document.getElementById('catalog-body').hidden,true);
+  document.getElementById('search').value='template';document.getElementById('search').handlers.input();
+  assert.equal(document.getElementById('catalog-body').hidden,false);
+  location.hash='#beranda?tahun=2025';vm.runInContext('route()',context);
+  assert.equal(document.getElementById('catalog-body').hidden,false);
+  location.hash='#pagu';vm.runInContext('route()',context);
+  assert.equal(document.getElementById('catalog-gate').hidden,true);
+  assert.equal(document.getElementById('catalog-body').hidden,false);
+  location.hash='#beranda';vm.runInContext('route()',context);
   assert.equal(services.monitoring.length,1);
   const publicData = JSON.stringify(services);
   assert.ok(!publicData.includes('16x1RVNcvO3x9iPnN5yffEj1dZXSvIcizrBiKkppA66_07A6kzbg_VKnO'));

@@ -12,6 +12,7 @@ types['.svg'] = 'image/svg+xml';
 types['.woff2'] = 'font/woff2';
 types['.txt'] = 'text/plain; charset=utf-8';
 types['.xml'] = 'application/xml; charset=utf-8';
+files['/bidik/']='bidik/index.html';files['/bidik']='bidik/index.html';
 files['/atr-bpn.png']='atr-bpn.png';
 types['.png']='image/png';
 for(const file of ['buku-saku.js','buku-saku.json','buku-saku-revisi-2026.pdf']) files['/'+file]=file;
