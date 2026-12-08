@@ -1,4 +1,4 @@
-import { retrieve, officialDirectory, promptFor, knowledgeVersion } from './retrieval.mjs';
+import { retrieve, officialDirectory, promptFor, legalSearchLinks, knowledgeVersion } from './retrieval.mjs';
 const encoder = new TextEncoder();
 const warning = 'Ringkasan AI dapat keliru. Periksa halaman sumber dan aturan resmi sebelum mengambil keputusan. Arsip Drive privat belum diindeks.';
 export class DailyBudget {
@@ -69,9 +69,10 @@ export default {
       });
       const verified = await verification.json();
       if (!verified.success || verified.hostname !== new URL(origin).hostname || verified.action !== 'siperi-ai') return reply({ code: 'VERIFY_REQUIRED', error: 'Verifikasi kedaluwarsa atau belum berhasil. Ulangi verifikasi lalu kirim kembali.' }, 403);
-      const sources = retrieve(previousQuestion || question);
+      const sources = retrieve(previousQuestion ? `${previousQuestion}\n${question}` : question);
       if (!sources.length) {
-        const directory = officialDirectory(`${previousQuestion}\n${question}`);
+        const asked = `${previousQuestion}\n${question}`;
+        const directory = [...officialDirectory(asked), ...legalSearchLinks(asked, [])].filter((link, index, all) => all.findIndex(other => other.url === link.url) === index).slice(0, 4);
         const message = directory.length
           ? 'Belum ada rujukan yang cukup untuk menjawab. Buka naskah atau cari aturan di JDIH melalui tautan berikut. Sebutkan nomor peraturan atau tahun anggaran jika tersedia.'
           : 'Belum ada rujukan yang cukup untuk menjawab. Sebutkan topik, istilah, atau tahun yang dimaksud.';
@@ -84,10 +85,13 @@ export default {
       const output = await env.AI.run(env.AI_MODEL, { messages, max_tokens: 512, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
       let text = (output.choices?.[0]?.message?.content || output.response || '').trim();
       if (!text) throw new Error('EMPTY_RESPONSE');
-      const citations = [...text.matchAll(/\[(\d+)\]/g)].map(match => Number(match[1]));
-      if (!citations.length || citations.some(number => number < 1 || number > sources.length)) return reply({ reply: 'Rujukan terkait ditemukan, tetapi jawaban AI belum dapat dipastikan dukungan sumbernya. Buka halaman berikut untuk memeriksa langsung.', grounded: false, sources: sources.map(({ title, url, page }) => ({ title, url, page })), warning });
+      const listed = [...sources.map(({ title, url, page }) => ({ title, url, page })), ...legalSearchLinks(`${previousQuestion}\n${question}`, sources)];
+      // Penanda sumber palsu (mis. [99]) dibuang; jawaban tetap ditampilkan bersama halaman rujukannya.
+      text = text.replace(/\s*\[(\d+)\]/g, (mark, number) => Number(number) >= 1 && Number(number) <= sources.length ? mark : '');
       text = text.replace(/https?:\/\/\S+/g, '(lihat tautan sumber di bawah)').slice(0, 5000);
-      return reply({ reply: text, grounded: true, sources: sources.map(({ title, url, page }) => ({ title, url, page })), warning });
+      const grounded = /\[\d+\]/.test(text);
+      if (!grounded) text = `${text}\n\n(Jawaban ini belum ditandai nomor sumbernya. Cocokkan dengan halaman rujukan di bawah.)`;
+      return reply({ reply: text, grounded, sources: listed, warning });
     } catch (error) {
       const badRequest = ['JSON_REQUIRED', 'INVALID_JSON', 'BODY_TOO_LARGE'].includes(error.message);
       if (badRequest) return reply({ error: 'Format permintaan tidak valid atau terlalu besar.' }, error.message === 'BODY_TOO_LARGE' ? 413 : 400);
