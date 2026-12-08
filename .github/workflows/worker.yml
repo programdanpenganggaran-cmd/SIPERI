@@ -1,0 +1,55 @@
+# Deploy Asisten SiPERI (Cloudflare Worker) tanpa laptop.
+# Berjalan saat kode worker atau sumber pengetahuannya (Buku Saku, katalog, layanan) berubah di main,
+# atau lewat tombol "Run workflow". Butuh secret repo CLOUDFLARE_API_TOKEN
+# (template "Edit Cloudflare Workers"); ID akun bukan rahasia dan ditulis di bawah.
+name: Deploy Asisten SiPERI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/**'
+      - 'buku-saku.json'
+      - 'catalog-sources.json'
+      - 'services.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: d0c9a26bd4365c589a653db0a275b556
+      WORKER_URL: https://siperi-assistant-api.siperi-cloudflare.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bangun pengetahuan dan uji backend
+        run: |
+          node cloudflare/build-knowledge.mjs
+          node cloudflare/check.mjs
+      - name: Deploy worker
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::Secret CLOUDFLARE_API_TOKEN belum diisi."; exit 1; fi
+          npx --yes wrangler@4.158.0 deploy
+      - name: Cek kesehatan
+        run: |
+          for i in 1 2 3; do
+            body=$(curl -fsS -m 20 "$WORKER_URL/health") && break || sleep 5
+          done
+          echo "$body"
+          echo "$body" | grep -q '"configured":true'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://contoh-asing.com' -H 'content-type: application/json' -d '{"question":"tes"}' "$WORKER_URL/")
+          test "$code" = 403 || { echo "::error::Origin asing tidak ditolak (HTTP $code)"; exit 1; }
