@@ -1,29 +1,26 @@
 'use strict';
-const elements = Object.fromEntries(['search','year','stage','category','results','status','empty','error','retry','source-list','catalog-title'].map(id => [id, document.getElementById(id)]));
+const elements = Object.fromEntries(['search','year','stage','category','results','status','empty','error','retry','catalog-title'].map(id => [id, document.getElementById(id)]));
 let sources = [];
 let resources = [];
 let serviceResources = [];
 let page = 'beranda';
 let knowledgeTopic = 'all';
-// Di beranda katalog dilipat. Terbuka saat diminta, saat ada pencarian, atau saat tautan membawa filter.
-let catalogOpen = false;
+// Katalog publik hanya memuat Peraturan, Pedoman, dan Informasi (lihat check.cjs).
+// Beranda tidak menampilkan katalog; pencarian dari beranda dibuka di Pusat Pengetahuan.
 const knowledgeTopics = {
-  regulasi: /peraturan|pedoman|referensi|kodefikasi|struktur/i,
-  biaya: /\bsbk\b|\bsbm\b/i,
-  template: /template|\btor\b|\brab\b/i,
-  pembahasan: /penelaahan|berita acara|penelitian|reviu|review/i,
-  materi: /materi|paparan|informasi|dokumentasi/i
+  regulasi: /peraturan|pedoman/i,
+  materi: /informasi/i
 };
 const pageInfo = {
   pengetahuan: ['Pusat Pengetahuan Anggaran', 'Pengetahuan bersama, pekerjaan lebih mudah.', 'Jelajahi rujukan, contoh dokumen, dan panduan anggaran menurut kebutuhan.'],
   'buku-saku': ['Buku Saku Revisi Anggaran', 'Panduan revisi, siap dijelajahi.', 'Baca buku, telusuri topik, dan temukan halaman yang dibutuhkan.'],
   monitoring: ['PANTAU ATR/BPN', 'Pantau anggaran unit kerjamu.', 'Buka aplikasi Peta Anggaran Terintegrasi Antar Unit untuk memantau anggaran dan realisasi.'],
   beranda: ['Ruang kerja anggaran', 'Anggaran ATR/BPN, dari pagu sampai realisasi.', 'Temukan dokumen penyusunan, revisi, dan kelengkapan penganggaran dalam satu tempat.'],
-  pagu: ['Penyusunan Anggaran', 'Susun anggaran dengan referensi yang tepat.', 'Pilih tahun sumber dan tahap untuk menemukan pagu, template, serta dokumen pendukung.'],
-  revisi: ['Revisi Anggaran', 'Dari usulan sampai penelaahan.', 'Akses dokumen proses revisi dan spreadsheet informasi progres.'],
-  pok: ['POK SEKJEN', 'Rencana kegiatan, menurut unit kerja.', 'Buka dokumen Petunjuk Operasional Kegiatan Sekretariat Jenderal.'],
-  realisasi: ['Realisasi Anggaran', 'Telusuri dokumen pelaksanaan anggaran.', 'Dokumen bulanan dan arsip realisasi yang tersedia dari sumber SiPERI.'],
-  arsip: ['Arsip SiPERI', 'Dokumen lama tetap mudah dijangkau.', 'Telusuri katalog tahun sebelum 2026. Arsip 2021 belum tersedia.']
+  pagu: ['Penyusunan Anggaran', 'Susun anggaran dengan referensi yang tepat.', 'Pilih tahun sumber dan tahap untuk menemukan peraturan, pedoman, dan informasi penyusunan.'],
+  revisi: ['Revisi Anggaran', 'Dari usulan sampai penelaahan.', 'Peraturan revisi anggaran dan Buku Saku Revisi.'],
+  pok: ['POK SEKJEN', 'Rencana kegiatan, menurut unit kerja.', 'Petunjuk Operasional Kegiatan Sekretariat Jenderal dibagikan melalui jalur internal.'],
+  realisasi: ['Realisasi Anggaran', 'Telusuri dokumen pelaksanaan anggaran.', 'Pantau ringkasan realisasi di PANTAU ATR/BPN; dokumen rinci melalui jalur internal.'],
+  arsip: ['Arsip SiPERI', 'Dokumen lama tetap mudah dijangkau.', 'Peraturan, pedoman, dan informasi tahun sebelum 2026.']
 };
 function route() {
   const [requested, queryString = ''] = location.hash.slice(1).split('?');
@@ -55,16 +52,25 @@ function route() {
   document.getElementById('pocket-book').hidden = page !== 'buku-saku';
   document.getElementById('main').classList?.toggle('reading-book',page === 'buku-saku');
   document.getElementById('main').classList?.toggle('is-home',page === 'beranda');
-  document.getElementById('katalog').hidden = page === 'buku-saku';
+  // Halaman tanpa dokumen publik (POK, Realisasi) hanya menampilkan catatan akses.
+  const hasPublic = page !== 'buku-saku' && page !== 'beranda' && (!['monitoring','revisi','pok','realisasi'].includes(page) || serviceResources.some(item => item.service === page));
+  document.getElementById('katalog').hidden = !hasPublic;
   document.getElementById('search-form').hidden = page === 'buku-saku';
-  document.getElementById('scroll-data').hidden = page === 'buku-saku';
+  document.getElementById('scroll-data').hidden = page !== 'beranda' && !hasPublic;
   const scrollCue = document.getElementById('scroll-data');
   scrollCue.href = page === 'beranda' ? '#siklus' : '#katalog';
   if (scrollCue.lastElementChild) scrollCue.lastElementChild.textContent = page === 'beranda' ? 'Lihat siklus setahun' : 'Lihat katalog dokumen';
   if(page === 'buku-saku' && window.renderPocketBook) window.renderPocketBook();
   document.getElementById('stage-filter').hidden = page !== 'pagu';
   const note = document.getElementById('page-note');
-  const notes = {pok:'Dokumen POK tersedia untuk delapan unit kerja. Dashboard angka realisasi belum terhubung ke sumber data; tidak ada angka simulasi yang ditampilkan.',realisasi:'Sumber yang terbaca memuat Januari dan Februari 2026 serta arsip 2025. Bulan lain belum tersedia dalam katalog.',revisi:'Tautan dari website dan Linktree dipertahankan terpisah. Periode yang belum diketahui ditandai, bukan diasumsikan sebagai tahun 2026.'};
+  const internal = 'Hubungi Bagian Penganggaran, Biro Perencanaan dan Kerja Sama.';
+  const notes = {
+    pagu:'Katalog publik memuat peraturan, pedoman, dan informasi. Distribusi pagu, TPNBP, template, kelengkapan, dan berita acara dibagikan melalui jalur internal. ' + internal,
+    revisi:'Yang tampil di sini hanya peraturan. Usulan revisi, hasil reviu, dan penelaahan dibagikan melalui jalur internal. ' + internal,
+    pok:'Dokumen POK unit kerja tidak dipublikasikan di SiPERI. Untuk memperolehnya, ' + internal.charAt(0).toLowerCase() + internal.slice(1),
+    realisasi:'Data realisasi per unit kerja tidak dipublikasikan di SiPERI. Ringkasan anggaran dapat dipantau di PANTAU ATR/BPN. Untuk dokumen rinci, ' + internal.charAt(0).toLowerCase() + internal.slice(1),
+    arsip:'Arsip publik hanya memuat peraturan, pedoman, dan informasi tahun sebelumnya.'
+  };
   note.textContent = notes[page] || '';
   note.hidden = !notes[page];
   if(page === 'monitoring') {note.hidden=true;}
@@ -74,9 +80,8 @@ function route() {
   elements.search.value = '';
   if(['all','2022','2023','2024','2025','2026'].includes(params.get('tahun'))) elements.year.value = params.get('tahun');
   if(page === 'pagu' && ['all','Pagu Anggaran','Pagu Alokasi'].includes(params.get('tahap'))) elements.stage.value = params.get('tahap');
-  if(['all','Pagu & TPNBP','Template & referensi','Kelengkapan & reviu','Materi & informasi'].includes(params.get('kelompok'))) elements.category.value = params.get('kelompok');
+  if(['all','Peraturan & pedoman','Informasi'].includes(params.get('kelompok'))) elements.category.value = params.get('kelompok');
   elements.search.value = params.get('cari') || '';
-  catalogOpen = page !== 'beranda' || params.size > 0;
   document.getElementById('share-panel').hidden = true;
   render();
   animatePage();
@@ -115,10 +120,7 @@ function showShare(focus = true) {
 }
 const normalize = value => value.toLocaleLowerCase('id').replace(/[^a-z0-9]+/g, ' ').trim();
 function category(title) {
-  if (/reviu|review|kelengkapan|kelang|berita acara|pemberkasan|administrasi|penelitian/i.test(title)) return 'Kelengkapan & reviu';
-  if (/template|sbk|peraturan|pedoman|referensi|struktur|major project|prioritas|koridor|rekap ro/i.test(title)) return 'Template & referensi';
-  if (/pagu|tpnbp/i.test(title)) return 'Pagu & TPNBP';
-  return 'Materi & informasi';
+  return /peraturan|pedoman/i.test(title) ? 'Peraturan & pedoman' : 'Informasi';
 }
 function sourceType(url) {
   if (url.includes('script.google.com/macros/') || url.includes('siperi.id/pantau')) return 'Aplikasi PANTAU';
@@ -161,29 +163,9 @@ function render() {
     row.append(copy, textElement('span', sourceType(item.url), 'result-type'));
     elements.results.append(row);
   }
-  if (query) catalogOpen = true;
-  const folded = page === 'beranda' && !catalogOpen;
-  document.getElementById('catalog-gate').hidden = page !== 'beranda';
-  document.getElementById('catalog-body').hidden = folded;
-  document.getElementById('share').hidden = folded;
-  document.getElementById('reset').hidden = folded;
-  const poolYears = pool.map(item => item.year).filter(Boolean);
-  const span = poolYears.length ? `, ${Math.min(...poolYears)}⁠–⁠${Math.max(...poolYears)}` : '';
-  document.getElementById('catalog-gate-count').textContent = `${pool.length} tautan dokumen dan aplikasi${span}.`;
-  const toggle = document.getElementById('catalog-toggle');
-  toggle.textContent = folded ? 'Tampilkan katalog' : 'Sembunyikan katalog';
-  toggle.setAttribute?.('aria-expanded', String(!folded));
   elements.empty.hidden = matches.length > 0;
   elements.status.textContent = `${matches.length} akses ditemukan${query ? ` untuk “${elements.search.value}”` : ''}`;
   elements['catalog-title'].textContent = `${pageInfo[page][0]} · ${elements.year.value === 'all' ? 'Semua tahun' : elements.year.value}`;
-  const visibleSources = sources.filter(s => (elements.year.value === 'all' || s.year === Number(elements.year.value)) && (elements.stage.value === 'all' || s.stage === elements.stage.value));
-  elements['source-list'].replaceChildren(...visibleSources.map(source => {
-    const li = document.createElement('li');
-    const link = textElement('a', `${source.stage} ${source.year} · Linktree asli`);
-    link.href = source.url;
-    li.append(link);
-    return li;
-  }));
 }
 async function load() {
   document.getElementById('catalog-loading').hidden = false;
@@ -214,16 +196,13 @@ async function load() {
     elements.status.textContent = 'Katalog belum tersedia.';
   } finally { elements.retry.disabled = false; document.getElementById('catalog-loading').hidden = true; }
 }
-document.getElementById('catalog-toggle').addEventListener('click', () => {
-  catalogOpen = !catalogOpen;
-  // Menutup katalog juga mengosongkan pencarian dan filter, agar tidak langsung terbuka lagi.
-  if (!catalogOpen) {elements.search.value='';elements.year.value='all';elements.stage.value='all';elements.category.value='all';history.replaceState(null,'','#'+page);}
-  render();
-  if (catalogOpen && document.documentElement?.classList?.contains('motion-ok')) {
-    document.getElementById('catalog-body').animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}], {duration:260,easing:'cubic-bezier(.22,1,.36,1)'});
-  }
+document.getElementById('search-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const query = elements.search.value.trim();
+  // Halaman tanpa katalog (beranda, POK, Realisasi): pencarian dibuka di Pusat Pengetahuan.
+  if (document.getElementById('katalog').hidden) {location.hash = '#pengetahuan' + (query ? '?cari=' + encodeURIComponent(query) : ''); return;}
+  render(); document.getElementById('katalog').scrollIntoView({block:'start'});
 });
-document.getElementById('search-form').addEventListener('submit', event => {event.preventDefault(); catalogOpen = true; render(); document.getElementById('katalog').scrollIntoView({block:'start'});});
 document.getElementById('scroll-data').addEventListener('click', event => {
   event.preventDefault();
   const target = document.getElementById(page === 'beranda' ? 'siklus' : 'katalog');

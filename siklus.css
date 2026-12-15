@@ -219,20 +219,6 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
   .cycle.is-tabbed .period { padding: 18px 0 28px; gap: 22px; }
 }
 
-/* Katalog terlipat di beranda (app.js). */
-.catalog-gate { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 22px 24px; background: var(--raised); border: 1px solid var(--line); border-radius: 8px; }
-.catalog-gate p { display: grid; gap: 4px; max-width: 64ch; margin: 0; }
-.catalog-gate strong { color: var(--text); font-size: 1.05rem; font-weight: 700; }
-.catalog-gate p span { color: var(--muted); font-size: .9rem; line-height: 1.6; }
-.catalog-gate button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; border-radius: 6px; }
-.catalog-gate button::after { content: ''; width: 9px; height: 9px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .25s cubic-bezier(.22, 1, .36, 1), margin .25s ease; }
-.catalog-gate button[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
-.catalog-gate + .catalog-body:not([hidden]) { margin-top: 24px; }
-@media (max-width: 700px) {
-  .catalog-gate { flex-direction: column; align-items: stretch; padding: 18px; }
-  .catalog-gate button { justify-content: center; }
-}
-
 /* Tema gelap. */
 [data-theme=dark] .is-home .intro h1 { color: #fff; }
 [data-theme=dark] .cycle { --lane-now: #8fc0ff; --lane-next: #ffd67a; --now-tint: #1f3a52; }

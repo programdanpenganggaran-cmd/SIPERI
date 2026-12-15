@@ -154,11 +154,7 @@ main { min-width: 0; }
 .share-panel input { font-size: .85rem; }
 .catalog-loading { display: grid; gap: 10px; margin-bottom: 20px; }
 .catalog-loading span { display: block; height: 72px; border: 1px solid var(--line); background: var(--raised); }
-.sources { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-size: .8rem; }
-.sources p { max-width: 750px; line-height: 1.7; }
 summary { min-height: 44px; padding: 12px 0; font-weight: 600; }
-.sources ul { padding-left: 20px; }
-.sources a { display: inline-block; padding: 9px 0; }
 .knowledge-center { padding: 54px var(--gutter); background: var(--surface); border-bottom: 1px solid var(--line); }
 .knowledge-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; }
 .knowledge-heading h2 { max-width: 680px; font-size: clamp(2rem,3.3vw,3rem); margin-bottom: 18px; }
@@ -488,3 +484,4 @@ body[data-motion-enabled] .document-stream i, body[data-motion-enabled] .documen
   .motion-toggle { top: 4px; font-size: .68rem; }
 }
 body:not([data-motion-enabled]) .document-stream i, body:not([data-motion-enabled]) .document-stream i::after, body:not([data-motion-enabled]) .service-art * { animation: none !important; }
+.catalog-scope { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: .8rem; line-height: 1.7; max-width: 750px; }

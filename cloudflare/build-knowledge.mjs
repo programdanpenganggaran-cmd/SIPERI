@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
-const canonical = path.join(root, '../siperi-portal');
-const portal = fs.existsSync(path.join(canonical, 'buku-saku.json')) ? canonical : path.dirname(root);
+// Selalu baca dari repo ini. Salinan lama ../siperi-portal memuat katalog lengkap yang tidak boleh terbit.
+const portal = path.dirname(root);
 const read = name => JSON.parse(fs.readFileSync(path.join(portal, name), 'utf8'));
 const base = 'https://programdanpenganggaran-cmd.github.io/SIPERI/';
 const book = read('buku-saku.json');
