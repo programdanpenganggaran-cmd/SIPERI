@@ -26,10 +26,12 @@ vm.runInContext(fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),context);
 const tick = () => new Promise(resolve=>setImmediate(resolve));
 (async()=>{
   await tick();
-  // Pengaman publikasi: hanya Peraturan, Pedoman, dan Informasi yang boleh ada di data publik.
-  const publicTitle = title => /^(\d+\.\s*)?(peraturan|pedoman|informasi)\b/i.test(title) && !/progres/i.test(title);
+  // Pengaman publikasi: hanya folder Peraturan dan Pedoman 2022 (isinya regulasi publik, diperiksa 2026-12-16).
+  // Folder Informasi dan Peraturan lain memuat data internal: data per satker, notulensi, sandi Zoom.
+  const publicTitle = title => /^(\d+\.\s*)?(peraturan|pedoman)\b/i.test(title);
   for (const source of data.sources) {
     assert.equal(source.url, undefined, 'Tautan Linktree sumber tidak dipublikasikan');
+    assert.equal(source.year, 2022, 'Hanya folder 2022 yang sudah diperiksa');
     for (const item of source.resources) assert.ok(publicTitle(item.title), `Bukan dokumen publik: ${item.title}`);
   }
   for (const [service, items] of Object.entries(services)) for (const item of items) {
@@ -37,21 +39,23 @@ const tick = () => new Promise(resolve=>setImmediate(resolve));
     else assert.ok(publicTitle(item.title), `Bukan dokumen publik: ${item.title}`);
   }
   assert.deepEqual(services.pok, []);
+  assert.deepEqual(services.revisi, []);
   assert.deepEqual(services.realisasi, []);
   const raw = JSON.stringify([...data.sources.flatMap(source => source.resources), ...Object.values(services).flat()]);
-  for (const word of ['POK ', 'Realisasi Anggaran', 'Usulan Revisi', 'DISTRIBUSI', 'KONTROL PAGU', 'TPNBP', 'TEMPLATE', 'BERITA ACARA', 'REVIU', 'linktr.ee']) assert.ok(!raw.toUpperCase().includes(word.toUpperCase()), `Data publik memuat ${word}`);
+  for (const word of ['POK ', 'Realisasi Anggaran', 'Usulan Revisi', 'DISTRIBUSI', 'KONTROL PAGU', 'TPNBP', 'TEMPLATE', 'BERITA ACARA', 'REVIU', 'INFORMASI', 'linktr.ee']) assert.ok(!raw.toUpperCase().includes(word.toUpperCase()), `Data publik memuat ${word}`);
   assert.ok(!raw.includes('16x1RVNcvO3x9iPnN5yffEj1dZXSvIcizrBiKkppA66_07A6kzbg_VKnO'));
   assert.ok(!raw.includes('1ZwabcEZq6warOoEaYLMG6Gqa80otPH8V'));
   for(const source of data.sources) for(const item of source.resources) assert.ok(['https:','http:'].includes(new URL(item.url).protocol));
 
   // Penyusunan: filter tahun, tahap, pencarian, kosong, reset.
-  document.getElementById('year').value='2026';
-  document.getElementById('stage').value='Pagu Anggaran';
-  document.getElementById('year').handlers.change();
-  assert.equal(document.getElementById('results').children.length,1);
+  location.hash='#pagu';vm.runInContext('route()',context);
   assert.equal(document.getElementById('katalog').hidden,false);
+  assert.equal(document.getElementById('results').children.length,4);
+  document.getElementById('year').value='2022';
+  document.getElementById('stage').value='Pagu Alokasi';
+  document.getElementById('stage').handlers.change();
+  assert.equal(document.getElementById('results').children.length,2);
   document.getElementById('reset').handlers.click();
-  assert.equal(document.getElementById('results').children.length,14);
   document.getElementById('search').value='pedoman';
   document.getElementById('search').handlers.input();
   assert.equal(document.getElementById('results').children.length,2);
@@ -60,14 +64,14 @@ const tick = () => new Promise(resolve=>setImmediate(resolve));
   assert.equal(document.getElementById('results').children.length,0);
   assert.equal(document.getElementById('empty').hidden,false);
   document.getElementById('reset').handlers.click();
-  assert.equal(document.getElementById('results').children.length,14);
+  assert.equal(document.getElementById('results').children.length,4);
   failFetch=true;
   await document.getElementById('retry').handlers.click();
   assert.equal(document.getElementById('error').hidden,false);
   failFetch=false;
   await document.getElementById('retry').handlers.click();
   assert.equal(document.getElementById('error').hidden,true);
-  assert.equal(document.getElementById('results').children.length,14);
+  assert.equal(document.getElementById('results').children.length,4);
 
   // Beranda: tidak ada katalog; pencarian diteruskan ke Pusat Pengetahuan.
   location.hash='#beranda';vm.runInContext('route()',context);
@@ -77,36 +81,31 @@ const tick = () => new Promise(resolve=>setImmediate(resolve));
   assert.equal(location.hash,'#pengetahuan?cari=peraturan');
   vm.runInContext('route()',context);
   assert.equal(document.getElementById('katalog').hidden,false);
-  assert.equal(document.getElementById('results').children.length,3);
+  assert.equal(document.getElementById('results').children.length,2);
 
-  // Layanan: POK dan Realisasi hanya menampilkan catatan akses internal.
-  for (const service of ['pok','realisasi']) {
+  // Revisi, POK, Realisasi: hanya catatan akses internal.
+  for (const service of ['revisi','pok','realisasi']) {
     location.hash='#'+service;vm.runInContext('route()',context);
     assert.equal(document.getElementById('katalog').hidden,true);
     assert.equal(document.getElementById('page-note').hidden,false);
     assert.match(document.getElementById('page-note').textContent,/Bagian Penganggaran/);
   }
-  for (const service of ['monitoring','revisi']) {
-    location.hash='#'+service;vm.runInContext('route()',context);
-    assert.equal(document.getElementById('katalog').hidden,false);
-    assert.equal(document.getElementById('results').children.length,services[service].length);
-  }
-  location.hash='#arsip';vm.runInContext('route()',context);
-  assert.equal(document.getElementById('results').children.length,13);
-  location.hash='#pagu?tahun=2025&tahap=Pagu+Alokasi';vm.runInContext('route()',context);
+  location.hash='#monitoring';vm.runInContext('route()',context);
+  assert.equal(document.getElementById('katalog').hidden,false);
   assert.equal(document.getElementById('results').children.length,1);
-  assert.equal(document.getElementById('year').value,'2025');
+  location.hash='#arsip';vm.runInContext('route()',context);
+  assert.equal(document.getElementById('results').children.length,4);
+  location.hash='#pagu?tahun=2022&tahap=Pagu+Alokasi';vm.runInContext('route()',context);
+  assert.equal(document.getElementById('results').children.length,2);
+  assert.equal(document.getElementById('year').value,'2022');
   document.getElementById('share').handlers.click();
-  assert.ok(document.getElementById('share-url').value.includes('tahun=2025'));
+  assert.ok(document.getElementById('share-url').value.includes('tahun=2022'));
   location.hash='#pagu?tahun=invalid&tahap=invalid';vm.runInContext('route()',context);
-  assert.equal(document.getElementById('results').children.length,14);
+  assert.equal(document.getElementById('results').children.length,4);
   location.hash='#pengetahuan?topik=regulasi';vm.runInContext('route()',context);
-  assert.ok(document.getElementById('results').children.length>0);
-  assert.ok(document.getElementById('results').children.every(row=>/peraturan|pedoman/i.test(row.children[0].children[1].children[0].textContent)));
+  assert.equal(document.getElementById('results').children.length,4);
   document.getElementById('share').handlers.click();assert.ok(document.getElementById('share-url').value.includes('topik=regulasi'));
-  location.hash='#pengetahuan?topik=materi';vm.runInContext('route()',context);
-  assert.ok(document.getElementById('results').children.length>0);
   location.hash='#pengetahuan?topik=invalid';vm.runInContext('route()',context);
   assert.equal(document.getElementById('knowledge-center').hidden,false);
-  console.log('PASS: katalog publik hanya peraturan/pedoman/informasi, beranda tanpa katalog, POK/Realisasi catatan internal, filter, pencarian, reset, URL, gagal muat. Tata letak browser tidak diuji.');
+  console.log('PASS: katalog publik hanya peraturan/pedoman 2022, beranda tanpa katalog, Revisi/POK/Realisasi catatan internal, filter, pencarian, reset, URL, gagal muat. Tata letak browser tidak diuji.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

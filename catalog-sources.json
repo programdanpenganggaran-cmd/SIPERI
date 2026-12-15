@@ -1,6 +1,6 @@
 {
   "retrievedOn": "2026-11-02",
-  "note": "Katalog publik SiPERI hanya memuat Peraturan, Pedoman, dan Informasi. Distribusi/kontrol pagu, TPNBP, template, kelengkapan, berita acara, reviu, POK, realisasi, dan usulan revisi dibagikan melalui jalur internal.",
+  "note": "Katalog publik SiPERI hanya memuat folder Peraturan dan Pedoman 2022 yang isinya regulasi publik (diperiksa 2026-12-16). Folder Informasi dan Peraturan lain memuat data internal sehingga tidak dipublikasikan.",
   "sources": [
     {
       "year": 2022,
@@ -13,10 +13,6 @@
         {
           "title": "4. Pedoman Penyusunan RKAKL",
           "url": "https://drive.google.com/drive/folders/1yQTQp4kB187uCCV1_Bif-Op8UqAyW0ju?usp=sharing"
-        },
-        {
-          "title": "11. Informasi",
-          "url": "https://drive.google.com/drive/folders/1v60kgpODOg2pbTrqzOwgCWvJdgbO73eU?usp=sharing"
         }
       ]
     },
@@ -31,84 +27,6 @@
         {
           "title": "4. Pedoman Penyusunan RKAKL Pagu Alokasi Anggaran 2022",
           "url": "https://drive.google.com/drive/folders/148aZ28GbgVsOYR0Lqzyo0xz7WtaeJCch?usp=sharing"
-        },
-        {
-          "title": "Informasi (background zoom, Qr Code, pembagian kelompok)",
-          "url": "https://drive.google.com/drive/folders/14eTVTD5Zx464Mac01TUmMoDqPwHIeObN?usp=sharing"
-        }
-      ]
-    },
-    {
-      "year": 2023,
-      "stage": "Pagu Anggaran",
-      "resources": [
-        {
-          "title": "INFORMASI",
-          "url": "https://drive.google.com/drive/folders/1NG-p9xF93t4ytJezeSLIfISGi4CmBPxq"
-        }
-      ]
-    },
-    {
-      "year": 2023,
-      "stage": "Pagu Alokasi",
-      "resources": [
-        {
-          "title": "INFORMASI",
-          "url": "https://drive.google.com/drive/folders/1fuZA7x_rcTmw0EIeUtymkEQvD-XwkHWq"
-        }
-      ]
-    },
-    {
-      "year": 2024,
-      "stage": "Pagu Anggaran",
-      "resources": [
-        {
-          "title": "INFORMASI",
-          "url": "https://drive.google.com/drive/folders/1N0NJ-6ZIO5APh_7Ohjud4ZVt6yFYMfuB?usp=sharing"
-        }
-      ]
-    },
-    {
-      "year": 2024,
-      "stage": "Pagu Alokasi",
-      "resources": [
-        {
-          "title": "Informasi",
-          "url": "https://drive.google.com/drive/folders/18uPo4BoGyXOKhXhQpOS_sQjyFe3nyXIk"
-        }
-      ]
-    },
-    {
-      "year": 2025,
-      "stage": "Pagu Anggaran",
-      "resources": [
-        {
-          "title": "INFORMASI - Google Drive",
-          "url": "https://drive.google.com/drive/folders/1pBYEpAWvAmSrPC2_nm1dccGnr87Wb1KK?usp=drive_link"
-        },
-        {
-          "title": "INFORMASI",
-          "url": "https://drive.google.com/drive/folders/1NnMOjrDdPkd0lL_UAek889ChGFHO6y69"
-        }
-      ]
-    },
-    {
-      "year": 2025,
-      "stage": "Pagu Alokasi",
-      "resources": [
-        {
-          "title": "INFORMASI",
-          "url": "https://drive.google.com/drive/folders/1EdoRwmEfrBBnUCmeARD0S-MgC8J-GKcZ"
-        }
-      ]
-    },
-    {
-      "year": 2026,
-      "stage": "Pagu Anggaran",
-      "resources": [
-        {
-          "title": "INFORMASI",
-          "url": "https://drive.google.com/drive/folders/1cgYlOcJgDreOU9O__3h_1d484Yauh6gd"
         }
       ]
     }

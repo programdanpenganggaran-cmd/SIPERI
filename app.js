@@ -5,22 +5,21 @@ let resources = [];
 let serviceResources = [];
 let page = 'beranda';
 let knowledgeTopic = 'all';
-// Katalog publik hanya memuat Peraturan, Pedoman, dan Informasi (lihat check.cjs).
+// Katalog publik hanya memuat folder Peraturan dan Pedoman 2022 yang isinya regulasi publik (lihat check.cjs).
 // Beranda tidak menampilkan katalog; pencarian dari beranda dibuka di Pusat Pengetahuan.
 const knowledgeTopics = {
-  regulasi: /peraturan|pedoman/i,
-  materi: /informasi/i
+  regulasi: /peraturan|pedoman/i
 };
 const pageInfo = {
   pengetahuan: ['Pusat Pengetahuan Anggaran', 'Pengetahuan bersama, pekerjaan lebih mudah.', 'Jelajahi rujukan, contoh dokumen, dan panduan anggaran menurut kebutuhan.'],
   'buku-saku': ['Buku Saku Revisi Anggaran', 'Panduan revisi, siap dijelajahi.', 'Baca buku, telusuri topik, dan temukan halaman yang dibutuhkan.'],
   monitoring: ['PANTAU ATR/BPN', 'Pantau anggaran unit kerjamu.', 'Buka aplikasi Peta Anggaran Terintegrasi Antar Unit untuk memantau anggaran dan realisasi.'],
   beranda: ['Ruang kerja anggaran', 'Anggaran ATR/BPN, dari pagu sampai realisasi.', 'Temukan dokumen penyusunan, revisi, dan kelengkapan penganggaran dalam satu tempat.'],
-  pagu: ['Penyusunan Anggaran', 'Susun anggaran dengan referensi yang tepat.', 'Pilih tahun sumber dan tahap untuk menemukan peraturan, pedoman, dan informasi penyusunan.'],
-  revisi: ['Revisi Anggaran', 'Dari usulan sampai penelaahan.', 'Peraturan revisi anggaran dan Buku Saku Revisi.'],
+  pagu: ['Penyusunan Anggaran', 'Susun anggaran dengan referensi yang tepat.', 'Pilih tahun sumber dan tahap untuk menemukan peraturan dan pedoman penyusunan.'],
+  revisi: ['Revisi Anggaran', 'Dari usulan sampai penelaahan.', 'Panduan revisi tersedia di Buku Saku Revisi Anggaran.'],
   pok: ['POK SEKJEN', 'Rencana kegiatan, menurut unit kerja.', 'Petunjuk Operasional Kegiatan Sekretariat Jenderal dibagikan melalui jalur internal.'],
   realisasi: ['Realisasi Anggaran', 'Telusuri dokumen pelaksanaan anggaran.', 'Pantau ringkasan realisasi di PANTAU ATR/BPN; dokumen rinci melalui jalur internal.'],
-  arsip: ['Arsip SiPERI', 'Dokumen lama tetap mudah dijangkau.', 'Peraturan, pedoman, dan informasi tahun sebelum 2026.']
+  arsip: ['Arsip SiPERI', 'Dokumen lama tetap mudah dijangkau.', 'Peraturan dan pedoman penyusunan tahun sebelumnya.']
 };
 function route() {
   const [requested, queryString = ''] = location.hash.slice(1).split('?');
@@ -65,11 +64,11 @@ function route() {
   const note = document.getElementById('page-note');
   const internal = 'Hubungi Bagian Penganggaran, Biro Perencanaan dan Kerja Sama.';
   const notes = {
-    pagu:'Katalog publik memuat peraturan, pedoman, dan informasi. Distribusi pagu, TPNBP, template, kelengkapan, dan berita acara dibagikan melalui jalur internal. ' + internal,
-    revisi:'Yang tampil di sini hanya peraturan. Usulan revisi, hasil reviu, dan penelaahan dibagikan melalui jalur internal. ' + internal,
+    pagu:'Katalog publik hanya memuat peraturan dan pedoman. Distribusi pagu, TPNBP, template, informasi kegiatan, kelengkapan, dan berita acara dibagikan melalui jalur internal. ' + internal,
+    revisi:'Usulan revisi, surat, hasil reviu, dan penelaahan dibagikan melalui jalur internal. Panduan umumnya ada di Buku Saku Revisi Anggaran. ' + internal,
     pok:'Dokumen POK unit kerja tidak dipublikasikan di SiPERI. Untuk memperolehnya, ' + internal.charAt(0).toLowerCase() + internal.slice(1),
     realisasi:'Data realisasi per unit kerja tidak dipublikasikan di SiPERI. Ringkasan anggaran dapat dipantau di PANTAU ATR/BPN. Untuk dokumen rinci, ' + internal.charAt(0).toLowerCase() + internal.slice(1),
-    arsip:'Arsip publik hanya memuat peraturan, pedoman, dan informasi tahun sebelumnya.'
+    arsip:'Arsip publik hanya memuat peraturan dan pedoman.'
   };
   note.textContent = notes[page] || '';
   note.hidden = !notes[page];
@@ -80,7 +79,7 @@ function route() {
   elements.search.value = '';
   if(['all','2022','2023','2024','2025','2026'].includes(params.get('tahun'))) elements.year.value = params.get('tahun');
   if(page === 'pagu' && ['all','Pagu Anggaran','Pagu Alokasi'].includes(params.get('tahap'))) elements.stage.value = params.get('tahap');
-  if(['all','Peraturan & pedoman','Informasi'].includes(params.get('kelompok'))) elements.category.value = params.get('kelompok');
+  if(['all','Peraturan & pedoman'].includes(params.get('kelompok'))) elements.category.value = params.get('kelompok');
   elements.search.value = params.get('cari') || '';
   document.getElementById('share-panel').hidden = true;
   render();
@@ -120,7 +119,7 @@ function showShare(focus = true) {
 }
 const normalize = value => value.toLocaleLowerCase('id').replace(/[^a-z0-9]+/g, ' ').trim();
 function category(title) {
-  return /peraturan|pedoman/i.test(title) ? 'Peraturan & pedoman' : 'Informasi';
+  return /peraturan|pedoman/i.test(title) ? 'Peraturan & pedoman' : 'Lainnya';
 }
 function sourceType(url) {
   if (url.includes('script.google.com/macros/') || url.includes('siperi.id/pantau')) return 'Aplikasi PANTAU';

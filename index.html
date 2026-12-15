@@ -153,12 +153,11 @@
       <nav class="knowledge-topics" aria-label="Topik pusat pengetahuan">
         <a href="#pengetahuan" data-knowledge-topic="all">Semua rujukan</a>
         <a href="#pengetahuan?topik=regulasi" data-knowledge-topic="regulasi">Peraturan & pedoman</a>
-        <a href="#pengetahuan?topik=materi" data-knowledge-topic="materi">Informasi</a>
       </nav>
       <div class="knowledge-assistant"><div><h3>Butuh bantuan memahami topik?</h3><p>Asisten di sudut kanan bawah membantu mencari rujukan dan menjelaskan isi Buku Saku Revisi Anggaran, lengkap dengan halaman sumber.</p></div><button id="bot-open-from-library" type="button">Buka asisten</button></div>
-      <p class="knowledge-note">Katalog publik hanya memuat peraturan, pedoman, dan informasi. Dokumen kerja seperti distribusi pagu, POK, realisasi, dan usulan revisi dibagikan melalui jalur internal. Ketersediaan suatu dokumen bukan penetapan bahwa aturannya masih berlaku.</p>
+      <p class="knowledge-note">Katalog publik hanya memuat peraturan dan pedoman. Dokumen kerja seperti distribusi pagu, informasi kegiatan, POK, realisasi, dan usulan revisi dibagikan melalui jalur internal. Ketersediaan suatu dokumen bukan penetapan bahwa aturannya masih berlaku.</p>
     </section>
-    <a id="knowledge-shortcut" class="book-shortcut knowledge-shortcut" href="#pengetahuan" data-reveal><span><small>Budget Knowledge Center</small><strong>Pengetahuan bersama.<br>Pekerjaan lebih mudah.</strong><span>Peraturan, pedoman, dan informasi penganggaran.</span></span><span class="knowledge-shortcut-action">Jelajahi rujukan <span aria-hidden="true">↗</span></span></a>
+    <a id="knowledge-shortcut" class="book-shortcut knowledge-shortcut" href="#pengetahuan" data-reveal><span><small>Budget Knowledge Center</small><strong>Pengetahuan bersama.<br>Pekerjaan lebih mudah.</strong><span>Peraturan dan pedoman penyusunan anggaran.</span></span><span class="knowledge-shortcut-action">Jelajahi rujukan <span aria-hidden="true">↗</span></span></a>
     <section id="pocket-book" class="pocket-book" hidden aria-labelledby="book-title">
       <header class="book-banner"><div><p class="eyebrow">Perpustakaan SiPERI · Edisi 11/2026</p><h2 id="book-title">Buku Saku Revisi Anggaran</h2><p class="book-author">Novriansyah Rosyid Hermawan · 96 halaman</p></div><div class="book-actions"><button type="button" id="book-toggle-toc" aria-expanded="false" aria-controls="book-index">Daftar isi</button><button type="button" id="book-fullscreen">Layar penuh</button><a class="book-download" href="buku-saku-revisi-2026.pdf" download>Unduh PDF</a></div></header>
       <div class="book-layout">
@@ -177,16 +176,16 @@
       <div id="catalog-body" class="catalog-body">
       <div id="share-panel" class="share-panel" hidden><label for="share-url">Tautan dengan tahun, tahap, dan pencarian yang dipilih</label><input id="share-url" type="url" readonly><p role="status">Salin tautan ini untuk dibagikan ke grup.</p></div>
       <div class="filters">
-        <div><label for="year">Tahun sumber</label><select id="year"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="all">Semua tahun</option></select></div>
+        <div><label for="year">Tahun sumber</label><select id="year"><option value="all">Semua tahun</option><option value="2022">2022</option></select></div>
         <div id="stage-filter"><label for="stage">Tahap penyusunan</label><select id="stage"><option>Pagu Anggaran</option><option>Pagu Alokasi</option><option value="all">Semua tahap</option></select></div>
-        <div><label for="category">Kelompok dokumen</label><select id="category"><option value="all">Semua kelompok</option><option>Peraturan & pedoman</option><option>Informasi</option></select></div>
+        <div><label for="category">Kelompok dokumen</label><select id="category"><option value="all">Semua kelompok</option><option>Peraturan & pedoman</option></select></div>
       </div>
       <div class="results-bar"><p id="status" role="status" aria-live="polite">Memuat katalog...</p><span>Urutan sesuai sumber</span></div>
       <div id="catalog-loading" class="catalog-loading" aria-hidden="true"><span></span><span></span><span></span></div>
       <div id="error" class="notice" hidden><h3>Katalog belum dapat dimuat</h3><p>Periksa koneksi, lalu coba kembali.</p><button id="retry" type="button">Muat ulang katalog</button></div>
       <div id="empty" class="notice" hidden><h3>Belum ada hasil yang cocok</h3><p>Coba kata yang lebih singkat, ubah tahap, atau pilih semua tahun. Tautan 2021 belum tersedia dalam katalog ini.</p><button id="clear-search" type="button">Cari di semua tahun dan tahap</button></div>
       <ul id="results" class="results" aria-label="Dokumen dan akses kerja"></ul>
-      <p class="catalog-scope">Katalog publik hanya memuat peraturan, pedoman, dan informasi. Periksa periode pada dokumen sebelum digunakan.</p>
+      <p class="catalog-scope">Katalog publik hanya memuat peraturan dan pedoman. Periksa periode pada dokumen sebelum digunakan.</p>
       </div>
     </section>
     <footer><div class="footer-identity"><strong>SiPERI</strong><span>Biro Perencanaan dan Kerja Sama</span><span class="footer-unit">Bagian Penganggaran</span></div><span>Ruang kerja penyusunan, revisi, dan realisasi anggaran. Hak akses dokumen mengikuti sumber.</span><a href="#arsip">Telusuri arsip</a></footer>
