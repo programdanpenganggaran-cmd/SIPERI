@@ -78,7 +78,7 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
   --lane-now: #155cb5; --lane-next: #8a5a00; --now-tint: #fff7e2;
   --cycle-cols: minmax(160px, .62fr) minmax(0, 1fr) minmax(0, 1fr);
   padding: clamp(64px, 9vw, 128px) var(--gutter) clamp(56px, 7vw, 96px);
-  background: var(--surface); color: var(--text); scroll-margin-top: 80px; outline-offset: -4px;
+  background: transparent; color: var(--text); scroll-margin-top: 80px; outline-offset: -4px; /* latar halaman, sama dengan hero dan bagian lain */
 }
 .cycle-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 20px 64px; margin-bottom: clamp(36px, 5vw, 64px); }
 .cycle-head h2 { margin: 0; font-size: clamp(2.3rem, 4.6vw, 4.2rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; color: var(--text); text-wrap: balance; }
@@ -360,7 +360,7 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 .period-tab-label { font-size: clamp(.9rem, 1.25vw, 1.08rem); line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .period-tab-now { padding: 3px 9px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .7rem; font-weight: 700; line-height: 1.4; }
 .cycle.is-tabbed { --cycle-cols: minmax(0, 1fr) minmax(0, 1fr); }
-.cycle.is-tabbed .cycle-lanes { position: static; }
+.cycle.is-tabbed .cycle-lanes { position: static; background: transparent; }
 .cycle.is-tabbed .cycle-lanes > span:first-child, .cycle.is-tabbed .cycle-list::before { display: none; }
 .cycle.is-tabbed .period { min-height: 0; padding: clamp(26px, 3vw, 36px) 0 clamp(30px, 3.4vw, 40px); }
 .cycle.is-tabbed .period-month { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
