@@ -15,9 +15,11 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 /* ---------- Hero ----------
    Pola situs pemerintah yang rapi (mis. GOV.UK): satu blok biru tua SOLID, tanpa gradasi, peta, atau pastel;
    judul putih, pencarian putih, tombol emas. Badan halaman di bawahnya putih bersih.
-   Elemen .intro dipakai juga oleh halaman lain; semua aturan di sini dibatasi .is-home. */
-body:has(main.is-home) { background: #fff; }
-[data-theme=dark] body:has(main.is-home) { background: var(--canvas); }
+   Elemen .intro dipakai juga oleh halaman lain; aturan hero di bawah dibatasi .is-home.
+   Latar putih berlaku untuk semua halaman (mode terang). */
+body { background: #fff; }
+[data-theme=dark] body { background: var(--canvas); }
+:root:not([data-theme=dark]) main:not(.is-home) .intro { background: #fff; }
 .is-home .topbar { display: none; }
 .is-home .intro, [data-theme=dark] .is-home .intro { --hero-bg: #0c326a; background: var(--hero-bg); color: #fff; border-bottom: 0; }
 [data-theme=dark] .is-home .intro { --hero-bg: #0a2447; }
