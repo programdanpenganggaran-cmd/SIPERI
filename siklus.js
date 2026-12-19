@@ -70,6 +70,7 @@
     button.type = 'button';
     button.id = `periode-${index + 1}`;
     button.className = 'period-tab';
+    button.style.setProperty('--n', index);
     button.setAttribute('role', 'tab');
     period.id = `${button.id}-isi`;
     period.setAttribute('role', 'tabpanel');
@@ -136,7 +137,7 @@
   select(Math.max(0, periods.indexOf(current)), false);
 
   // Bagian muncul sekali saat pertama kali terlihat.
-  const entering = [...document.querySelectorAll('.cycle-head, .period, .aplikasi')];
+  const entering = [...document.querySelectorAll('.cycle-head, .period-tabs, .period, .aplikasi, .rujukan')];
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
