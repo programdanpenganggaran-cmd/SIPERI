@@ -1,6 +1,6 @@
 'use strict';
 // Beranda "Satu tahun anggaran": periode bulan ini, kartu Bulan ini, garis kemajuan,
-// peta persil yang tergambar, parallax hero, dan kemunculan bagian saat digulir.
+// judul per kata, tinggi hero, dan kemunculan bagian saat digulir.
 (() => {
   const root = document.documentElement;
   const list = document.querySelector('.cycle-list');
@@ -135,27 +135,6 @@
   });
   select(Math.max(0, periods.indexOf(current)), false);
 
-  // Peta dimuat sebagai SVG inline agar garis persil dapat digambar saat halaman dibuka.
-  // Bila gagal, lapisan kembali memakai gambar latar biasa.
-  const layers = [...document.querySelectorAll('.map-layer')];
-  for (const layer of layers) {
-    const source = layer.classList.contains('map-far') ? 'peta-kontur.svg' : 'peta-persil.svg';
-    if (!window.fetch) { layer.classList.add('is-static'); continue; }
-    const fallback = setTimeout(() => layer.classList.add('is-static'), 2500);
-    fetch(source).then(response => response.ok ? response.text() : Promise.reject())
-      .then(text => {
-        if (layer.classList.contains('is-static')) return;
-        clearTimeout(fallback);
-        const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
-        if (svg.nodeName !== 'svg') throw new Error('bukan SVG');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('focusable', 'false');
-        layer.append(document.importNode(svg, true));
-        layer.classList.add('is-inline');
-      })
-      .catch(() => { clearTimeout(fallback); layer.classList.add('is-static'); });
-  }
-
   // Bagian muncul sekali saat pertama kali terlihat.
   const entering = [...document.querySelectorAll('.cycle-head, .period, .app-showcase')];
   if ('IntersectionObserver' in window) {
@@ -171,53 +150,29 @@
     entering.forEach(element => element.classList.add('is-in'));
   }
 
-  // Mask penyingkap judul hanya dipakai selama animasinya; setelah selesai dilepas agar judul tidak
-  // menjadi lapisan bermask yang harus disusun ulang setiap kali digulir.
+  // Judul naik per kata dari balik garisnya (hanya transform, dikerjakan GPU). Kata tetap teks biasa,
+  // jadi pembaca layar membaca judul utuh; app.js boleh mengganti judulnya (halaman lain tampil tanpa animasi ini).
   for (const title of document.querySelectorAll('.is-home .intro h1, .cycle-head h2')) {
-    const done = event => { if (event.animationName === 'siperi-reveal') title.classList.add('is-revealed'); };
-    title.addEventListener('animationend', done);
-    title.addEventListener('animationcancel', done);
+    const words = title.textContent.trim().split(/\s+/);
+    title.replaceChildren(...words.flatMap((word, index) => {
+      const outer = document.createElement('span');
+      const inner = document.createElement('span');
+      outer.className = 'kata';
+      inner.textContent = word;
+      inner.style.setProperty('--i', index);
+      outer.append(inner);
+      return index ? [' ', outer] : [outer];
+    }));
   }
 
+  // Hero beranda mengisi sisa layar di bawah header. Parallax hero kini digerakkan CSS
+  // (animation-timeline), jadi tidak ada skrip yang berjalan setiap kali digulir.
   const hero = document.querySelector('.intro');
-  // Lapisan parallax dan kecepatannya (bagian dari tinggi layar per satu layar gulir).
-  const drift = [
-    ...[...document.querySelectorAll('.map-far')].map(node => ({ node, speed: .16, prop: 'transform' })),
-    ...[...document.querySelectorAll('.map-near')].map(node => ({ node, speed: .38, prop: 'transform' })),
-    ...[...document.querySelectorAll('.is-home .intro h1, .is-home .intro > p:not(.eyebrow)')].map(node => ({ node, speed: -.07, prop: 'translate' })),
-    ...(document.getElementById('now-card') ? [{ node: document.getElementById('now-card'), speed: -.03, prop: 'translate' }] : [])
-  ];
-  let frame = 0;
-  let heroVisible = true;
-  let viewHeight = innerHeight;
-  let lastHero = -1;
-
-  function render() {
-    frame = 0;
-    // Kemajuan gulir di hero (0 di atas, 1 setelah satu layar) menggeser lapisan parallax secara langsung.
-    if (hero && heroVisible) {
-      const on = motion();
-      const progress = on ? Math.max(0, Math.min(1, scrollY / Math.max(1, hero.offsetTop + hero.offsetHeight))) : 0;
-      const shift = Math.round(progress * viewHeight * 10) / 10;
-      if (shift !== lastHero) {
-        lastHero = shift;
-        for (const { node, speed, prop } of drift) {
-          const y = (shift * speed).toFixed(1);
-          if (!on) node.style[prop] = '';
-          else if (prop === 'transform') node.style.transform = `translate3d(0, ${y}px, 0)`;
-          else node.style.translate = `0 ${y}px`;
-        }
-      }
-    }
+  function sizeLanding() {
+    if (!hero || !hero.getClientRects().length) return;
+    hero.style.setProperty('--landing-top', `${Math.max(0, hero.getBoundingClientRect().top + scrollY)}px`);
   }
-  const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
-
-  if (hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; schedule(); }).observe(hero);
-  }
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('siperi-motion', () => { lastHero = -1; schedule(); });
-  addEventListener('resize', () => { viewHeight = innerHeight; lastHero = -1; schedule(); }, { passive: true });
-  addEventListener('hashchange', schedule);
-  schedule();
+  addEventListener('resize', sizeLanding, { passive: true });
+  addEventListener('hashchange', () => requestAnimationFrame(sizeLanding));
+  sizeLanding();
 })();

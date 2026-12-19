@@ -89,10 +89,6 @@ html.motion-ok { scroll-behavior: smooth; }
   .is-home .intro { min-height: max(460px, calc(100svh - var(--landing-top, 180px) - var(--tabbar-space))); }
   .is-home .intro .hero-brief { display: none; }
 
-  /* Panel aplikasi bertumpuk terasa berat di layar kecil: tampilkan sebagai daftar biasa. */
-  .application-stack.stack-active { padding-bottom: 0; }
-  .stack-active > .app-showcase { position: relative; top: auto; transform: none !important; opacity: 1 !important; will-change: auto; }
-
   [data-theme=dark] .mobile-tabbar { background: rgb(22 45 73 / .98); border-top-color: #3e5773; box-shadow: 0 -4px 20px #04142455; }
   [data-theme=dark] .mobile-tabbar > a, [data-theme=dark] .mobile-tabbar > button { color: #b9cbe1; }
   [data-theme=dark] .mobile-tabbar > .current, [data-theme=dark] .mobile-tabbar > button[aria-expanded=true] { color: #fff; }

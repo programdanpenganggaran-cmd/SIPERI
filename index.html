@@ -13,12 +13,11 @@
   <meta property="og:url" content="https://siperi.id/">
   <title>SiPERI ATR/BPN | Penyusunan, Revisi, dan Realisasi Anggaran</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('siperi-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
-  <script>(()=>{const r=document.documentElement;let off=false;try{off=localStorage.getItem('siperi-motion')==='off'}catch{}r.classList.toggle('motion-ok',r.hasAttribute('data-force-motion')||!off)})()</script>
+  <script>(()=>{const r=document.documentElement;let off=matchMedia('(prefers-reduced-motion: reduce)').matches;try{const m=localStorage.getItem('siperi-motion');if(m)off=m==='off'}catch{}r.classList.toggle('motion-ok',r.hasAttribute('data-force-motion')||!off)})()</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SiPERI ATR/BPN","alternateName":"Sistem Informasi Penyusunan, Revisi, dan Realisasi Anggaran","url":"https://siperi.id/","inLanguage":"id"}</script>
   <link rel="stylesheet" href="styles.css?v=f806e8512714">
   <script src="app.js?v=8c0daff80dc1" defer></script>
   <script src="portal-motion.js?v=de31c415bfc4" defer></script>
-  <script src="scroll-scenes.js?v=d3ed28689ea9" defer></script>
   <script src="buku-saku.js?v=fd2dcddcd0cb" defer></script>
   <script src="bot-config.js?v=bddf42632f84" defer></script>
   <script src="bot.js?v=da2be5b2d30a" defer></script>
@@ -67,6 +66,7 @@
     </header>
     <section class="intro" aria-labelledby="page-title">
       <div class="hero-map" aria-hidden="true"><span class="map-layer map-far"></span><span class="map-layer map-near"></span></div>
+      <div class="latar-tahun" aria-hidden="true"><span data-year="0"></span></div>
       <aside class="now-card" id="now-card" aria-labelledby="now-title" hidden>
         <h2 id="now-title">Bulan ini</h2>
         <p class="now-intro">Pekerjaan anggaran yang biasanya berjalan bersamaan.</p>
@@ -82,6 +82,8 @@
       <a class="scroll-cue" id="scroll-data" href="#katalog"><span class="scroll-symbol" aria-hidden="true">↓</span><span>Lihat katalog dokumen</span></a>
     </section>
     <section id="siklus" class="cycle" aria-labelledby="cycle-title" tabindex="-1">
+      <div class="latar-garis" aria-hidden="true"></div>
+      <div class="latar-tahun" aria-hidden="true"><span data-year="1"></span></div>
       <header class="cycle-head">
         <h2 id="cycle-title">Jalankan tahun ini, siapkan tahun depan.</h2>
         <p>Setiap bulan, tim anggaran menjalankan dan merevisi anggaran tahun ini sambil menyusun anggaran tahun depan. Setiap periode langsung terhubung ke dokumen dan aplikasinya.</p>
