@@ -13,37 +13,34 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 @media (max-width: 359px) { .mobile-tabbar > a, .mobile-tabbar > button { font-size: .69rem; } }
 
 /* ---------- Hero ----------
-   Latar terang dengan nuansa biru lembut yang memudar ke bagian di bawahnya (tanpa blok biru dan peta),
-   angka tahun bergaris, judul biru tua, pencarian besar, dan kartu "Bulan ini" di kanan.
+   Pola situs pemerintah yang rapi (mis. GOV.UK): satu blok biru tua SOLID, tanpa gradasi, peta, atau pastel;
+   judul putih, pencarian putih, tombol emas. Badan halaman di bawahnya putih bersih.
    Elemen .intro dipakai juga oleh halaman lain; semua aturan di sini dibatasi .is-home. */
+body:has(main.is-home) { background: #fff; }
+[data-theme=dark] body:has(main.is-home) { background: var(--canvas); }
 .is-home .topbar { display: none; }
-.is-home .intro { color: var(--text); border-bottom: 0;
-  /* Nuansa biru lembut di atas yang memudar ke warna latar halaman: tanpa batas warna dengan bagian di bawahnya. */
-  background: linear-gradient(165deg, #dbe8fb 0%, #e9f1fd 45%, #f5f9ff 100%); }
-[data-theme=dark] .is-home .intro { color: var(--text); border-bottom: 0;
-  background: linear-gradient(165deg, #183a66 0%, #132c4b 45%, #102238 100%); }
+.is-home .intro, [data-theme=dark] .is-home .intro { --hero-bg: #0c326a; background: var(--hero-bg); color: #fff; border-bottom: 0; }
+[data-theme=dark] .is-home .intro { --hero-bg: #0a2447; }
 .is-home .intro .eyebrow, .is-home .document-stream { display: none; }
-.is-home .intro h1, [data-theme=dark] .is-home .intro h1 { color: var(--text); font-weight: 700; font-size: clamp(2.6rem, 4.8vw, 4.9rem); line-height: 1.04; max-width: 16ch; text-wrap: balance; }
-.is-home .intro > p:not(.eyebrow), [data-theme=dark] .is-home .intro > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
-.is-home .intro :focus-visible { outline-color: var(--link); }
-.is-home .intro .scroll-cue, [data-theme=dark] .is-home .intro .scroll-cue { color: var(--text); }
+.is-home .intro h1, [data-theme=dark] .is-home .intro h1 { color: #fff; font-weight: 700; font-size: clamp(2.6rem, 4.8vw, 4.9rem); line-height: 1.04; max-width: 16ch; text-wrap: balance; }
+.is-home .intro > p:not(.eyebrow), [data-theme=dark] .is-home .intro > p:not(.eyebrow) { color: #d6e5fb; max-width: 46ch; }
+.is-home .intro :focus-visible { outline-color: #ffd67a; }
+.is-home .intro .scroll-cue, [data-theme=dark] .is-home .intro .scroll-cue { color: #fff; }
 
 /* Pencarian besar (hanya di beranda): mengirim ke Pusat Pengetahuan, sama seperti pencarian di topbar. */
 .hero-cari, .populer { display: none; }
 .is-home .hero-cari { position: relative; z-index: 1; grid-column: 1; display: flex; align-items: center; gap: 12px; width: min(100%, 600px);
-  min-height: 64px; margin-top: 30px; padding: 8px 8px 8px 20px; border: 1.5px solid var(--text); border-radius: 16px; background: var(--surface);
-  box-shadow: 0 14px 30px -22px rgb(20 48 79 / .45); transition: box-shadow .25s cubic-bezier(.22, 1, .36, 1); }
+  min-height: 64px; margin-top: 30px; padding: 8px 8px 8px 20px; border: 0; border-radius: 14px; background: #fff; color: #14304f;
+  box-shadow: 0 16px 32px -20px rgb(0 0 0 / .45); }
 .is-home .hero-cari:focus-within { outline: 3px solid #ffd67a; outline-offset: 3px; }
-.hero-cari__ikon { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
-.hero-cari input { flex: 1; min-width: 0; height: 46px; border: 0; padding: 0; background: none; color: var(--text); font: inherit; font-size: 1.05rem; outline: none; }
-.hero-cari input::placeholder { color: var(--muted); opacity: 1; }
-.hero-cari kbd { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font: 600 .85rem/1 inherit; }
-.hero-cari button { flex: none; min-height: 46px; padding: 0 22px; border: 0; border-radius: 11px; background: #14304f; color: #fff; font-weight: 700; transition: background-color .2s cubic-bezier(.22, 1, .36, 1); }
-.hero-cari button:hover { background: #155cb5; }
-[data-theme=dark] .hero-cari button { background: #edf4ff; color: #102238; }
-[data-theme=dark] .hero-cari button:hover { background: #8fc0ff; }
-.is-home .populer { position: relative; z-index: 1; grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 16px; color: var(--muted); font-size: .9rem; }
-.populer a { display: inline-flex; align-items: center; min-height: 36px; color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+.hero-cari__ikon { flex: none; width: 22px; height: 22px; fill: none; stroke: #4a6686; stroke-width: 2; stroke-linecap: round; }
+.hero-cari input { flex: 1; min-width: 0; height: 46px; border: 0; padding: 0; background: none; color: #14304f; font: inherit; font-size: 1.05rem; outline: none; }
+.hero-cari input::placeholder { color: #5a7391; opacity: 1; }
+.hero-cari kbd { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 9px; border: 1px solid #c9d6e6; border-radius: 7px; color: #4a6686; font: 600 .85rem/1 inherit; }
+.hero-cari button { flex: none; min-height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: #ffd67a; color: #0c326a; font-weight: 700; transition: background-color .2s cubic-bezier(.22, 1, .36, 1); }
+.hero-cari button:hover { background: #ffc94d; }
+.is-home .populer { position: relative; z-index: 1; grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 16px; color: #c4d6ee; font-size: .9rem; }
+.populer a { display: inline-flex; align-items: center; min-height: 36px; color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .populer a:hover { text-decoration-color: currentColor; }
 @media (min-width: 701px) {
   .is-home .intro { grid-template-rows: 1fr auto auto auto auto 1fr; }
@@ -143,8 +140,7 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 .latar-tahun span { position: absolute; display: block; font-weight: 800; line-height: .8; letter-spacing: -.06em; color: transparent; white-space: nowrap; }
 .intro > .latar-tahun { display: none; }
 .is-home .intro > .latar-tahun { display: block; }
-.intro .latar-tahun span { left: -.06em; bottom: -.14em; font-size: clamp(9rem, 27vw, 26rem); -webkit-text-stroke: 1.5px color-mix(in srgb, #155cb5 15%, transparent); }
-[data-theme=dark] .intro .latar-tahun span { -webkit-text-stroke-color: color-mix(in srgb, #8fc0ff 15%, transparent); }
+.intro .latar-tahun span { left: -.06em; bottom: -.14em; font-size: clamp(9rem, 27vw, 26rem); -webkit-text-stroke: 1.5px rgb(255 255 255 / .16); }
 .cycle { position: relative; isolation: isolate; }
 .cycle .latar-tahun span { right: -.04em; top: clamp(18px, 3vw, 44px); font-size: clamp(8rem, 24vw, 22rem); -webkit-text-stroke: 1.5px color-mix(in srgb, var(--lane-now) 16%, transparent); }
 
@@ -325,6 +321,12 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
   .is-home .hero-cari button { padding: 0 16px; }
   .is-home .populer { grid-row: 4; margin-top: -8px; }
   .is-home .now-card:not([hidden]) { grid-column: 1; grid-row: 5; justify-self: stretch; width: 100%; margin-top: 8px; padding: 22px; border-radius: 18px; }
+  /* Angka tahun di ponsel: ruang sendiri di atas judul, tidak tertutup isi dan tidak ikut parallax. */
+  .is-home .intro { padding-top: 128px; }
+  .intro .latar-tahun span { top: 14px; bottom: auto; left: auto; right: -.03em; font-size: 7rem; -webkit-text-stroke-color: rgb(255 255 255 / .28); }
+  .cycle { padding-top: 132px; }
+  .cycle .latar-tahun span { top: 18px; right: -.03em; font-size: 7rem; -webkit-text-stroke-color: color-mix(in srgb, var(--lane-now) 30%, transparent); }
+  .motion-ok .is-home .intro .latar-tahun span, .motion-ok .cycle .latar-tahun span { animation: none; }
   .cycle { scroll-margin-top: 0; }
   .cycle-head { grid-template-columns: 1fr; }
   .cycle-lanes { display: none; }
