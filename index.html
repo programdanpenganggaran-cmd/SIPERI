@@ -123,33 +123,49 @@
       </ol>
       <p class="cycle-source">Rentang perencanaan tahun depan adalah pola umum siklus APBN; tanggal pastinya mengikuti surat bersama Kemenkeu dan Bappenas setiap tahun. Sumber: <a href="#buku-saku?halaman=54">Buku Saku Revisi Anggaran, Bab 14.3</a>.</p>
     </section>
-    <div id="application-stack" class="application-stack">
-    <section id="monitoring-shortcut" class="app-showcase" aria-labelledby="pantau-title">
-      <div class="app-showcase-copy"><h2 id="pantau-title">PANTAU ATR/BPN</h2><p>Peta Anggaran Terintegrasi Antar Unit</p><p class="app-access-note">Buka aplikasi untuk melihat data dan filter terbaru.</p></div>
-      <a class="app-preview" href="pantau/" aria-label="Buka aplikasi PANTAU ATR/BPN">
-        <img class="pantau-preview-image" src="pantau-preview.webp" width="1280" height="850" loading="lazy" alt="Pratinjau PANTAU ATR/BPN: angka ringkasan anggaran, filter, peta realisasi per kabupaten/kota, dan peringkat realisasi per provinsi.">
-        <span class="app-preview-caption"><span>Tampilan baru, data 1 Desember 2026 · Buka PANTAU</span><span aria-hidden="true">↗</span></span>
-      </a>
+    <section id="application-stack" class="aplikasi" aria-labelledby="aplikasi-title">
+      <svg class="simbol" aria-hidden="true" focusable="false">
+        <symbol id="ikon-pantau" viewBox="0 0 32 32"><path d="M4 8.5l7-3 10 3 7-3v18l-7 3-10-3-7 3z"/><path d="M11 5.5v18M21 8.5v18"/><circle cx="16" cy="14" r="3.2" class="isi"/></symbol>
+        <symbol id="ikon-kawal" viewBox="0 0 32 32"><path d="M16 3.5l10 4v8c0 6.4-4.3 11-10 13-5.7-2-10-6.6-10-13v-8z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></symbol>
+        <symbol id="ikon-bidik" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="4.5"/><path d="M16 2.5v6M16 23.5v6M2.5 16h6M23.5 16h6"/><circle cx="16" cy="16" r="1.2" class="isi"/></symbol>
+      </svg>
+      <div class="aplikasi-kepala"><h2 id="aplikasi-title">Aplikasi</h2><p>Pantau realisasi, kendalikan kontrak, dan bedah DIPA satker dari satu tempat.</p></div>
+      <ul class="app">
+        <li id="monitoring-shortcut">
+          <a href="pantau/">
+            <figure class="app__layar"><img src="pantau-preview.webp" alt="Pratinjau PANTAU ATR/BPN: ringkasan anggaran, filter, dan peta realisasi per kabupaten/kota." width="1280" height="850" loading="lazy" data-dalam></figure>
+            <span class="app__judul"><svg class="app__ikon" data-warna="biru" aria-hidden="true"><use href="#ikon-pantau"/></svg><span class="app__nama">PANTAU</span></span>
+            <span class="app__panjang">Peta Anggaran Terintegrasi Antar Unit</span>
+            <span class="app__ket">Data dan filter terbaru di aplikasi</span>
+            <span class="app__buka">Buka PANTAU <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li id="kawal-shortcut">
+          <a href="kawal/">
+            <figure class="app__layar"><img src="kawal-preview.webp" alt="Pratinjau KAWAL ATR/BPN: pagu efektif, realisasi akrual, dan peta realisasi per kabupaten/kota." width="1280" height="850" loading="lazy" data-dalam></figure>
+            <span class="app__judul"><svg class="app__ikon" data-warna="tinta" aria-hidden="true"><use href="#ikon-kawal"/></svg><span class="app__nama">KAWAL</span></span>
+            <span class="app__panjang">Kendali Akrual &amp; Kontrak ATR/BPN</span>
+            <span class="app__ket">Realisasi akrual, kontrak, dan penyedia</span>
+            <span class="app__buka">Buka KAWAL <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li id="dipa-shortcut">
+          <a href="bidik/">
+            <figure class="app__layar app__layar--bidik" aria-hidden="true">
+              <span class="bidik" data-dalam>
+                <span class="bidik__kepala">Bedah DIPA Satker <em>TA <span data-year="1"></span></em></span>
+                <span class="bidik__unggah"><svg><use href="#ikon-bidik"/></svg>Pilih atau letakkan berkas RKA di sini<small>ADK SAKTI · CSV · XLS / XLSX</small></span>
+                <span class="bidik__tombol">Bedah DIPA</span>
+              </span>
+            </figure>
+            <span class="app__judul"><svg class="app__ikon" data-warna="emas" aria-hidden="true"><use href="#ikon-bidik"/></svg><span class="app__nama">BIDIK</span></span>
+            <span class="app__panjang">Bedah dan Identifikasi DIPA</span>
+            <span class="app__ket">Masuk dengan akun Google yang punya akses</span>
+            <span class="app__buka">Buka BIDIK <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
     </section>
-    <section id="kawal-shortcut" class="app-showcase" aria-labelledby="kawal-title">
-      <div class="app-showcase-copy"><h2 id="kawal-title">KAWAL ATR/BPN</h2><p>Kendali Akrual &amp; Kontrak ATR/BPN</p><p class="app-access-note">Buka aplikasi untuk melihat realisasi akrual, kontrak, dan penyedia terbaru.</p></div>
-      <a class="app-preview" href="kawal/" aria-label="Buka aplikasi KAWAL ATR/BPN">
-        <img class="pantau-preview-image" src="kawal-preview.webp" width="1280" height="850" loading="lazy" alt="Pratinjau KAWAL ATR/BPN: kartu pagu efektif dan realisasi akrual, komposisi pagu, peta realisasi akrual per kabupaten/kota, dan peringkat per provinsi.">
-        <span class="app-preview-caption"><span>Tampilan baru, data 1 Desember 2026 · Buka KAWAL</span><span aria-hidden="true">↗</span></span>
-      </a>
-    </section>
-    <section id="dipa-shortcut" class="app-showcase" aria-labelledby="dipa-title">
-      <div class="app-showcase-copy"><h2 id="dipa-title">BIDIK ATR/BPN</h2><p>Bedah dan Identifikasi DIPA</p><p class="app-access-note">Masuk dengan akun Google yang memiliki akses.</p></div>
-      <a class="app-preview" href="bidik/" aria-label="Buka aplikasi Bidik ATR/BPN">
-        <span class="bidik-screen" aria-hidden="true">
-          <span class="bidik-brand"><img src="atr-bpn.png" alt="" width="40" height="40"><span><strong>BIDIK ATR/BPN</strong><small>Bedah dan Identifikasi DIPA</small></span></span>
-          <span class="bidik-screen-title">Bedah DIPA Satker <em>TA 2027</em></span>
-          <span class="bidik-upload"><strong>Unggah berkas RKA</strong><small>PROVINSI SATKER</small><span class="bidik-select">Otomatis dari ADK / kop kertas kerja</span><span class="bidik-drop">Pilih atau letakkan berkas di sini<small>ADK SAKTI · CSV · XLS / XLSX</small></span><span class="bidik-action">BEDAH DIPA</span></span>
-        </span>
-        <span class="app-preview-caption"><span>Pratinjau tampilan · Buka Bidik ATR/BPN</span><span aria-hidden="true">↗</span></span>
-      </a>
-    </section>
-    </div>
     <section id="knowledge-center" class="knowledge-center" hidden aria-labelledby="knowledge-title">
       <div class="knowledge-heading"><div><p class="eyebrow">Budget Knowledge Center</p><h2 id="knowledge-title">Temukan rujukan sebelum mulai bekerja.</h2><p>Pilih topik atau cari judul pada katalog di bawah. Dokumen tetap dibuka dari sumbernya.</p></div><a href="#buku-saku">Baca Buku Saku Revisi</a></div>
       <nav class="knowledge-topics" aria-label="Topik pusat pengetahuan">
