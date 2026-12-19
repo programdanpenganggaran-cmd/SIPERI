@@ -13,11 +13,15 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 @media (max-width: 359px) { .mobile-tabbar > a, .mobile-tabbar > button { font-size: .69rem; } }
 
 /* ---------- Hero ----------
-   Latar terang yang sama dengan bagian di bawahnya (tanpa blok biru dan peta): garis buku besar tipis,
+   Latar terang dengan nuansa biru lembut yang memudar ke bagian di bawahnya (tanpa blok biru dan peta),
    angka tahun bergaris, judul biru tua, pencarian besar, dan kartu "Bulan ini" di kanan.
    Elemen .intro dipakai juga oleh halaman lain; semua aturan di sini dibatasi .is-home. */
 .is-home .topbar { display: none; }
-.is-home .intro, [data-theme=dark] .is-home .intro { background: transparent; color: var(--text); border-bottom: 1px solid var(--line); }
+.is-home .intro { color: var(--text); border-bottom: 0;
+  /* Nuansa biru lembut di atas yang memudar ke warna latar halaman: tanpa batas warna dengan bagian di bawahnya. */
+  background: linear-gradient(165deg, #dbe8fb 0%, #e9f1fd 45%, #f5f9ff 100%); }
+[data-theme=dark] .is-home .intro { color: var(--text); border-bottom: 0;
+  background: linear-gradient(165deg, #183a66 0%, #132c4b 45%, #102238 100%); }
 .is-home .intro .eyebrow, .is-home .document-stream { display: none; }
 .is-home .intro h1, [data-theme=dark] .is-home .intro h1 { color: var(--text); font-weight: 700; font-size: clamp(2.6rem, 4.8vw, 4.9rem); line-height: 1.04; max-width: 16ch; text-wrap: balance; }
 .is-home .intro > p:not(.eyebrow), [data-theme=dark] .is-home .intro > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; }
@@ -95,7 +99,6 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 .period-month::before { content: ''; position: absolute; left: 0; top: .6em; width: 14px; height: 14px; margin-top: -7px; border: 2px solid var(--line); border-radius: 50%; background: var(--surface); box-sizing: border-box; transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .period.is-active .period-month { color: var(--text); }
 .period.is-active .period-month::before { background: var(--lane-now); border-color: var(--lane-now); box-shadow: 0 0 0 5px color-mix(in srgb, var(--lane-now) 22%, transparent); }
-.period.is-now { background: var(--now-tint); box-shadow: 0 0 0 100vmax var(--now-tint); clip-path: inset(0 -100vmax); }
 .now-badge { display: block; width: fit-content; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .72rem; font-weight: 700; letter-spacing: 0; }
 .lane-tag { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lane-work { margin: 0 0 14px; max-width: 34ch; color: var(--text); font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
@@ -133,32 +136,26 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 @keyframes siperi-card-in { from { opacity: 0; transform: translateX(48px) rotate(2deg); } }
 @keyframes siperi-fade-up { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-/* Latar bergerak (seperti dummy Meja Anggaran): angka tahun bergaris tipis dan garis buku besar.
+/* Latar bergerak (seperti dummy Meja Anggaran): angka tahun bergaris tipis.
    Hero memakai tahun berjalan, siklus memakai tahun depan; siklus.js mengisi angkanya lewat data-year. */
-.latar-tahun, .latar-garis { position: absolute; z-index: -1; pointer-events: none; }
+.latar-tahun { position: absolute; z-index: -1; pointer-events: none; }
 .latar-tahun { inset: 0; overflow: hidden; }
 .latar-tahun span { position: absolute; display: block; font-weight: 800; line-height: .8; letter-spacing: -.06em; color: transparent; white-space: nowrap; }
 .intro > .latar-tahun { display: none; }
 .is-home .intro > .latar-tahun { display: block; }
 .intro .latar-tahun span { left: -.06em; bottom: -.14em; font-size: clamp(9rem, 27vw, 26rem); -webkit-text-stroke: 1.5px color-mix(in srgb, #155cb5 15%, transparent); }
 [data-theme=dark] .intro .latar-tahun span { -webkit-text-stroke-color: color-mix(in srgb, #8fc0ff 15%, transparent); }
-.intro > .latar-garis { display: none; }
-.is-home .intro > .latar-garis { display: block; height: 100%; }
 .cycle { position: relative; isolation: isolate; }
 .cycle .latar-tahun span { right: -.04em; top: clamp(18px, 3vw, 44px); font-size: clamp(8rem, 24vw, 22rem); -webkit-text-stroke: 1.5px color-mix(in srgb, var(--lane-now) 16%, transparent); }
-.latar-garis { inset: 0 0 auto; height: min(560px, 70%);
-  background: repeating-linear-gradient(180deg, transparent 0 55px, color-mix(in srgb, var(--line) 60%, transparent) 55px 56px); opacity: .45; }
 
 /* Parallax tanpa skrip: CSS scroll timeline (Chrome, Edge, Safari 26). Peramban lain menampilkan lapisan diam. */
 @supports (animation-timeline: scroll()) {
   .motion-ok .is-home .intro .latar-tahun span { animation: siperi-geser-tahun linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
   .motion-ok .cycle { view-timeline: --siklus block; }
   .motion-ok .cycle .latar-tahun span { animation: siperi-naik-tahun linear both; animation-timeline: --siklus; animation-range: cover; }
-  .motion-ok .cycle .latar-garis { animation: siperi-naik-garis linear both; animation-timeline: --siklus; animation-range: cover; }
 }
 @keyframes siperi-geser-tahun { to { transform: translate3d(0, 24vh, 0); } }
 @keyframes siperi-naik-tahun { from { transform: translate3d(0, 14vh, 0); } to { transform: translate3d(0, -22vh, 0); } }
-@keyframes siperi-naik-garis { from { transform: translate3d(0, 6vh, 0); } to { transform: translate3d(0, -10vh, 0); } }
 
 /* Siklus: judul naik per kata, lalu tiap periode masuk; jalur tahun berjalan dari kiri, tahun depan dari kanan. */
 .motion-ok .cycle-head h2 .kata > span { transform: translateY(112%); transition: transform .9s cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 55ms); }
@@ -334,7 +331,6 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
   .period { grid-template-columns: 1fr; gap: 20px; min-height: 0; padding: 0 0 32px 34px; }
   .period-month { top: 0; z-index: 2; margin-left: -34px; padding: 16px 0 12px 34px; background: var(--surface); font-size: 1.3rem; }
   .period-month::before, .motion-ok .period.is-active .period-month::after { top: calc(16px + .6em); }
-  .period.is-now .period-month { background: var(--now-tint); }
   .now-badge { display: inline-block; margin: 0 0 0 8px; vertical-align: 3px; }
   .lane-tag { position: static; width: auto; height: auto; margin: 0 0 6px; overflow: visible; clip: auto; white-space: normal; }
   .lane-work { font-size: 1.02rem; }
@@ -360,16 +356,21 @@ h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 .period-tab-label { font-size: clamp(.9rem, 1.25vw, 1.08rem); line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .period-tab-now { padding: 3px 9px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .7rem; font-weight: 700; line-height: 1.4; }
 .cycle.is-tabbed { --cycle-cols: minmax(0, 1fr) minmax(0, 1fr); }
-.cycle.is-tabbed .cycle-lanes { position: static; background: transparent; }
+.cycle.is-tabbed .cycle-lanes { display: none; }
+/* Periode terpilih tampil sebagai kartu (seperti kartu Bulan ini di hero); label jalur dan tahunnya ada di dalam kartu. */
+.cycle.is-tabbed .period { margin-top: clamp(14px, 2vw, 22px); border: 1px solid var(--line); border-radius: 22px; background: var(--surface);
+  box-shadow: 0 24px 48px -32px rgb(20 48 79 / .35); }
+[data-theme=dark] .cycle.is-tabbed .period { box-shadow: 0 24px 48px -32px rgb(0 0 0 / .6); }
+.cycle.is-tabbed .lane-tag { position: static; width: auto; height: auto; margin: 0 0 10px; overflow: visible; clip: auto; white-space: normal; }
 .cycle.is-tabbed .cycle-lanes > span:first-child, .cycle.is-tabbed .cycle-list::before { display: none; }
-.cycle.is-tabbed .period { min-height: 0; padding: clamp(26px, 3vw, 36px) 0 clamp(30px, 3.4vw, 40px); }
+.cycle.is-tabbed .period { min-height: 0; padding: clamp(26px, 3vw, 36px) clamp(24px, 3vw, 40px) clamp(30px, 3.4vw, 40px); }
 .cycle.is-tabbed .period-month { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .motion-ok .period-tabs.is-in .period-tab[aria-selected="true"] .period-tab-dot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: var(--lane-now); opacity: 0; pointer-events: none; animation: siperi-pulse 2.2s cubic-bezier(.22, 1, .36, 1) 1.1s 2; }
 @media (max-width: 700px), (pointer: coarse) and (max-height: 500px) and (max-width: 1000px) {
   .period-tabs { display: flex; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
   .period-tabs::-webkit-scrollbar { display: none; }
   .period-tab { flex: 0 0 auto; width: 118px; min-height: 76px; scroll-snap-align: start; }
-  .cycle.is-tabbed .period { padding: 18px 0 28px; gap: 22px; }
+  .cycle.is-tabbed .period { padding: 22px 20px 24px; gap: 22px; border-radius: 18px; }
 }
 
 /* Tema gelap. */
