@@ -24,7 +24,10 @@ body { background: #fff; }
 .is-home .intro, [data-theme=dark] .is-home .intro { --hero-bg: #0c326a; background: var(--hero-bg); color: #fff; border-bottom: 0; }
 [data-theme=dark] .is-home .intro { --hero-bg: #0a2447; }
 .is-home .intro .eyebrow, .is-home .document-stream { display: none; }
-.is-home .intro h1, [data-theme=dark] .is-home .intro h1 { color: #fff; font-weight: 700; font-size: clamp(2.6rem, 4.8vw, 4.9rem); line-height: 1.04; max-width: 16ch; text-wrap: balance; }
+/* Judul hero memakai serif Literata (seperti dummy Meja Anggaran): lebih tenang dan dewasa daripada sans tebal. */
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/literata-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.is-home .intro h1, [data-theme=dark] .is-home .intro h1 { color: #fff; font-family: "Literata", Georgia, "Times New Roman", serif; font-weight: 600; font-optical-sizing: auto; letter-spacing: -.02em; font-size: clamp(2.6rem, 4.8vw, 4.9rem); line-height: 1.06; max-width: 16ch; text-wrap: balance; }
 .is-home .intro > p:not(.eyebrow), [data-theme=dark] .is-home .intro > p:not(.eyebrow) { color: #d6e5fb; max-width: 46ch; }
 .is-home .intro :focus-visible { outline-color: #ffd67a; }
 .is-home .intro .scroll-cue, [data-theme=dark] .is-home .intro .scroll-cue { color: #fff; }
@@ -465,3 +468,5 @@ main > footer :focus-visible { outline-color: #ffd67a; }
   [data-theme=dark] .nav-directory nav { border-color: #3e5773; }
   [data-theme=dark] .nav-directory nav a:hover, [data-theme=dark] .nav-directory nav a[aria-current] { background: #264565; color: #fff; }
 }
+/* Judul bulan di kartu hero ikut serif, senada dengan judul hero */
+.is-home .now-card h2 { font-family: "Literata", Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.015em; }
