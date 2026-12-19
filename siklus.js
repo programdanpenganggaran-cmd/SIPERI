@@ -197,4 +197,19 @@
   addEventListener('resize', sizeLanding, { passive: true });
   addEventListener('hashchange', () => requestAnimationFrame(sizeLanding));
   sizeLanding();
+
+  // Menu atas menyatu dengan hero hanya di beranda saat belum digulir (atau bila bilah tidak menempel, di ponsel).
+  const nav = document.querySelector('.site-navigation');
+  const main = document.getElementById('main');
+  let atas, menempel = true;
+  const ukurNav = () => { if (nav) menempel = getComputedStyle(nav).position === 'sticky'; navState(); };
+  function navState() {
+    if (!nav || !main) return;
+    const next = main.classList.contains('is-home') && (scrollY < 24 || !menempel);
+    if (next !== atas) { atas = next; nav.classList.toggle('is-atas', next); }
+  }
+  addEventListener('scroll', navState, { passive: true });
+  addEventListener('resize', ukurNav, { passive: true });
+  addEventListener('hashchange', () => requestAnimationFrame(navState));
+  ukurNav();
 })();

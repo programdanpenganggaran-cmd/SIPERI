@@ -413,3 +413,55 @@ main > footer :focus-visible { outline-color: #ffd67a; }
 @media (max-width: 760px) {
   :root main > footer, [data-theme=dark] main > footer { padding: 26px 84px calc(var(--tabbar-space, 0px) + 24px) var(--gutter); }
 }
+
+/* ---------- Menu atas ----------
+   Satu gaya tombol: ikon polos, tautan bergaris bawah emas, tombol Menu berbentuk pil biru tua.
+   Di beranda bilah menyatu dengan hero (transparan, teks putih); begitu digulir, bilah jadi putih solid.
+   Kelas .is-atas dipasang siklus.js hanya saat beranda berada di posisi paling atas. */
+:root:has(main.is-home), :root:has(main.is-home) body { background: #fff linear-gradient(#0c326a 0 0) top / 100% 240px no-repeat; }
+[data-theme=dark]:has(main.is-home), [data-theme=dark]:has(main.is-home) body { background: var(--canvas) linear-gradient(#0a2447 0 0) top / 100% 240px no-repeat; }
+
+:root .site-navigation { --nav-ink: #173f70; --nav-sub: #4a6686; --nav-garis: #c99a2e; --nav-sorot: rgb(12 50 106 / .07);
+  border: 1px solid #e3ebf5; box-shadow: 0 12px 32px -22px rgb(12 50 106 / .45); }
+[data-theme=dark] .site-navigation { --nav-ink: #edf4ff; --nav-sub: #b9cbe1; --nav-garis: #ffd67a; --nav-sorot: rgb(255 255 255 / .08); }
+:root .site-navigation.is-atas { --nav-ink: #fff; --nav-sub: #c4d6ee; --nav-garis: #ffd67a; --nav-sorot: rgb(255 255 255 / .1);
+  background: transparent; border-color: transparent; box-shadow: none; }
+.motion-ok .site-navigation { transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+
+:root .site-navigation .brand { color: var(--nav-ink); }
+:root .site-navigation .brand-copy small { color: var(--nav-sub); }
+
+/* Tautan: tanpa kotak sorot; garis emas tipis tumbuh dari kiri, tetap tampil di halaman aktif */
+:root .primary-navigation a, :root .primary-navigation a:hover, :root .primary-navigation a.current {
+  position: relative; background: transparent; border-bottom: 0; color: var(--nav-ink); font-size: .875rem; font-weight: 500; }
+.primary-navigation a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; border-radius: 2px;
+  background: var(--nav-garis); transform: scaleX(0); transform-origin: left; }
+.primary-navigation a:hover::after, .primary-navigation a[aria-current]::after { transform: scaleX(1); }
+:root .primary-navigation a[aria-current] { font-weight: 650; }
+.motion-ok .primary-navigation a::after { transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
+
+/* Jeda dan tema: ikon polos, latar tipis hanya saat disorot */
+:root .site-navigation .theme-toggle, :root .site-navigation .theme-toggle:hover {
+  width: 42px; height: 42px; min-height: 42px; flex-basis: 42px; padding: 11px; border: 0; border-radius: 12px; background: transparent; color: var(--nav-ink); }
+:root .site-navigation .theme-toggle:hover { background: var(--nav-sorot); }
+:root .site-navigation .theme-toggle::before { display: none; }
+.site-navigation .theme-toggle svg { width: 20px; height: 20px; }
+
+/* Menu: pil biru tua; di atas hero berubah jadi pil bergaris putih */
+:root .nav-directory summary { min-height: 44px; padding: 10px 16px 10px 20px; gap: 14px; border: 1px solid transparent; border-radius: 999px;
+  background: #0c326a; color: #fff; font-size: .875rem; cursor: pointer; }
+:root .nav-directory summary:hover { background: #0a2a59; }
+[data-theme=dark] .nav-directory summary { background: #ffd67a; color: #0c326a; }
+:root .site-navigation.is-atas .nav-directory summary { background: transparent; border-color: rgb(255 255 255 / .5); color: #fff; }
+:root .site-navigation.is-atas .nav-directory summary:hover { background: rgb(255 255 255 / .1); border-color: #fff; }
+.motion-ok .nav-directory summary span { transition: transform .2s ease; }
+:root .site-navigation.is-atas :focus-visible { outline-color: #ffd67a; }
+/* Panel Menu: sudut membulat, item aktif cukup diberi latar tipis */
+@media (min-width: 701px) {
+  :root .nav-directory nav { border: 1px solid #e3ebf5; border-radius: 14px; padding: 8px; box-shadow: 0 24px 48px -28px rgb(12 50 106 / .45); }
+  :root .nav-directory nav a { border-left: 0; border-radius: 8px; font-size: .875rem; }
+  :root .nav-directory nav a:hover { background: #f3f6fa; color: #0c326a; }
+  :root .nav-directory nav a.current, :root .nav-directory nav a[aria-current] { background: #eef3fa; color: #0c326a; font-weight: 650; }
+  [data-theme=dark] .nav-directory nav { border-color: #3e5773; }
+  [data-theme=dark] .nav-directory nav a:hover, [data-theme=dark] .nav-directory nav a[aria-current] { background: #264565; color: #fff; }
+}
