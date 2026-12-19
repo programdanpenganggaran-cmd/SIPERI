@@ -166,6 +166,27 @@
     }));
   }
 
+  // Pencarian besar di hero beranda: dikirim ke Pusat Pengetahuan, sama seperti pencarian di topbar.
+  // Tombol / memfokuskan kotak pencarian yang sedang tampil (kecuali saat sedang mengetik di kolom lain).
+  const heroForm = document.getElementById('hero-cari');
+  const heroInput = document.getElementById('hero-kata');
+  if (heroForm && heroInput) {
+    heroForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const query = heroInput.value.trim();
+      location.hash = '#pengetahuan' + (query ? '?cari=' + encodeURIComponent(query) : '');
+    });
+    addEventListener('keydown', event => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+      const target = event.target;
+      if (target.closest?.('input, textarea, select, [contenteditable="true"], dialog[open]')) return;
+      const field = heroInput.getClientRects().length ? heroInput : document.getElementById('search');
+      if (!field || !field.getClientRects().length) return;
+      event.preventDefault();
+      field.focus();
+    });
+  }
+
   // Hero beranda mengisi sisa layar di bawah header. Parallax hero kini digerakkan CSS
   // (animation-timeline), jadi tidak ada skrip yang berjalan setiap kali digulir.
   const hero = document.querySelector('.intro');

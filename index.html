@@ -65,11 +65,11 @@
       </form>
     </header>
     <section class="intro" aria-labelledby="page-title">
-      <div class="hero-map" aria-hidden="true"><span class="map-layer map-far"></span><span class="map-layer map-near"></span></div>
+      <div class="latar-garis" aria-hidden="true"></div>
       <div class="latar-tahun" aria-hidden="true"><span data-year="0"></span></div>
       <aside class="now-card" id="now-card" aria-labelledby="now-title" hidden>
         <h2 id="now-title">Bulan ini</h2>
-        <p class="now-intro">Pekerjaan anggaran yang biasanya berjalan bersamaan.</p>
+        <p class="now-intro">Yang sedang di meja tim anggaran bulan ini.</p>
         <dl>
           <div class="lane-now"><dt>Tahun berjalan <span data-year="0"></span></dt><dd id="now-current"></dd></div>
           <div class="lane-next"><dt>Tahun depan <span data-year="1"></span></dt><dd id="now-next"></dd></div>
@@ -79,6 +79,19 @@
       <p class="eyebrow">Ruang kerja anggaran</p>
       <h1 id="page-title">Anggaran ATR/BPN, dari pagu sampai realisasi.</h1>
       <p>Temukan dokumen penyusunan, revisi, dan kelengkapan penganggaran dalam satu tempat.</p>
+      <form class="hero-cari" id="hero-cari" role="search">
+        <label class="visually-hidden" for="hero-kata">Cari di SiPERI</label>
+        <svg class="hero-cari__ikon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="hero-kata" type="search" placeholder="Cari dokumen atau aturan" autocomplete="off" enterkeyhint="search" aria-describedby="hero-kata-tip">
+        <kbd id="hero-kata-tip" title="Tekan / untuk mulai mencari"><span class="visually-hidden">Pintasan papan ketik: </span>/</kbd>
+        <button type="submit">Cari</button>
+      </form>
+      <div class="populer"><span>Sering dicari:</span>
+        <a href="#buku-saku">Buku Saku Revisi</a>
+        <a href="#pok">POK SEKJEN</a>
+        <a href="#pagu?tahap=Pagu+Anggaran">Pagu Anggaran</a>
+        <a href="#revisi">Revisi Anggaran</a>
+      </div>
       <a class="scroll-cue" id="scroll-data" href="#katalog"><span class="scroll-symbol" aria-hidden="true">↓</span><span>Lihat katalog dokumen</span></a>
     </section>
     <section id="siklus" class="cycle" aria-labelledby="cycle-title" tabindex="-1">
