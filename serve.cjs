@@ -20,6 +20,7 @@ types['.pdf']='application/pdf';
 files['/book-cover.webp']='book-cover.webp';
 types['.webp']='image/webp';
 files['/bot.js']='bot.js';files['/bot-config.js']='bot-config.js';files['/peri-asn.webp']='peri-asn.webp';files['/portal-motion.js']='portal-motion.js';
+for(const file of ['natal.css','natal.js',...fs.readdirSync(path.join(__dirname,'natal')).map(f=>'natal/'+f)]) files['/'+file]=file;
 http.createServer((req,res)=>{
   const file = files[new URL(req.url,'http://localhost').pathname];
   if(!file){res.writeHead(404);res.end('Not found');return;}
