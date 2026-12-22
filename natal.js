@@ -24,7 +24,14 @@
     + '<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f1f6fd"/><stop offset="1" stop-color="#dce8f7"/></linearGradient></defs>'
     + '<path class="isi" fill="url(#natal-salju)"/><path class="kilau" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
     + '<path class="bayang" fill="none" stroke="#b9cde6" stroke-width="2" opacity=".55"/>';
-  const kereta = gambar('kereta-rusa.png', 'natal__kereta');
+  // Kereta rusa dipecah jadi kereta Santa dan tiga rusa supaya tiap rusa bisa berlari bergantian.
+  const kereta = document.createElement('div');
+  kereta.className = 'natal__kereta';
+  [['kereta-santa', 0, 35.385], ['rusa-1', 35.385, 55.192], ['rusa-2', 55.192, 76.731], ['rusa-3', 76.731, 100]].forEach(([src, dari, sampai]) => {
+    const img = gambar(src + '.png', src === 'kereta-santa' ? 'natal__santa' : 'natal__rusa ' + src);
+    img.style.left = dari + '%'; img.style.width = (sampai - dari) + '%';
+    kereta.append(img);
+  });
   const permen = [gambar('permen-1.png', 'natal__permen natal__permen--kiri'), gambar('permen-2.png', 'natal__permen')];
   lapis.append(kanvas, kereta, tanah, ...permen);
   hero.prepend(lapis);
@@ -59,6 +66,7 @@
     const bawahCari = cari && cari.offsetParent ? cari.getBoundingClientRect().bottom - r.top : H * .7;
     dasar = Math.min(bawahCari + 22, H - 60);
     gambarTanah();
+    taruhKereta(r);
   }
 
   function gambarTanah() {
@@ -79,6 +87,30 @@
       el.style.top = (garis(x) - lebar * 1.75 * skala + 16) + 'px';
       el.style.transform = `rotate(${putar}deg) scale(${skala})`;
     });
+  }
+
+  // Kereta rusa diam di kanan kata pertama judul ("Anggaran"), di ruang kosong baris pertama.
+  function taruhKereta(r) {
+    const kata = hero.querySelectorAll('h1 .kata');
+    const pertama = kata[0];
+    if (!pertama) { kereta.classList.remove('siap'); return; }
+    const k = pertama.getBoundingClientRect();
+    // Kartu "Bulan ini" hanya membatasi bila berada sejajar dengan judul (desktop), bukan di bawahnya (HP).
+    const kr = kartu && kartu.offsetParent ? kartu.getBoundingClientRect() : null;
+    const kartuKiri = kr && kr.top < k.bottom + 40 ? kr.left : r.right;
+    const kedua = kata[1] && kata[1].getBoundingClientRect();
+    const sebaris = kedua && Math.abs(kedua.top - k.top) < k.height / 2;
+    let lebar = Math.min(k.height * 2.6, 250);
+    let kiri, bawah;
+    if (sebaris) { // Baris pertama tidak kosong: taruh di atas judul.
+      kiri = k.left + k.width * .5; bawah = k.top - 8;
+    } else {
+      kiri = k.right + k.height * .35; bawah = k.top + k.height * .8;
+    }
+    lebar = Math.max(0, Math.min(lebar, kartuKiri - 24 - kiri, r.right - 12 - kiri));
+    if (lebar < 70) { kereta.classList.remove('siap'); return; }
+    Object.assign(kereta.style, { width: lebar + 'px', left: (kiri - r.left) + 'px', top: (bawah - r.top - lebar * .66) + 'px' });
+    kereta.classList.add('siap');
   }
 
   // Tiga lapisan kedalaman: jauh (kecil, lambat, pudar) sampai dekat (besar, cepat).
@@ -164,6 +196,8 @@
   }
 
   ukur();
+  // Lebar kata judul baru pasti setelah font Literata termuat.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ukur);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => { ukur(); if (!rafId) render(); }).observe(hero);
   else addEventListener('resize', ukur);
   document.addEventListener('visibilitychange', mulai);
