@@ -1,0 +1,84 @@
+{
+  "title": "Mengenal DIPA TA 2027",
+  "series": "Kartu Pengetahuan",
+  "author": "Novriansyah Rosyid Hermawan",
+  "edition": "12/2026",
+  "pdf": "mengenal-dipa-2027.pdf",
+  "cards": [
+    {
+      "number": 1,
+      "title": "Mengenal DIPA",
+      "text": "Mengenal DIPA, Daftar Isian Pelaksanaan Anggaran Tahun Anggaran 2027. Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional."
+    },
+    {
+      "number": 2,
+      "title": "Sebenarnya, DIPA itu apa?",
+      "text": "DIPA adalah dokumen pelaksanaan anggaran. Dokumen ini jadi pegangan Pengguna Anggaran untuk menjalankan kegiatan sebagai pelaksanaan APBN.",
+      "points": [
+        "Dasar pelaksanaan kegiatan dan anggaran Kementerian/Lembaga.",
+        "Acuan memakai dana sesuai program, kegiatan, keluaran, sumber dana, dan pagu.",
+        "Dasar satker menarik dana dan membayar tagihan.",
+        "Alat kendali agar belanja tetap sesuai APBN dan rencana."
+      ],
+      "pointsTitle": "Apa saja fungsinya?"
+    },
+    {
+      "number": 3,
+      "title": "Ada dua jenis DIPA",
+      "text": "DIPA Induk adalah gabungan DIPA seluruh satker. Disusun per unit eselon I dan per program, berdasarkan RKA tingkat unit eselon I. ATR/BPN punya 10 unit eselon I, jadi ada 10 DIPA Induk. DIPA Petikan adalah DIPA untuk tiap satker, terbit otomatis lewat sistem. Ini dasar langsung satker menjalankan kegiatan dan anggarannya. Di ATR/BPN: Kantor Pusat, Kantor Wilayah BPN, dan Kantor Pertanahan.",
+      "pointsTitle": "DIPA Petikan paling sedikit memuat:",
+      "points": [
+        "informasi kinerja",
+        "sumber dana",
+        "rincian pengeluaran",
+        "rencana penarikan dana",
+        "perkiraan penerimaan",
+        "catatan/pembatasan"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "DIPA Petikan terdiri atas 6 halaman",
+      "lead": "Setiap halaman punya isi sendiri:",
+      "text": "Halaman DIPA Petikan: I A Informasi Kinerja; I B Sumber Dana; II Rincian Pengeluaran; III Rencana Penarikan Dana dan Perkiraan Penerimaan; IV A Informasi pendukung dan ketentuan pelaksanaan anggaran; IV B Catatan, termasuk pembatasan atau blokir anggaran.",
+      "points": [
+        "I A · Informasi Kinerja",
+        "I B · Sumber Dana",
+        "II · Rincian Pengeluaran",
+        "III · Rencana Penarikan Dana dan Perkiraan Penerimaan",
+        "IV A · Informasi pendukung dan ketentuan pelaksanaan anggaran",
+        "IV B · Catatan, termasuk pembatasan atau blokir anggaran"
+      ],
+      "note": "Cek Halaman IV B sejak awal tahun. Dana yang masih diblokir di sini baru bisa dipakai setelah blokirnya dibuka."
+    },
+    {
+      "number": 5,
+      "title": "Bagaimana DIPA disusun dan disahkan?",
+      "text": "Urutan penyusunan dan pengesahan DIPA, paling lambat Desember tahun sebelumnya (T-1).",
+      "steps": true,
+      "points": [
+        "Penetapan DHP RKA-K/L dan Perpres Rincian APBN.",
+        "Menkeu memberi tahu Menteri/Pimpinan Lembaga untuk menyusun DIPA.",
+        "ATR/BPN menyusun DIPA Induk untuk tiap unit eselon I.",
+        "Penelitian dan validasi kesesuaian data DIPA.",
+        "Pengesahan DIPA Induk oleh Dirjen Anggaran atas nama Menkeu.",
+        "DIPA Petikan terbit lewat sistem untuk tiap satker."
+      ],
+      "note": "Paling lambat Desember tahun sebelumnya (T-1). DIPA yang baru diterima pada tahun berjalan disahkan pada tahun anggaran berjalan."
+    },
+    {
+      "number": 6,
+      "title": "DIPA Kementerian ATR/BPN TA 2027: Rp10,76 T",
+      "text": "DIPA Kementerian ATR/BPN TA 2027 sebesar Rp10,76 triliun (Rp10.758.191.532.000) untuk 10 unit eselon I. Menurut program: Dukungan Manajemen Rp7,31 T; Pengelolaan dan Pelayanan Pertanahan Rp2,57 T; Penyelenggaraan Penataan Ruang Rp0,87 T. Menurut sumber dana: Rupiah Murni Rp6,32 T; PNBP Rp2,81 T; Pinjaman Luar Negeri Rp1,62 T. Setiap rupiah dipakai tertib, efektif, dan akuntabel demi layanan pertanahan dan tata ruang yang lebih baik.",
+      "total": "Rp10.758.191.532.000 untuk 10 unit eselon I.",
+      "figures": [
+        { "group": "Menurut program", "label": "Dukungan Manajemen", "value": 7.31 },
+        { "group": "Menurut program", "label": "Pengelolaan dan Pelayanan Pertanahan", "value": 2.57 },
+        { "group": "Menurut program", "label": "Penyelenggaraan Penataan Ruang", "value": 0.87 },
+        { "group": "Menurut sumber dana", "label": "Rupiah Murni", "value": 6.32 },
+        { "group": "Menurut sumber dana", "label": "PNBP", "value": 2.81 },
+        { "group": "Menurut sumber dana", "label": "Pinjaman Luar Negeri", "value": 1.62 }
+      ]
+    }
+  ]
+}

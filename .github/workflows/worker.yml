@@ -10,6 +10,7 @@ on:
     paths:
       - 'cloudflare/**'
       - 'buku-saku.json'
+      - 'kartu-dipa.json'
       - 'catalog-sources.json'
       - 'services.json'
   workflow_dispatch:

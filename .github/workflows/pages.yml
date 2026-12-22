@@ -23,6 +23,7 @@ jobs:
           node-version: 24
       - run: node check.cjs
       - run: node book-check.cjs
+      - run: node kartu-check.cjs
       - run: node bot-check.cjs
       - run: node portal-motion-check.cjs
       - run: node cloudflare/build-knowledge.mjs

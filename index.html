@@ -19,6 +19,7 @@
   <script src="app.js?v=8c0daff80dc1" defer></script>
   <script src="portal-motion.js?v=de31c415bfc4" defer></script>
   <script src="buku-saku.js?v=fd2dcddcd0cb" defer></script>
+  <script src="kartu-dipa.js" defer></script>
   <script src="bot-config.js?v=bddf42632f84" defer></script>
   <script src="bot.js?v=da2be5b2d30a" defer></script>
   <link rel="stylesheet" href="light.css?v=edcc850ab984">
@@ -28,6 +29,7 @@
   <link rel="stylesheet" href="mobile-nav.css?v=bcda1b178f15">
   <link rel="stylesheet" href="siklus.css?v=dfc906ee1a3c">
   <script src="siklus.js?v=df5a53545730" defer></script>
+  <link rel="stylesheet" href="kartu.css">
   <script src="mobile-nav.js?v=7db39f306ee5" defer></script>
   <link rel="stylesheet" href="natal.css">
   <script src="natal.js" defer></script>
@@ -50,6 +52,7 @@
       <a href="#revisi" data-page="revisi">Revisi Anggaran</a>
       <a href="https://script.google.com/macros/s/AKfycbzvBpZ_x2EGgGf6fBf2toq_4PuV1EoMbKhNT1BEmMr7xC03MaDT_r9YSRro052pGVugaQ/exec">Input Dokumen Kelengkapan</a>
       <a href="#buku-saku" data-page="buku-saku">Buku Saku Revisi</a>
+      <a href="#kartu-dipa" data-page="kartu-dipa">Mengenal DIPA</a>
       <a href="#pok" data-page="pok">POK SEKJEN</a>
       <a href="#realisasi" data-page="realisasi">Realisasi Anggaran</a>
       <a href="pantau/">PANTAU ATR/BPN</a>
@@ -105,7 +108,7 @@
       <ol class="cycle-list">
         <li class="period" data-months="1 2">
           <h3 class="period-month">Januari–Februari</h3>
-          <div class="lane lane-now"><p class="lane-tag">Tahun berjalan</p><p class="lane-work">Pelajari DIPA baru, buka blokir, revisi awal, pemutakhiran RPD triwulan I.</p><p class="lane-links"><a href="#pok">POK SEKJEN</a><a href="bidik/">Bedah DIPA di BIDIK</a><a href="#revisi">Revisi Anggaran</a></p></div>
+          <div class="lane lane-now"><p class="lane-tag">Tahun berjalan</p><p class="lane-work">Pelajari DIPA baru, buka blokir, revisi awal, pemutakhiran RPD triwulan I.</p><p class="lane-links"><a href="#kartu-dipa?kartu=4">Cek blokir di Halaman IV B</a><a href="#pok">POK SEKJEN</a><a href="bidik/">Bedah DIPA di BIDIK</a><a href="#revisi">Revisi Anggaran</a></p></div>
           <div class="lane lane-next"><p class="lane-tag">Tahun depan</p><p class="lane-work">Evaluasi kinerja tahun lalu.</p><p class="lane-links"><a href="#realisasi">Realisasi Anggaran</a><a href="pantau/">PANTAU ATR/BPN</a></p></div>
         </li>
         <li class="period" data-months="3 4 5">
@@ -131,7 +134,7 @@
         <li class="period" data-months="12">
           <h3 class="period-month">Desember</h3>
           <div class="lane lane-now"><p class="lane-tag">Tahun berjalan</p><p class="lane-work">Langkah akhir tahun, revisi administrasi.</p><p class="lane-links"><a href="#revisi">Revisi Anggaran</a></p></div>
-          <div class="lane lane-next"><p class="lane-tag">Tahun depan</p><p class="lane-work">Penyerahan DIPA.</p><p class="lane-links"><a href="#pok">POK SEKJEN</a><a href="bidik/">Bedah DIPA di BIDIK</a></p></div>
+          <div class="lane lane-next"><p class="lane-tag">Tahun depan</p><p class="lane-work">Penyerahan DIPA.</p><p class="lane-links"><a href="#kartu-dipa?kartu=5">Alur pengesahan DIPA</a><a href="#pok">POK SEKJEN</a><a href="bidik/">Bedah DIPA di BIDIK</a></p></div>
         </li>
       </ol>
       <p class="cycle-source">Rentang perencanaan tahun depan adalah pola umum siklus APBN; tanggal pastinya mengikuti surat bersama Kemenkeu dan Bappenas setiap tahun. Sumber: <a href="#buku-saku?halaman=54">Buku Saku Revisi Anggaran, Bab 14.3</a>.</p>
@@ -185,7 +188,8 @@
         <a href="#pengetahuan" data-knowledge-topic="all">Semua rujukan</a>
         <a href="#pengetahuan?topik=regulasi" data-knowledge-topic="regulasi">Peraturan & pedoman</a>
       </nav>
-      <div class="knowledge-assistant"><div><h3>Butuh bantuan memahami topik?</h3><p>Asisten di sudut kanan bawah membantu mencari rujukan dan menjelaskan isi Buku Saku Revisi Anggaran, lengkap dengan halaman sumber.</p></div><button id="bot-open-from-library" type="button">Buka asisten</button></div>
+      <a class="knowledge-card" href="#kartu-dipa"><img src="kartu-dipa/kartu-1.webp" alt="" width="960" height="1200" loading="lazy"><span><small>Kartu Pengetahuan · 6 kartu</small><strong>Mengenal DIPA TA 2027</strong>Apa itu DIPA, jenisnya, enam halaman DIPA Petikan, alur pengesahan, dan pagu ATR/BPN 2027.</span></a>
+      <div class="knowledge-assistant"><div><h3>Butuh bantuan memahami topik?</h3><p>Asisten di sudut kanan bawah membantu mencari rujukan dan menjelaskan isi Buku Saku Revisi Anggaran dan Kartu Mengenal DIPA, lengkap dengan halaman sumber.</p></div><button id="bot-open-from-library" type="button">Buka asisten</button></div>
       <p class="knowledge-note">Katalog publik hanya memuat peraturan dan pedoman. Dokumen kerja seperti distribusi pagu, informasi kegiatan, POK, realisasi, dan usulan revisi dibagikan melalui jalur internal. Ketersediaan suatu dokumen bukan penetapan bahwa aturannya masih berlaku.</p>
     </section>
     <section id="pocket-book" class="pocket-book" hidden aria-labelledby="book-title">
@@ -196,6 +200,25 @@
           <div class="book-reader-toolbar"><h3 id="book-page-title">Buku Saku Revisi Anggaran</h3><a id="book-open-pdf" href="buku-saku-revisi-2026.pdf#page=1">Buka PDF langsung</a></div>
           <iframe id="book-pdf-frame" class="book-pdf-frame" src="about:blank" title="Buku Saku Revisi Anggaran lengkap, 96 halaman"></iframe>
           <p id="book-reader-status" role="status" class="book-reader-status">Gunakan toolbar PDF untuk zoom dan berpindah halaman. Jika PDF tidak tampil di perangkatmu, pilih “Buka PDF langsung”.</p>
+        </article>
+      </div>
+    </section>
+    <section id="dipa-cards" class="kartu" hidden aria-labelledby="kartu-judul">
+      <header class="book-banner"><div><p class="eyebrow">Kartu Pengetahuan SiPERI · Edisi 12/2026</p><h2 id="kartu-judul">Mengenal DIPA TA 2027</h2><p class="book-author">Novriansyah Rosyid Hermawan · 6 kartu</p></div><div class="book-actions"><a class="book-download" href="mengenal-dipa-2027.pdf" download>Unduh PDF</a></div></header>
+      <div class="kartu__isi">
+        <figure class="kartu__gambar">
+          <img id="kartu-img" src="kartu-dipa/kartu-1.webp" alt="" width="960" height="1200">
+          <figcaption class="kartu__kendali">
+            <button type="button" id="kartu-prev" aria-label="Kartu sebelumnya">←</button>
+            <span id="kartu-posisi" aria-live="polite">Kartu 1 dari 6</span>
+            <button type="button" id="kartu-next" aria-label="Kartu berikutnya">→</button>
+          </figcaption>
+        </figure>
+        <article class="kartu__teks" aria-labelledby="kartu-teks-judul">
+          <nav class="kartu__daftar" id="kartu-daftar" aria-label="Daftar kartu"></nav>
+          <h3 id="kartu-teks-judul">Mengenal DIPA</h3>
+          <div id="kartu-teks"><p id="kartu-status" role="status">Memuat kartu...</p></div>
+          <p class="kartu__lanjut">Ingin lebih dalam? Baca <a href="#buku-saku?halaman=49">Buku Saku Revisi Anggaran, Bab 13: Membaca DIPA dan Kode Anggaran</a>, atau tanyakan ke asisten di sudut kanan bawah.</p>
         </article>
       </div>
     </section>
@@ -212,6 +235,7 @@
       <nav class="topik" id="knowledge-shortcut" aria-labelledby="topik-title">
         <h3 id="topik-title">Rujukan lain</h3>
         <ul>
+          <li><a href="#kartu-dipa">Kartu: Mengenal DIPA TA 2027</a></li>
           <li><a href="#pengetahuan?topik=regulasi">Peraturan &amp; pedoman</a></li>
           <li><a href="#pengetahuan">Pusat pengetahuan anggaran</a></li>
           <li><a href="#arsip">Arsip dokumen</a></li>

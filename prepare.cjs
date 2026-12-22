@@ -2,8 +2,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const directory = path.join(__dirname,'public');
 fs.mkdirSync(directory,{recursive:true});
-for(const file of ['index.html','styles.css','app.js','portal-motion.js','catalog-sources.json','services.json','atr-bpn.png','buku-saku.js','buku-saku.json','buku-saku-revisi-2026.pdf','book-cover.webp','bot.js','bot-config.js','peri-asn.webp','.nojekyll']) fs.copyFileSync(path.join(__dirname,file),path.join(directory,file));
+for(const file of ['index.html','styles.css','app.js','portal-motion.js','catalog-sources.json','services.json','atr-bpn.png','buku-saku.js','buku-saku.json','buku-saku-revisi-2026.pdf','kartu-dipa.js','kartu-dipa.json','kartu.css','mengenal-dipa-2027.pdf','book-cover.webp','bot.js','bot-config.js','peri-asn.webp','.nojekyll']) fs.copyFileSync(path.join(__dirname,file),path.join(directory,file));
 console.log('Static website prepared in public/');
+// Kartu Pengetahuan Mengenal DIPA: gambar per kartu.
+fs.mkdirSync(path.join(directory, 'kartu-dipa'), { recursive: true });
+for (const file of fs.readdirSync(path.join(__dirname, 'kartu-dipa'))) if (file.endsWith('.webp')) fs.copyFileSync(path.join(__dirname, 'kartu-dipa', file), path.join(directory, 'kartu-dipa', file));
 fs.mkdirSync(path.join(directory, 'fonts'), { recursive: true });
 // Tema Natal beranda: natal.css, natal.js dan ikon di natal/.
 fs.mkdirSync(path.join(directory, 'natal'), { recursive: true });
@@ -20,7 +23,7 @@ for (const file of ['arsip-data.html', 'dashboard.html', 'style.css', 'hero-home
 const crypto = require('node:crypto');
 const indexPath = path.join(directory,'index.html');
 let html = fs.readFileSync(indexPath,'utf8');
-for(const file of ['styles.css','app.js','portal-motion.js','buku-saku.js','bot-config.js','bot.js','light.css','themes.css','themes.js','clarity.css','mobile-nav.css','mobile-nav.js','siklus.css','siklus.js','natal.css','natal.js']) {
+for(const file of ['styles.css','app.js','portal-motion.js','buku-saku.js','bot-config.js','bot.js','light.css','themes.css','themes.js','clarity.css','mobile-nav.css','mobile-nav.js','siklus.css','siklus.js','natal.css','natal.js','kartu-dipa.js','kartu.css']) {
   const version = crypto.createHash('sha256').update(fs.readFileSync(path.join(directory,file))).digest('hex').slice(0,12);
   html = html.replace(new RegExp('(["\\\'])'+file.replaceAll('.','\\.')+'(?:\\?[^"\\\']*)?(["\\\'])','g'), '$1'+file+'?v='+version+'$2');
 }

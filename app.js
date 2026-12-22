@@ -12,6 +12,7 @@ const knowledgeTopics = {
 };
 const pageInfo = {
   pengetahuan: ['Pusat Pengetahuan Anggaran', 'Pengetahuan bersama, pekerjaan lebih mudah.', 'Jelajahi rujukan, contoh dokumen, dan panduan anggaran menurut kebutuhan.'],
+  'kartu-dipa': ['Kartu Pengetahuan', 'Mengenal DIPA TA 2027.', 'Enam kartu singkat tentang DIPA dan pagu ATR/BPN 2027.'],
   'buku-saku': ['Buku Saku Revisi Anggaran', 'Panduan revisi, siap dijelajahi.', 'Baca buku, telusuri topik, dan temukan halaman yang dibutuhkan.'],
   monitoring: ['PANTAU ATR/BPN', 'Pantau anggaran unit kerjamu.', 'Buka aplikasi Peta Anggaran Terintegrasi Antar Unit untuk memantau anggaran dan realisasi.'],
   beranda: ['Ruang kerja anggaran', 'Anggaran ATR/BPN, dari pagu sampai realisasi.', 'Temukan dokumen penyusunan, revisi, dan kelengkapan penganggaran dalam satu tempat.'],
@@ -49,17 +50,19 @@ function route() {
     else link.removeAttribute('aria-current');
   });
   document.getElementById('pocket-book').hidden = page !== 'buku-saku';
-  document.getElementById('main').classList?.toggle('reading-book',page === 'buku-saku');
+  document.getElementById('dipa-cards').hidden = page !== 'kartu-dipa';
+  document.getElementById('main').classList?.toggle('reading-book',['buku-saku','kartu-dipa'].includes(page));
   document.getElementById('main').classList?.toggle('is-home',page === 'beranda');
   // Halaman tanpa dokumen publik (POK, Realisasi) hanya menampilkan catatan akses.
-  const hasPublic = page !== 'buku-saku' && page !== 'beranda' && (!['monitoring','revisi','pok','realisasi'].includes(page) || serviceResources.some(item => item.service === page));
+  const hasPublic = !['buku-saku','kartu-dipa','beranda'].includes(page) && (!['monitoring','revisi','pok','realisasi'].includes(page) || serviceResources.some(item => item.service === page));
   document.getElementById('katalog').hidden = !hasPublic;
-  document.getElementById('search-form').hidden = page === 'buku-saku';
+  document.getElementById('search-form').hidden = ['buku-saku','kartu-dipa'].includes(page);
   document.getElementById('scroll-data').hidden = page !== 'beranda' && !hasPublic;
   const scrollCue = document.getElementById('scroll-data');
   scrollCue.href = page === 'beranda' ? '#siklus' : '#katalog';
   if (scrollCue.lastElementChild) scrollCue.lastElementChild.textContent = page === 'beranda' ? 'Lihat siklus setahun' : 'Lihat katalog dokumen';
   if(page === 'buku-saku' && window.renderPocketBook) window.renderPocketBook();
+  if(page === 'kartu-dipa' && window.renderDipaCards) window.renderDipaCards();
   document.getElementById('stage-filter').hidden = page !== 'pagu';
   const note = document.getElementById('page-note');
   const internal = 'Hubungi Bagian Penganggaran, Biro Perencanaan dan Kerja Sama.';
