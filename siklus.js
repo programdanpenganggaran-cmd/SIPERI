@@ -137,7 +137,7 @@
   select(Math.max(0, periods.indexOf(current)), false);
 
   // Bagian muncul sekali saat pertama kali terlihat.
-  const entering = [...document.querySelectorAll('.cycle-head, .period-tabs, .period, .aplikasi, .rujukan')];
+  const entering = [...document.querySelectorAll('.sorotan, .cycle-head, .period-tabs, .period, .aplikasi, .rujukan')];
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {

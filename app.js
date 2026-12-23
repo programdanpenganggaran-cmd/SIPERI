@@ -38,6 +38,7 @@ function route() {
     if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
   });
   document.getElementById('siklus').hidden = page !== 'beranda';
+  document.getElementById('dipa-highlight').hidden = page !== 'beranda';
   document.getElementById('dipa-shortcut').hidden = page !== 'beranda';
   document.getElementById('monitoring-shortcut').hidden = page !== 'beranda';
   document.getElementById('application-stack').hidden = page !== 'beranda';

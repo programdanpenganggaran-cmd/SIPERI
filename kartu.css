@@ -43,3 +43,55 @@
   .kartu__isi { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
   .kartu__gambar { position: static; max-width: 440px; margin-inline: auto; width: 100%; }
 }
+
+/* ---------- Sorotan beranda: Kartu Mengenal DIPA ----------
+   Panel navy-emas seperti kartunya, di bawah hero. Tiga kartu bertumpuk lalu menyebar saat terlihat (siklus.js memberi .is-in). */
+.sorotan { max-width: var(--container); margin: clamp(40px, 6vw, 72px) auto 0; color: #fff; }
+.sorotan[hidden] { display: none; }
+.sorotan__panel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: 32px 56px; align-items: center; padding: clamp(28px, 4.5vw, 56px); border-radius: 20px; background: #14304f; overflow: hidden; }
+.sorotan__teks { position: relative; z-index: 1; }
+.sorotan h2 { margin: 0; font-family: "Literata", Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.sorotan__label { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: .95rem; font-weight: 600; color: #ffd67a; }
+.sorotan__label span { padding: 3px 10px; border-radius: 999px; background: #ffc533; color: #14304f; font-size: .85rem; font-weight: 800; }
+.sorotan__lead { margin: 18px 0 0; max-width: 52ch; color: #d6e5fb; font-size: 1.05rem; line-height: 1.65; text-wrap: pretty; }
+.sorotan__fakta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.sorotan__fakta a { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border-radius: 12px; background: #ffffff12; border: 1px solid #ffffff24; color: #d6e5fb; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, transform .25s cubic-bezier(.22, 1, .36, 1); }
+.sorotan__fakta a:hover { background: #ffffff1f; border-color: #ffd67a; transform: translateY(-2px); }
+.sorotan__fakta strong { font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.1; color: #ffd67a; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.sorotan__fakta span { font-size: .9rem; line-height: 1.4; }
+.sorotan__aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; }
+.sorotan__tombol { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 12px 26px; border-radius: 999px; background: #ffc533; color: #14304f; font-weight: 800; text-decoration: none; transition: background-color .2s ease; }
+.sorotan__tombol:hover { background: #ffd67a; }
+.sorotan__tombol span { transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
+.sorotan__tombol:hover span { transform: translateX(4px); }
+.sorotan__unduh { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-weight: 600; text-underline-offset: 5px; }
+.sorotan__penulis { margin: 18px 0 0; color: #b9cbe1; font-size: .9rem; }
+.sorotan :focus-visible { outline: 3px solid #ffd67a; outline-offset: 3px; }
+.sorotan__tumpuk { position: relative; z-index: 1; display: block; aspect-ratio: 1 / 1; width: 100%; max-width: 400px; justify-self: center; }
+.sorotan__tumpuk img { position: absolute; top: 6%; left: 18%; width: 64%; height: auto; border-radius: 10px; box-shadow: 0 18px 36px -16px rgb(0 0 0 / .55); rotate: var(--r); translate: var(--x) var(--y); transition: rotate .9s cubic-bezier(.22, 1, .36, 1), translate .9s cubic-bezier(.22, 1, .36, 1); }
+.sorotan__tumpuk img:nth-child(1) { --r: 11deg; --x: 24%; --y: 4%; }
+.sorotan__tumpuk img:nth-child(2) { --r: -9deg; --x: -24%; --y: 6%; transition-delay: .06s; }
+.sorotan__tumpuk img:nth-child(3) { --r: -1deg; --x: 0; --y: -2%; transition-delay: .12s; }
+.sorotan__tumpuk:hover img:nth-child(1) { --r: 14deg; --x: 30%; }
+.sorotan__tumpuk:hover img:nth-child(2) { --r: -12deg; --x: -30%; }
+.sorotan__tumpuk:hover img:nth-child(3) { --y: -5%; }
+.motion-ok .sorotan:not(.is-in) .sorotan__tumpuk img { --r: 0deg; --x: 0; --y: 4%; }
+.motion-ok .sorotan__teks > * { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); }
+.motion-ok .sorotan__teks > :nth-child(2) { transition-delay: .06s; }
+.motion-ok .sorotan__teks > :nth-child(3) { transition-delay: .12s; }
+.motion-ok .sorotan__teks > :nth-child(4) { transition-delay: .18s; }
+.motion-ok .sorotan__teks > :nth-child(n+5) { transition-delay: .24s; }
+.motion-ok .sorotan:not(.is-in) .sorotan__teks > * { opacity: 0; transform: translateY(20px); }
+html:not(.motion-ok) .sorotan__tumpuk img, html:not(.motion-ok) .sorotan__fakta a { transition: none; }
+[data-theme=dark] .sorotan__panel { background: #0a2447; border: 1px solid var(--line); }
+@media (max-width: 1256px) { .sorotan { margin-inline: 28px; } }
+@media (max-width: 900px) {
+  .sorotan__panel { grid-template-columns: 1fr; }
+  .sorotan__tumpuk { order: -1; max-width: 300px; }
+}
+@media (max-width: 700px) {
+  .sorotan { margin-inline: 20px; }
+  .sorotan__fakta { grid-template-columns: 1fr; }
+  .sorotan__fakta a { grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+  .sorotan__fakta strong { min-width: 4.6em; }
+}
