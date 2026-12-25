@@ -228,6 +228,23 @@ body { background: #fff; }
   .app a { padding: 24px 4px; }
 }
 @media (max-width: 700px) { .aplikasi { margin-inline: 20px; } }
+@media (max-width: 900px) { html { overflow-x: clip; } }
+/* HP dan tablet: pratinjau disembunyikan (teksnya terlalu kecil untuk dibaca), kartu jadi ringkas:
+   ikon, nama, keterangan, tombol. 2 kolom di tablet, 1 kolom di HP. */
+@media (max-width: 900px) {
+  .app__layar { display: none; }
+  .app a { gap: 4px; padding: 20px 4px; }
+  .app__judul { gap: 12px; }
+  .app__ikon { width: 40px; height: 40px; padding: 7px; border-radius: 10px; }
+  .app__nama { font-size: 1.6rem; }
+  .app__buka { margin-top: 8px; }
+}
+@media (max-width: 900px) and (min-width: 561px) {
+  .app { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app > li:nth-child(even) { border-left: 1px solid var(--line); }
+  .app > li:nth-child(2) { border-top: 0; }
+  .app a { padding: 20px; }
+}
 
 /* Gerak kolom aplikasi: kolom naik bergiliran saat bagian terlihat, ikon memantul sekali.
    Hanya transform dan opacity; bagian muncul lewat kelas .is-in dari siklus.js. */
