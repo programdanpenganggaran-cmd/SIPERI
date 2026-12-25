@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ec">
+<title>TELAAH ATR/BPN | Rencana, revisi, dan target DIPA</title>
+<meta name="description" content="TELAAH ATR/BPN: rencana penarikan Halaman III, riwayat revisi, dan target output DIPA Kementerian ATR/BPN per satker, dari ADK SATU DJA. Melengkapi PANTAU ATR/BPN.">
+<link rel="canonical" href="https://siperi.id/telaah/">
+<link rel="icon" href="../atr-bpn.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('siperi-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preload" href="../fonts/gantari-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="telaah.css">
+<script src="config.js"></script>
+<script src="lib/gsap.min.js" defer></script>
+<script src="lib/ScrollTrigger.min.js" defer></script>
+<script src="lib/SplitText.min.js" defer></script>
+<script src="telaah.js" defer></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+
+<header class="atas" id="atas">
+ <div class="atas-dalam">
+  <a class="merek" href="../" title="Kembali ke beranda SiPERI">
+   <img src="../atr-bpn.png" width="32" height="32" alt="Logo Kementerian ATR/BPN">
+   <span><strong>Telaah</strong><small>Rencana, revisi, dan target DIPA</small></span>
+  </a>
+  <nav class="nav" aria-label="Bagian halaman">
+   <a href="#penarikan">Rencana penarikan</a><a href="#revisi">Revisi</a><a href="#output">Target output</a><a href="../pantau/" class="ke-pantau">Realisasi di PANTAU<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  </nav>
+  <div class="aksi">
+   <button type="button" class="tbl tbl-utama" id="bAdmin" aria-label="Perbarui data" aria-haspopup="dialog" aria-controls="laci">
+    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span>Perbarui data</span></button>
+   <button type="button" class="tema" id="bTema" aria-label="Ganti tema terang/gelap">
+    <svg class="ikon ik-bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    <svg class="ikon ik-matahari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+   </button>
+  </div>
+ </div>
+</header>
+
+<main id="isi" tabindex="-1">
+ <section class="pembuka" id="ringkasan" aria-labelledby="judul">
+  <div class="pembuka__latar" id="latarTa" aria-hidden="true">2026</div>
+  <div>
+   <p class="dateline" id="dateline" data-masuk>Memuat data DIPA…</p>
+   <h1 id="judul" data-masuk>Anggaran ATR/BPN</h1>
+   <p class="lead" id="lead" data-masuk>Rencana penarikan, riwayat revisi, dan target output dari Arsip Data Komputer DIPA.</p>
+  </div>
+  <div class="serapan" id="serapan" data-masuk aria-live="polite">
+   <div class="serapan__label">Capaian rencana penarikan</div>
+   <div class="serapan__angka"><b id="sPersen">&nbsp;</b><span id="sTgl"></span></div>
+   <div class="pita" id="sPita" aria-hidden="true"></div>
+   <div class="serapan__rinci" id="sRinci"></div>
+  </div>
+ </section>
+
+ <dl class="buku" id="buku" data-masuk aria-live="polite"></dl>
+ <p class="catatan catatan-buku" id="ketFilterSatker" hidden>Revisi, perubahan pagu, dan target PNBP dihitung per satker; filter program, kegiatan, dan jenis belanja tidak berlaku pada ketiganya.</p>
+
+ <section class="saring" id="saring" aria-labelledby="judulSaring" data-masuk>
+  <h2 id="judulSaring">Saring</h2>
+  <div class="saring-grid" id="saringGrid">
+   <div class="medan"><label for="fProv">Provinsi</label><select id="fProv" data-f="prov"></select></div>
+   <div class="medan"><label for="fJenis">Jenis satker</label><select id="fJenis" data-f="jenis"></select></div>
+   <div class="medan"><label for="fSatker">Satker</label><select id="fSatker" data-f="satker"></select></div>
+   <div class="medan"><label for="fProg">Program</label><select id="fProg" data-f="prog"></select></div>
+   <div class="medan"><label for="fGiat">Kegiatan</label><select id="fGiat" data-f="giat"></select></div>
+   <div class="medan"><label for="fJb">Jenis belanja</label><select id="fJb" data-f="jb"></select></div>
+  </div>
+  <div class="aksi">
+   <button type="button" class="tbl saring-buka" id="bSaring" aria-expanded="false" aria-controls="saringGrid">Atur filter</button>
+   <button type="button" class="tbl tbl-teks" id="bReset" disabled>
+    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset<span class="sr" id="ketSaring"></span></button>
+  </div>
+  <div class="chip-baris" id="chips" hidden></div>
+ </section>
+
+ <section class="profil" id="profil" hidden aria-live="polite"></section>
+
+ <section class="bagian" id="penarikan" aria-labelledby="judulKurva">
+  <div class="kepala-bagian" data-masuk>
+   <div><span class="label-kecil">Halaman III DIPA</span><h2 id="judulKurva">Rencana penarikan dan capaiannya</h2></div>
+   <p id="ketKurva">Garis menunjukkan rencana penarikan kumulatif yang dijadwalkan satker di DIPA; titik menunjukkan realisasi terakhir.</p>
+  </div>
+  <div class="penarikan">
+   <div class="lembar" data-masuk>
+    <div class="lembar-kepala">
+     <div class="legenda" id="legKurva"></div>
+     <div class="kanan"><div class="segmen" role="group" aria-label="Tampilan rencana penarikan">
+      <button type="button" aria-pressed="true" data-kurva="kum">Kumulatif</button><button type="button" aria-pressed="false" data-kurva="bln">Per bulan</button></div></div>
+    </div>
+    <div class="grafik" id="gKurva" role="img" aria-label="Grafik rencana penarikan"></div>
+    <div class="kotak-pesan" id="pesanKurva" hidden></div>
+    <details class="tabel-kecil"><summary>Lihat sebagai tabel</summary><div class="bungkus-tabel" id="tblKurva"></div></details>
+   </div>
+   <div class="lembar" data-masuk>
+    <div class="lembar-kepala"><div><h3>Sebaran capaian satker</h3><p id="ketDistribusi"></p></div></div>
+    <ol class="peringkat distribusi" id="distribusi"></ol>
+    <p class="catatan catatan-dist">Realisasi lengkap per provinsi, satker, RO, dan akun ada di <a href="../pantau/">PANTAU ATR/BPN</a>.</p>
+   </div>
+  </div>
+
+  <div class="sub-bagian" data-masuk>
+   <div class="lembar-kepala">
+    <div><h3 id="judulCap">Capaian rencana penarikan</h3><p>Diurutkan dari yang paling tertinggal; pilih baris untuk menyaring</p></div>
+    <div class="kanan"><div class="segmen" role="group" aria-label="Capaian menurut" id="tabCap">
+     <button type="button" aria-pressed="true" data-t="satker">Satker</button><button type="button" aria-pressed="false" data-t="giat">Kegiatan</button><button type="button" aria-pressed="false" data-t="jb">Jenis belanja</button></div></div>
+   </div>
+   <div class="alat-tabel">
+    <div class="cari"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+     <label class="sr" for="cariCap">Cari pada capaian</label><input id="cariCap" type="search" placeholder="Cari nama atau kode" autocomplete="off"></div>
+    <span class="catatan" id="jumlahCap"></span>
+    <button type="button" class="tbl tbl-teks" id="bEmber" hidden>Tampilkan semua satker</button>
+    <button type="button" class="tbl" id="bUnduhCap" disabled style="margin-left:auto"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Unduh CSV</button>
+   </div>
+   <div class="bungkus-tabel"><table class="data" id="tblCap"></table></div>
+   <div class="kaki-tabel"><span id="kakiCap"></span><button type="button" class="tbl" id="bLagiCap" hidden>Tampilkan lebih banyak</button></div>
+  </div>
+ </section>
+
+ <section class="bagian" id="revisi" aria-labelledby="judulRev">
+  <div class="kepala-bagian" data-masuk>
+   <div><span class="label-kecil">Riwayat DIPA</span><h2 id="judulRev">Riwayat revisi DIPA</h2></div>
+   <p id="ketRev">Jumlah revisi menurut bulan terbit ADK</p>
+  </div>
+  <div class="revisi">
+   <div class="lembar" data-masuk><div class="grafik" id="gRev" role="img" aria-label="Grafik revisi per bulan"></div><ol class="rev-list" id="daftarRev" hidden></ol></div>
+   <div class="lembar" data-masuk>
+    <div class="lembar-kepala"><div><h3>Peringkat satker</h3><p id="ketTop">Satker dengan revisi DIPA paling sering</p></div></div>
+    <div class="segmen" role="group" aria-label="Peringkat menurut" style="margin-bottom:12px">
+     <button type="button" aria-pressed="true" data-top="sering">Paling sering revisi</button><button type="button" aria-pressed="false" data-top="geser">Pagu paling bergeser</button></div>
+    <ol class="peringkat" id="topRev"></ol>
+   </div>
+  </div>
+ </section>
+
+ <section class="bagian" id="output" aria-labelledby="judulOut">
+  <div class="kepala-bagian" data-masuk>
+   <div><span class="label-kecil">Rincian output (RO)</span><h2 id="judulOut">Target output dan pagunya</h2></div>
+   <p>Volume target tiap RO di DIPA beserta pagunya. Pagu per satuan menunjukkan biaya satu unit output, misalnya per bidang atau per dokumen, dan dapat dibandingkan antar-satker.</p>
+  </div>
+  <div data-masuk>
+   <p class="catatan" id="judulOutKecil" style="margin-bottom:12px"></p>
+   <div class="alat-tabel">
+    <div class="segmen" role="group" aria-label="Jenis RO" id="segOut"><button type="button" aria-pressed="true" data-out="teknis">Output teknis</button><button type="button" aria-pressed="false" data-out="semua">Semua RO</button></div>
+    <button type="button" class="tbl" id="bKembaliRo" hidden><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Semua RO</button>
+    <div class="cari"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+     <label class="sr" for="cariOut">Cari pada target output</label><input id="cariOut" type="search" placeholder="Cari nama atau kode" autocomplete="off"></div>
+    <span class="catatan" id="jumlahOut"></span>
+    <button type="button" class="tbl" id="bUnduhOut" disabled style="margin-left:auto"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Unduh CSV</button>
+   </div>
+   <div class="bungkus-tabel"><table class="data" id="tblOut"></table></div>
+   <div class="kaki-tabel"><span id="kakiOut"></span><button type="button" class="tbl" id="bLagiOut" hidden>Tampilkan lebih banyak</button></div>
+  </div>
+ </section>
+</main>
+
+<footer class="kaki-situs">
+ <span id="kakiSumber">Sumber: ADK RKA-K/L DIPA (SATU DJA).</span>
+ <span>Data pegawai dan pejabat di dalam ADK tidak diolah.</span>
+ <a href="admin/" data-buka-admin>Perbarui data (admin)</a>
+ <a href="../pantau/">Realisasi lengkap di PANTAU ATR/BPN</a>
+</footer>
+<dialog class="laci" id="laci" aria-labelledby="judulLaci">
+ <div class="laci-kepala">
+  <div><h2 id="judulLaci">Perbarui data DIPA</h2><p>Masukkan kata sandi admin, lalu unggah arsip .rar atau .zip dari SATU DJA</p></div>
+  <button type="button" class="tema" id="bTutupLaci" aria-label="Tutup panel"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ </div>
+ <iframe id="laciBingkai" title="Unggah arsip ADK DIPA" data-src="admin/?sisip=1"></iframe>
+ <p class="laci-kaki" id="laciKaki" hidden>Data baru sudah diterbitkan. Dasbor dimuat ulang saat panel ditutup.</p>
+</dialog>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+</body>
+</html>

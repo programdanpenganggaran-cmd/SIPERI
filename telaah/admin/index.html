@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f2ec">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin TELAAH ATR/BPN | Unggah ADK DIPA</title>
+<link rel="icon" href="../../atr-bpn.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('siperi-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}
+if(/[?&]sisip=1/.test(location.search)&&window.parent!==window)document.documentElement.classList.add('sisip')</script>
+<link rel="stylesheet" href="../telaah.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../config.js"></script>
+<script src="admin.js" defer></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="atas">
+ <div class="atas-dalam">
+  <a class="merek" href="../" title="Kembali ke dasbor TELAAH">
+   <img src="../../atr-bpn.png" width="32" height="32" alt="Logo Kementerian ATR/BPN">
+   <span><strong>Telaah</strong><small>Admin · unggah ADK DIPA</small></span>
+  </a>
+  <div class="aksi" style="margin-left:auto">
+   <a class="tbl" href="../"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm10 7h6v-9h-6zM4 20h6v-3H4zM14 4v3h6V4z"/></svg><span>Lihat dasbor</span></a>
+   <button type="button" class="tbl" id="bKeluar" hidden><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Keluar</span></button>
+  </div>
+ </div>
+</header>
+
+<main id="isi" tabindex="-1" class="admin">
+ <!-- 1. masuk -->
+ <section class="kartu panel-masuk" id="panelMasuk" aria-labelledby="judulMasuk">
+  <h1 id="judulMasuk"><svg viewBox="0 0 24 24" class="ikon" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>Masuk sebagai admin</h1>
+  <p class="catatan">Untuk menerbitkan data DIPA terbaru ke dasbor TELAAH.</p>
+  <form id="fMasuk" novalidate>
+   <div class="medan"><label for="sandi">Kata sandi</label>
+    <div class="sandi-bungkus"><input id="sandi" type="password" autocomplete="current-password" required enterkeyhint="go">
+     <button type="button" class="lihat" id="bLihat" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   </div>
+   <p class="kotak-pesan galat" id="galatMasuk" hidden role="alert"></p>
+   <button type="submit" class="tbl tbl-utama tbl-besar" id="bMasuk">Masuk</button>
+  </form>
+ </section>
+
+ <!-- 2. kerja -->
+ <div id="ruangKerja" hidden>
+  <section class="langkah-kepala">
+   <h1>Perbarui data DIPA</h1>
+   <ol class="alur" aria-label="Alur kerja">
+    <li data-l="1" class="aktif"><b>1</b>Pilih arsip</li><li data-l="2"><b>2</b>Diolah otomatis</li><li data-l="3"><b>3</b>Periksa &amp; terbitkan</li>
+   </ol>
+  </section>
+
+  <section class="kartu" id="panelPilih" aria-labelledby="judulPilih">
+   <div class="kartu-kepala"><div><h2 id="judulPilih">Arsip ADK dari SATU DJA</h2><p>Unduhan seperti <b>05601.rar</b> atau <b>05601.zip</b>, atau folder hasil ekstraknya</p></div></div>
+   <div class="kartu-isi">
+    <label class="zona" id="zona" for="inArsip">
+     <svg viewBox="0 0 48 48" aria-hidden="true" class="zona-ikon"><path d="M14 34h-2a8 8 0 0 1-1-15.9A11 11 0 0 1 32.4 15 9 9 0 1 1 36 34h-2"/><path d="M24 22v18m0-18-6 6m6-6 6 6"/></svg>
+     <span class="zona-judul">Seret arsip ke sini atau <u>pilih berkas</u></span>
+     <span class="catatan">.rar, .zip, atau berkas ADK (.s26, .s2601, ...). Arsip dibaca di perangkat ini, tidak diunggah utuh.</span>
+     <input type="file" id="inArsip" accept=".rar,.zip,application/zip,application/x-rar-compressed,application/vnd.rar" class="sr">
+    </label>
+    <div class="pilihan-lain">
+     <label class="tbl" for="inFolder"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Pilih folder hasil ekstrak</label>
+     <input type="file" id="inFolder" webkitdirectory multiple class="sr">
+     <label class="cek"><input type="checkbox" id="cRiwayat" checked> Hitung riwayat revisi tiap satker <span class="catatan">(sedikit lebih lama)</span></label>
+    </div>
+   </div>
+  </section>
+
+  <section class="kartu" id="panelProses" hidden aria-labelledby="judulProses" aria-live="polite">
+   <div class="kartu-kepala"><div><h2 id="judulProses">Mengolah <span id="namaArsip"></span></h2><p id="ketProses">Biarkan tab ini terbuka.</p></div>
+    <div class="kanan"><button type="button" class="tbl" id="bBatal">Batalkan</button></div></div>
+   <div class="kartu-isi">
+    <div class="progres-besar"><div class="progres-angka"><b id="pPersen">0%</b><span id="pWaktu"></span></div>
+     <div class="progres" role="progressbar" aria-labelledby="judulProses" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pBar"><b></b></div>
+     <div class="catatan" id="pPesan">Menyiapkan…</div></div>
+    <ol class="tahap" id="tahap">
+     <li data-t="siap">Menyiapkan mesin pembaca RAR</li>
+     <li data-t="referensi">Mengambil kamus nama &amp; realisasi dari PANTAU</li>
+     <li data-t="pindai">Membaca daftar isi arsip</li>
+     <li data-t="baca">Membuka ADK tiap satker dan revisinya</li>
+     <li data-t="susun">Menyusun ringkasan &amp; validasi silang</li>
+    </ol>
+   </div>
+  </section>
+
+  <section class="kartu" id="panelHasil" hidden aria-labelledby="judulHasil">
+   <div class="kartu-kepala"><div><h2 id="judulHasil">Hasil olahan siap diperiksa</h2><p id="ketHasil"></p></div></div>
+   <div class="kartu-isi">
+    <div class="ringkas-hasil" id="ringkasHasil"></div>
+    <div id="validasi"></div>
+    <div class="aksi-hasil">
+     <button type="button" class="tbl tbl-utama tbl-besar" id="bTerbit"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>Terbitkan ke dasbor</button>
+     <a class="tbl tbl-besar" id="bPratinjau" target="_blank" rel="noopener">Pratinjau dasbor</a>
+     <button type="button" class="tbl tbl-besar" id="bUnduhJson">Unduh JSON cadangan</button>
+     <button type="button" class="tbl tbl-besar" id="bUlang">Olah arsip lain</button>
+    </div>
+    <p class="kotak-pesan" id="pesanTerbit" hidden role="status"></p>
+   </div>
+  </section>
+
+  <section class="kartu" id="panelVersi" aria-labelledby="judulVersi">
+   <div class="kartu-kepala"><div><h2 id="judulVersi">Versi yang pernah diterbitkan</h2><p>Lima versi terakhir disimpan. Versi lama bisa diaktifkan kembali.</p></div>
+    <div class="kanan"><button type="button" class="tbl" id="bMuatVersi">Muat ulang</button></div></div>
+   <div class="kartu-isi"><div id="daftarVersi" class="catatan">Memuat…</div></div>
+  </section>
+ </div>
+</main>
+<footer class="kaki-situs"><span>Mesin TELAAH membaca ADK di browser. Data pegawai (d_pgj) dan pejabat (d_kpa) tidak dibaca.</span></footer>
+</body>
+</html>

@@ -60,3 +60,25 @@ fs.copyFileSync(path.join(__dirname, 'kawal', 'index.html'), path.join(directory
   fs.writeFileSync(pantauIndex, page);
   console.log('PANTAU prepared in public/pantau/');
 }
+
+// TELAAH ATR/BPN (siperi.id/telaah/): rencana penarikan, riwayat revisi, dan target output dari ADK DIPA.
+// Sumber halaman: project-realisasi/web (disalin lewat alat/salin-ke-siperi.mjs). Data tidak ada di repo:
+// diterbitkan admin ke Cloudflare KV lewat Worker telaah-api, lalu dibaca dasbor dari sana.
+{
+  const src = path.join(__dirname, 'telaah');
+  const out = path.join(directory, 'telaah');
+  const berkas = ['index.html', 'telaah.css', 'telaah.js', 'config.js', 'admin/index.html', 'admin/admin.css', 'admin/admin.js', 'admin/mesin.js', 'admin/unrar.wasm', 'lib/gsap.min.js', 'lib/ScrollTrigger.min.js', 'lib/SplitText.min.js'];
+  for (const file of berkas) {
+    fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
+    fs.copyFileSync(path.join(src, file), path.join(out, file));
+  }
+  const hash = file => crypto.createHash('sha256').update(fs.readFileSync(path.join(out, file))).digest('hex').slice(0, 12);
+  const versikan = (halaman, daftar) => {
+    let page = fs.readFileSync(path.join(out, halaman), 'utf8');
+    for (const [rujukan, file] of daftar) page = page.split('"' + rujukan + '"').join('"' + rujukan + '?v=' + hash(file) + '"');
+    fs.writeFileSync(path.join(out, halaman), page);
+  };
+  versikan('index.html', [['telaah.css', 'telaah.css'], ['telaah.js', 'telaah.js'], ['config.js', 'config.js']]);
+  versikan('admin/index.html', [['../telaah.css', 'telaah.css'], ['admin.css', 'admin/admin.css'], ['admin.js', 'admin/admin.js'], ['../config.js', 'config.js']]);
+  console.log('TELAAH prepared in public/telaah/');
+}
