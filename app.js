@@ -43,6 +43,7 @@ function route() {
   document.getElementById('monitoring-shortcut').hidden = page !== 'beranda';
   document.getElementById('application-stack').hidden = page !== 'beranda';
   document.getElementById('kawal-shortcut').hidden = page !== 'beranda';
+  document.getElementById('telaah-shortcut').hidden = page !== 'beranda';
   document.getElementById('book-shortcut').hidden = !['beranda','revisi'].includes(page);
   document.getElementById('knowledge-center').hidden = page !== 'pengetahuan';
   document.getElementById('knowledge-shortcut').hidden = page !== 'beranda';

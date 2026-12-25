@@ -12,7 +12,7 @@ fs.mkdirSync(path.join(directory, 'fonts'), { recursive: true });
 fs.mkdirSync(path.join(directory, 'natal'), { recursive: true });
 for (const file of fs.readdirSync(path.join(__dirname, 'natal'))) if (file.endsWith('.png')) fs.copyFileSync(path.join(__dirname, 'natal', file), path.join(directory, 'natal', file));
 for (const file of ['natal.css', 'natal.js']) fs.copyFileSync(path.join(__dirname, file), path.join(directory, file));
-for (const file of ['robots.txt', 'sitemap.xml', 'pantau-preview.webp', 'kawal-preview.webp', 'light.css', 'themes.css', 'themes.js', 'clarity.css', 'mobile-nav.css', 'mobile-nav.js', 'siklus.css', 'siklus.js', 'fonts/gantari-latin.woff2', 'fonts/literata-latin.woff2', 'fonts/gantari-latin-ext.woff2']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'pantau-preview.webp', 'kawal-preview.webp', 'telaah-preview.webp', 'light.css', 'themes.css', 'themes.js', 'clarity.css', 'mobile-nav.css', 'mobile-nav.js', 'siklus.css', 'siklus.js', 'fonts/gantari-latin.woff2', 'fonts/literata-latin.woff2', 'fonts/gantari-latin-ext.woff2']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(directory, file));
 }
 // Halaman lama yang tidak ditautkan portal tetapi masih bisa dibuka lewat URL langsung.

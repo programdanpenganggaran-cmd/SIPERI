@@ -175,12 +175,12 @@ body { background: #fff; }
 
 /* ---------- Aplikasi (PANTAU, KAWAL, BIDIK): tiga kolom bergaris seperti dummy Meja Anggaran ---------- */
 .simbol { position: absolute; width: 0; height: 0; overflow: hidden; }
-.aplikasi { --app-biru: #155cb5; --app-tinta: #14304f; --app-emas: #8a5a00;
+.aplikasi { --app-biru: #155cb5; --app-tinta: #14304f; --app-emas: #8a5a00; --app-hijau: #0f5a4a;
   max-width: var(--container); margin: 0 auto; padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 6vw, 80px); color: var(--text); }
 .aplikasi-kepala { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: 16px 48px; margin-bottom: 32px; }
 .aplikasi-kepala h2 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; color: var(--text); }
 .aplikasi-kepala p { margin: 0; max-width: 46ch; text-wrap: pretty; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
-.app { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1.5px solid var(--text); }
+.app { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1.5px solid var(--text); }
 .app > li { min-width: 0; }
 .app > li + li { border-left: 1px solid var(--line); }
 .app a { display: grid; align-content: start; gap: 6px; height: 100%; padding: 28px 24px 26px; color: var(--text); text-decoration: none; transition: background-color .25s cubic-bezier(.22, 1, .36, 1); }
@@ -194,6 +194,7 @@ body { background: #fff; }
 .app__ikon[data-warna="biru"] { background: #e7f0fc; color: var(--app-biru); }
 .app__ikon[data-warna="tinta"] { background: var(--app-tinta); color: #ffd67a; }
 .app__ikon[data-warna="emas"] { background: #fff1ce; color: var(--app-emas); }
+.app__ikon[data-warna="hijau"] { background: #dcebe4; color: var(--app-hijau); }
 .app__nama { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -.01em; }
 .app__panjang { font-weight: 600; line-height: 1.45; }
 .app__ket { color: var(--muted); font-size: .86rem; line-height: 1.55; }
@@ -212,8 +213,14 @@ body { background: #fff; }
 [data-theme=dark] .app__ikon[data-warna="biru"] { background: #203e5e; }
 [data-theme=dark] .app__ikon[data-warna="tinta"] { background: #0b1a2c; box-shadow: inset 0 0 0 1px #3e5773; }
 [data-theme=dark] .app__ikon[data-warna="emas"] { background: #3a3525; color: #ffd67a; }
+[data-theme=dark] .app__ikon[data-warna="hijau"] { background: #1f3a31; color: #8fd6ba; }
 [data-theme=dark] .app__layar img { filter: brightness(.9); }
 @media (max-width: 1256px) { .aplikasi { margin-inline: 28px; } }
+@media (max-width: 1180px) and (min-width: 901px) {
+  .app { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app > li:nth-child(3) { border-left: 0; }
+  .app > li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 @media (max-width: 900px) {
   .aplikasi-kepala { grid-template-columns: 1fr; }
   .app { grid-template-columns: 1fr; }
@@ -230,10 +237,12 @@ body { background: #fff; }
 .motion-ok .app > li { transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1); }
 .motion-ok .app > li:nth-child(2) { transition-delay: .12s; }
 .motion-ok .app > li:nth-child(3) { transition-delay: .24s; }
+.motion-ok .app > li:nth-child(4) { transition-delay: .36s; }
 .motion-ok .aplikasi:not(.is-in) .app > li { opacity: 0; transform: translateY(48px); }
 .motion-ok .app__ikon { transition: transform .7s cubic-bezier(.34, 1.56, .64, 1) .45s; }
 .motion-ok .app > li:nth-child(2) .app__ikon { transition-delay: .57s; }
 .motion-ok .app > li:nth-child(3) .app__ikon { transition-delay: .69s; }
+.motion-ok .app > li:nth-child(4) .app__ikon { transition-delay: .81s; }
 .motion-ok .aplikasi:not(.is-in) .app__ikon { transform: scale(.6) rotate(-20deg); }
 /* Pratinjau bergeser pelan di dalam bingkainya mengikuti gulir (CSS scroll timeline, tanpa skrip).
    Timeline milik bingkai, karena bingkai ber-overflow hidden akan menjadi penggulir terdekat bagi isinya. */
