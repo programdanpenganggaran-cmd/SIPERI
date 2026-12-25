@@ -102,7 +102,7 @@ svg { flex: none; }
 .cap-hijau { color: var(--hijau-teks); background: color-mix(in oklab, var(--hijau-lembut) 60%, transparent); }
 
 /* ---------- tata letak ---------- */
-main { max-width: var(--lebar); margin: 0 auto; padding: 0 32px; }
+main { max-width: var(--lebar); margin: 0 auto; padding: 0 32px 64px; }
 .bagian { padding: 64px 0; border-top: 1px solid var(--garis); }
 .kepala-bagian { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: end; margin-bottom: 32px; }
 .kepala-bagian h2 { font: 600 clamp(1.75rem, 3vw, 2.4rem)/1.08 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
@@ -311,7 +311,7 @@ table.data tbody tr[aria-selected=true] td { background: var(--hijau-lembut); }
   .atas-dalam { padding: 8px 16px; gap: 12px; min-height: 56px; }
   .merek small, .atas .aksi .tbl span { display: none; }
   .atas .aksi .tbl { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
-  main { padding: 0 16px; }
+  main { padding: 0 16px 48px; }
   .pembuka { padding: 32px 0; }
   .pembuka__latar { font-size: 9rem; top: 16px; }
   h1 { font-size: clamp(2rem, 9vw, 2.6rem); }

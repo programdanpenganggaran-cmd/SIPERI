@@ -223,8 +223,6 @@
     document.title = `TELAAH ATR/BPN | Rencana, revisi, dan target DIPA ${D.ta}`;
     $('#dateline').innerHTML = `<b>DIPA TA ${esc(D.ta)}</b> · ${nf0.format(D.sumber.satker)} satker · ADK s.d. ${esc(tAdk || '-')}` +
       (D.realisasi.ada ? ` · realisasi s.d. ${esc(tglTeks(D.realisasi.tgl))}` : '');
-    $('#kakiSumber').textContent = `Sumber: ADK RKA-K/L DIPA (SATU DJA), revisi terakhir tiap satker${tAdk ? ' s.d. ' + tAdk : ''}` +
-      (D.realisasi.ada ? `; realisasi pembanding dari ${D.realisasi.sumber} per ${tglTeks(D.realisasi.tgl)}` : '') + `. Diolah ${tglId(D.dibuat)}.`;
   }
 
   // ---------- filter ----------
