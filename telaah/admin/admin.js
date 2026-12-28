@@ -124,7 +124,7 @@
       }
     };
     pekerja.onerror = e => { gagal(e.message || 'Mesin berhenti tiba-tiba. Perangkat mungkin kehabisan memori; coba di laptop.'); };
-    pekerja.postMessage({ cmd: 'olah', files, pantau: CFG.pantau || '', kawal: CFG.kawal || '' });
+    pekerja.postMessage({ cmd: 'olah', files, pantau: CFG.pantau || '', kawal: CFG.kawal || '', sandi });
   }
   function setProgres(p, pesan, waktu) {
     const v = Math.max(0, Math.min(100, p));
