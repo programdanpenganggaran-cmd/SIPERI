@@ -61,7 +61,7 @@ fs.copyFileSync(path.join(__dirname, 'kawal', 'index.html'), path.join(directory
   console.log('PANTAU prepared in public/pantau/');
 }
 
-// TELAAH ATR/BPN (siperi.id/telaah/): rencana penarikan, riwayat revisi, dan target output dari ADK DIPA.
+// TELAAH ATR/BPN (siperi.id/telaah/): rincian POK, riwayat revisi, dan perjalanan pagu dari ADK MyIntress.
 // Sumber halaman: project-realisasi/web (disalin lewat alat/salin-ke-siperi.mjs). Data tidak ada di repo:
 // diterbitkan admin ke Cloudflare KV lewat Worker telaah-api, lalu dibaca dasbor dari sana.
 {

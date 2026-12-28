@@ -88,8 +88,8 @@
   $('#inFolder').addEventListener('change', e => { if (e.target.files.length) mulai([...e.target.files]); e.target.value = ''; });
 
   // ---------- proses ----------
-  let pekerja = null, hasil = null, gz = null, urlPratinjau = '';
-  const URUTAN = ['siap', 'referensi', 'pindai', 'baca', 'susun'];
+  let pekerja = null, hasil = null, bagian = null;
+  const URUTAN = ['siap', 'referensi', 'pindai', 'lampiran', 'baca', 'susun'];
   function tandaiTahap(t) {
     const i = URUTAN.indexOf(t); if (i < 0) return;
     document.querySelectorAll('#tahap li').forEach(li => { const j = URUTAN.indexOf(li.dataset.t); li.classList.toggle('beres', j < i); li.classList.toggle('jalan', j === i); });
@@ -106,25 +106,25 @@
     pekerja.onmessage = ({ data }) => {
       if (data.jenis === 'lapor') {
         tandaiTahap(data.tahap);
-        if (data.tahap === 'baca' || data.tahap === 'pindai') {
+        if (data.tahap === 'baca') {
           const p = data.total ? data.selesai / data.total : 0;
-          if (!tBaca && data.tahap === 'baca') { tBaca = performance.now(); nBaca0 = data.selesai; }
+          if (!tBaca) { tBaca = performance.now(); nBaca0 = data.selesai; }
           let sisa = '';
-          if (tBaca && data.selesai - nBaca0 > 20) { const laju = (data.selesai - nBaca0) / ((performance.now() - tBaca) / 1000); sisa = '± ' + durasi((data.total - data.selesai) / laju) + ' lagi'; }
-          setProgres(5 + p * 90, data.pesan + (data.total ? ` · ${nf0.format(data.selesai)}/${nf0.format(data.total)} berkas` : ''), sisa);
-        } else if (data.tahap === 'susun') setProgres(97, data.pesan, '');
-        else setProgres(data.tahap === 'referensi' ? 2 : 1, data.pesan, '');
+          if (data.selesai - nBaca0 > 100) { const laju = (data.selesai - nBaca0) / ((performance.now() - tBaca) / 1000); sisa = '± ' + durasi((data.total - data.selesai) / laju) + ' lagi'; }
+          setProgres(6 + p * 88, `Satker ${data.pesan} · ${nf0.format(data.selesai)}/${nf0.format(data.total)} berkas`, sisa);
+        } else if (data.tahap === 'susun') setProgres(96, data.pesan, '');
+        else setProgres({ siap: 1, referensi: 2, pindai: 4, lampiran: 5 }[data.tahap] || 1, data.pesan, '');
       } else if (data.jenis === 'hasil') {
         pekerja.terminate(); pekerja = null;
-        hasil = data.hasil; gz = data.gz;
+        hasil = data.index; bagian = data.bagian;
         setProgres(100, 'Selesai dalam ' + durasi((performance.now() - t0) / 1000), '');
-        tampilHasil(data.ukuranJson);
+        tampilHasil();
       } else if (data.jenis === 'gagal') {
         pekerja.terminate(); pekerja = null; gagal(data.pesan);
       }
     };
-    pekerja.onerror = e => { gagal(e.message || 'Mesin berhenti tiba-tiba. Perangkat mungkin kehabisan memori; coba di laptop atau pakai berkas ZIP/folder.'); };
-    pekerja.postMessage({ cmd: 'olah', files, refUrl: CFG.ref || '', riwayat: $('#cRiwayat').checked });
+    pekerja.onerror = e => { gagal(e.message || 'Mesin berhenti tiba-tiba. Perangkat mungkin kehabisan memori; coba di laptop.'); };
+    pekerja.postMessage({ cmd: 'olah', files, pantau: CFG.pantau || '', kawal: CFG.kawal || '' });
   }
   function setProgres(p, pesan, waktu) {
     const v = Math.max(0, Math.min(100, p));
@@ -142,54 +142,57 @@
   $('#bUlang').addEventListener('click', () => { $('#panelHasil').hidden = true; $('#panelPilih').hidden = false; langkah(1); const k = $('#galatPilih'); if (k) k.hidden = true; });
 
   // ---------- hasil ----------
-  function tampilHasil(ukuranJson) {
+  const byteBagian = () => Object.values(bagian).reduce((a, b) => a + b.size, 0);
+  function tampilHasil() {
     const h = hasil, v = h.validasi, t = h.total, ef = t.pagu - t.blokir;
     $('#panelProses').hidden = true; $('#panelHasil').hidden = false; langkah(3);
-    $('#ketHasil').textContent = `${h.sumber.berkas} · ${nf0.format(h.sumber.entriAdk)} berkas ADK · TA ${h.ta} · diolah ${nf1.format(h.sumber.detik)} detik · data ${mb(gz.size)} (gzip dari ${mb(ukuranJson)})`;
+    $('#ketHasil').textContent = `${h.sumber.nama} · ${nf0.format(h.sumber.berkas)} berkas CSV · ${nf0.format(h.sumber.item)} item POK · TA ${h.ta} · diolah ${nf1.format(h.sumber.detik)} detik · ${Object.keys(bagian).length} bagian, ${mb(byteBagian())}`;
     const rh = (l, b, s) => `<div class="rh"><span>${l}</span><b title="${esc(b)}">${b}</b><small>${s}</small></div>`;
     $('#ringkasHasil').innerHTML =
-      rh('Pagu DIPA', rp(t.pagu), 'Rp ' + nf0.format(t.pagu)) +
+      rh('Pagu POK berlaku', rp(t.pagu), 'DIPA awal ' + rp(t.pagu0)) +
       rh('Blokir', rp(t.blokir), nf1.format(t.pagu ? (t.blokir / t.pagu) * 100 : 0) + '% dari pagu') +
-      rh('Realisasi', h.realisasi.ada ? rp(t.real) : '—', h.realisasi.ada ? nf1.format(ef ? (t.real / ef) * 100 : 0) + '% · s.d. ' + tglTeks(h.realisasi.tgl) : 'PANTAU tidak tersedia') +
-      rh('Satker', nf0.format(h.sumber.satker), 'ADK terakhir ' + tglId(h.sumber.tglAdkTerakhir));
+      rh('Realisasi SP2D', t.sp2d ? rp(t.sp2d) : '—', t.sp2d ? nf1.format(ef ? (t.sp2d / ef) * 100 : 0) + '% · PANTAU ' + tglTeks(h.realisasi.sp2d) : 'PANTAU tidak tersedia') +
+      rh('Satker', nf0.format(v.satker), 'Monitoring diunduh ' + esc(h.sumber.tglMonitor || '-'));
     const kotak = [];
-    if (h.realisasi.ada) {
-      const cocok = v.cocokPantau, n = v.satker - v.tanpaReferensi;
-      kotak.push(v.bedaPantau.length
-        ? `<div class="kotak-pesan"><span><b>${nf0.format(v.bedaPantau.length)} satker</b> pagunya berbeda dengan PANTAU (${nf0.format(cocok)} dari ${nf0.format(n)} cocok). Biasanya karena revisi DIPA lebih baru dari salah satu sumber.
-           <details><summary>Lihat satker</summary><ul>${v.bedaPantau.slice(0, 100).map(b => `<li>${esc(b.satker)} ${esc(b.nama)}: ADK ${rp(b.adk)}, PANTAU ${rp(b.pantau)}</li>`).join('')}</ul></details></span></div>`
-        : `<div class="kotak-pesan ok"><span class="cap cap-hijau">Lolos ${nf0.format(cocok)}/${nf0.format(n)}</span><span><b>Validasi silang dengan PANTAU.</b> Pagu ${nf0.format(cocok)} dari ${nf0.format(n)} satker sama persis dengan PANTAU sampai rupiah terakhir.</span></div>`);
-      if (v.tanpaReferensi) kotak.push(`<div class="kotak-pesan"><span>${nf0.format(v.tanpaReferensi)} satker belum ada di PANTAU, sehingga nama dan realisasinya kosong.</span></div>`);
-    }
+    kotak.push(v.bedaDaftar.length
+      ? `<div class="kotak-pesan"><span><b>${nf0.format(v.bedaDaftar.length)} satker</b> pagunya berbeda dengan daftar.xlsx (${nf0.format(v.cocokDaftar)} cocok).<details><summary>Lihat satker</summary><ul>${v.bedaDaftar.map(b => `<li>${esc(b.satker)} ${esc(b.kode)}: ADK ${rp(b.adk)}, daftar ${rp(b.daftar)}</li>`).join('')}</ul></details></span></div>`
+      : `<div class="kotak-pesan ok"><span class="cap cap-hijau">Lolos ${nf0.format(v.cocokDaftar)}/${nf0.format(v.satker)}</span><span><b>Pagu cocok dengan daftar.xlsx</b> untuk versi terakhir setiap satker.</span></div>`);
+    if (v.sp2dTotal) kotak.push(`<div class="kotak-pesan ok"><span class="cap cap-hijau">${nf1.format(v.sp2dCocok / v.sp2dTotal * 100)}%</span><span><b>Realisasi SP2D</b> PANTAU yang menemukan pasangan RO dan akun di POK: ${rp(v.sp2dCocok)} dari ${rp(v.sp2dTotal)}. Akrual KAWAL: ${rp(v.akrualCocok)} dari ${rp(v.akrualTotal)}.</span></div>`);
     if (v.peringatan.length) kotak.push(`<div class="kotak-pesan"><span><b>${nf0.format(v.peringatan.length)} catatan</b> dari mesin.<details><summary>Lihat catatan</summary><ul>${v.peringatan.slice(0, 200).map(p => `<li>${esc(p)}</li>`).join('')}</ul></details></span></div>`);
-    if (h.sumber.entriLain) kotak.push(`<div class="kotak-pesan"><span>${nf0.format(h.sumber.entriLain)} berkas di arsip bukan ADK DIPA dan dilewati.</span></div>`);
     $('#validasi').innerHTML = kotak.join('');
-    if (urlPratinjau) URL.revokeObjectURL(urlPratinjau);
-    urlPratinjau = URL.createObjectURL(new Blob([JSON.stringify(h)], { type: 'application/json' }));
-    $('#bPratinjau').href = '../?data=' + encodeURIComponent(urlPratinjau);
     $('#pesanTerbit').hidden = true; $('#bTerbit').disabled = false;
     $('#bTerbit').focus();
   }
-  $('#bUnduhJson').addEventListener('click', () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(hasil)], { type: 'application/json' }));
-    a.download = `telaah-${hasil.ta}-${hasil.dibuat.slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  });
   $('#bTerbit').addEventListener('click', async () => {
     const b = $('#bTerbit'), p = $('#pesanTerbit');
-    b.disabled = true; const label = b.innerHTML; b.textContent = 'Menerbitkan…';
+    b.disabled = true; const label = b.innerHTML;
     p.hidden = true;
     try {
+      b.textContent = 'Membuka sesi…';
+      const { id, token } = await panggil('/terbit/mulai', { method: 'POST', headers: { 'X-Sandi': sandi, 'Content-Type': 'application/json' }, body: '{}' });
+      const nama = Object.keys(bagian).sort((x, y) => (x === 'index') - (y === 'index')); // index terakhir
+      let n = 0;
+      const kirimSatu = async k => {
+        for (let coba = 0; ; coba++) {
+          try { await panggil(`/terbit/${id}/${k}`, { method: 'PUT', headers: { 'X-Token': token, 'Content-Type': 'application/octet-stream' }, body: bagian[k] }); break; }
+          catch (e) { if (coba >= 2 || e.status === 401 || e.status === 413) throw e; await new Promise(r => setTimeout(r, 1500 * (coba + 1))); }
+        }
+        n++; b.textContent = `Mengirim ${n}/${nama.length}…`;
+      };
+      const antre = nama.slice(); const jalur = Array.from({ length: 4 }, async () => { while (antre.length) await kirimSatu(antre.shift()); });
+      await Promise.all(jalur);
+      b.textContent = 'Mengaktifkan…';
       const t = hasil.total;
-      const meta = { berkas: hasil.sumber.berkas, satker: hasil.sumber.satker, pagu: t.pagu, blokir: t.blokir, real: t.real, tglAdk: hasil.sumber.tglAdkTerakhir, tglReal: hasil.realisasi.tgl || '', ta: hasil.ta };
-      const r = await panggil('/terbit', { method: 'POST', headers: { 'X-Sandi': sandi, 'X-Meta': encodeURIComponent(JSON.stringify(meta)), 'Content-Type': 'application/octet-stream' }, body: gz });
+      const meta = { berkas: hasil.sumber.nama, satker: hasil.validasi.satker, pagu: t.pagu, blokir: t.blokir, sp2d: t.sp2d, akrual: t.akrual, tglAdk: hasil.sumber.tglMonitor, ta: hasil.ta, byte: byteBagian() };
+      const r = await panggil(`/terbit/${id}/selesai`, { method: 'POST', headers: { 'X-Token': token, 'Content-Type': 'application/json' }, body: JSON.stringify({ bagian: nama, meta }) });
       p.className = 'kotak-pesan ok'; p.hidden = false;
-      p.innerHTML = `<span><b>Terbit.</b> Versi ${esc(r.versi.versi)} aktif. Dasbor menampilkan data baru dalam sekitar satu menit. <a href="../" data-tutup>Buka dasbor</a></span>`;
+      p.innerHTML = `<span><b>Terbit.</b> Versi ${esc(r.versi.versi)} aktif (${nf0.format(nama.length)} bagian). Dasbor menampilkan data baru dalam sekitar satu menit. <a href="../" data-tutup>Buka dasbor</a></span>`;
       kabari('terbit');
       b.innerHTML = label; b.disabled = true;
       langkah(4); muatVersi();
     } catch (e) {
       p.className = 'kotak-pesan galat'; p.hidden = false;
-      p.textContent = e.status === 401 ? 'Sesi kedaluwarsa atau kata sandi berubah. Keluar lalu masuk kembali.' : 'Gagal menerbitkan: ' + e.message + '. Data hasil olahan masih ada; coba lagi atau unduh JSON cadangan.';
+      p.textContent = e.status === 401 ? 'Sesi kedaluwarsa atau kata sandi berubah. Keluar lalu masuk kembali.' : 'Gagal menerbitkan: ' + e.message + '. Hasil olahan masih ada; coba tekan Terbitkan lagi.';
       b.innerHTML = label; b.disabled = false;
     }
   });
@@ -200,8 +203,8 @@
     try {
       const { versi } = await panggil('/versi');
       if (!versi.length) { k.textContent = 'Belum ada versi yang diterbitkan.'; return; }
-      k.innerHTML = `<div class="bungkus-tabel" style="border:0"><table class="versi"><thead><tr><th>Diterbitkan</th><th class="sembunyi-hp">Arsip</th><th>Pagu</th><th class="sembunyi-hp">ADK s.d.</th><th></th></tr></thead><tbody>` +
-        versi.map(v => `<tr><td>${esc(tglId(v.diterbitkan.replace('Z', '')))} UTC<br><span class="catatan">${nf0.format(v.satker)} satker</span></td><td class="sembunyi-hp">${esc(v.berkas)}</td><td>${rp(v.pagu)}</td><td class="sembunyi-hp">${esc(tglId(v.tglAdk))}</td>
+      k.innerHTML = `<div class="bungkus-tabel" style="border:0"><table class="versi"><thead><tr><th>Diterbitkan</th><th class="sembunyi-hp">Arsip</th><th>Pagu</th><th class="sembunyi-hp">Monitoring</th><th></th></tr></thead><tbody>` +
+        versi.map(v => `<tr><td>${esc(tglId(v.diterbitkan.replace('Z', '')))} UTC<br><span class="catatan">${nf0.format(v.satker)} satker</span></td><td class="sembunyi-hp">${esc(v.berkas)}</td><td>${rp(v.pagu)}</td><td class="sembunyi-hp">${esc(v.tglAdk || '-')}</td>
           <td>${v.aktif ? '<span class="aktif-tag">Aktif</span>' : `<button type="button" class="tbl" data-pulih="${esc(v.versi)}">Aktifkan</button>`}</td></tr>`).join('') + '</tbody></table></div>';
     } catch (e) { k.textContent = 'Daftar versi tidak dapat dimuat: ' + e.message; }
   }
