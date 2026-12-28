@@ -317,11 +317,11 @@
     </section>
 
     <section class="bagian" id="bWaktu">
-     <div class="kepala-bagian" data-masuk><div><span class="label-kecil">Revisi</span><h2>${S ? 'Tangga pagu dari versi ke versi' : 'Pagu dari waktu ke waktu'}</h2></div>
-      <p>${S ? 'Setiap kolom satu versi POK, diwarnai menurut jenis revisinya. Arsiran merah di puncak kolom adalah blokir.' : 'Garis menunjukkan jumlah pagu satker pada akhir setiap bulan, mengikuti tanggal revisi. Kolom di bawahnya menghitung revisi yang terbit tiap bulan.'}</p></div>
+     <div class="kepala-bagian" data-masuk><div><span class="label-kecil">Revisi</span><h2>Pagu dari waktu ke waktu</h2></div>
+      <p>${S ? 'Garis menunjukkan pagu satker ini pada akhir setiap bulan, mengikuti tanggal revisi. Kolom di bawahnya menghitung revisi yang terbit tiap bulan.' : 'Garis menunjukkan jumlah pagu satker pada akhir setiap bulan, mengikuti tanggal revisi. Kolom di bawahnya menghitung revisi yang terbit tiap bulan.'}</p></div>
      <div class="lembar" data-masuk>
-      <div class="legenda">${(S ? ['AWAL', ...URUT_JENIS] : URUT_JENIS).map(j => `<span><i class="kotak" style="background:var(--${JENIS[j][1]})"></i>${JENIS[j][0]}</span>`).join('')}${S ? '<span><i class="kotak k-arsir"></i>Blokir</span>' : ''}</div>
-      ${S ? '<div class="grafik" id="gTangga"></div>' : '<div class="grafik" id="gWaktu"></div><div class="grafik" id="gKalender"></div>'}
+      <div class="legenda">${URUT_JENIS.map(j => `<span><i class="kotak" style="background:var(--${JENIS[j][1]})"></i>${JENIS[j][0]}</span>`).join('')}</div>
+      <div class="grafik" id="gWaktu"></div><div class="grafik" id="gKalender"></div>
       ${filterBaris() ? '<p class="catatan">Grafik ini memakai pagu satker utuh; filter program, jenis belanja, dan sumber dana tidak berlaku di sini.</p>' : ''}
       ${S ? `<p class="aksi-bawah"><a class="tbl" href="#perjalanan">Buka perjalanan pagu per baris POK ${IKON.panah}</a></p>` : ''}
      </div>
@@ -344,7 +344,7 @@
 
     grafikRpd($('#gRpd'), o);
     komposisi($('#komposisi'));
-    if (S) grafikTangga($('#gTangga'), S); else { grafikWaktu($('#gWaktu'), o.satList); grafikKalender($('#gKalender'), o.satList); }
+    grafikWaktu($('#gWaktu'), o.satList); grafikKalender($('#gKalender'), o.satList);
     grafikGeser($('#gGeser'));
     if (!S) tabelPeringkat();
     $$('[data-real]').forEach(b => b.addEventListener('click', () => { ST.real = b.dataset.real; halRingkasan(); }));
@@ -458,26 +458,6 @@
       return s;
     });
     if (luar) el.insertAdjacentHTML('beforeend', `<p class="catatan">${nf0.format(luar)} revisi bertanggal di luar ${ta} (mis. revisi Desember tahun sebelumnya) tidak masuk kalender.</p>`);
-  }
-  function grafikTangga(el, S, opsi = {}) {
-    const n = S.v.length; const ef = S.t.map(x => x[0] - x[1]);
-    kanvas(el, W => (W < 560 ? 260 : 320), (W, H) => {
-      const pl = 64, pr = 16, pt = 20, pb = 44; const sk = skala(Math.max(...S.t.map(x => x[0])) * 1.04);
-      const bw = (W - pl - pr) / n; const X = i => pl + i * bw, Y = v => pt + (H - pt - pb) * (1 - v / sk.atas);
-      let s = sumbuY(W, pl, pr, Y, sk);
-      const tampilKode = Math.max(1, Math.ceil(n / Math.floor((W - pl) / 38)));
-      s += `<path class="g-tangga-garis anim-garis" d="${S.t.map((x, i) => `${i ? 'L' : 'M'}${X(i) + bw * .12},${Y(x[0])}H${X(i) + bw * .88}`).join('')}"/>`;
-      S.v.forEach((c, i) => {
-        const [j] = S.m[i]; const w = bw * .76, x = X(i) + bw * .12; const d = i ? S.t[i][0] - S.t[i - 1][0] : 0;
-        const pilih = opsi.sorot && opsi.sorot.includes(i);
-        s += `<g class="anim-kolom${pilih ? ' sorot' : ''}"><rect x="${x}" y="${Y(ef[i])}" width="${w}" height="${Math.max(0, Y(0) - Y(ef[i]))}" rx="3" style="fill:var(--${JENIS[j]?.[1] || 'k0'})"/>${S.t[i][1] ? `<rect x="${x}" y="${Y(S.t[i][0])}" width="${w}" height="${Math.max(0, Y(ef[i]) - Y(S.t[i][0]))}" class="k-arsir-svg"/>` : ''}</g>`;
-        if ((i % tampilKode === 0 && (n - 1 - i >= tampilKode * .6 || i === 0)) || i === n - 1) s += `<text x="${x + w / 2}" y="${H - 26}" text-anchor="middle" class="${pilih ? 'lbl-kuat' : ''}">${esc(c)}</text>${S.m[i][2] && (W > 700 || i === n - 1 || i === 0) ? `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" class="kecil">${esc(tglId(S.m[i][2]).replace(/ \d{4}$/, ''))}</text>` : ''}`;
-        s += `<rect class="g-hit" x="${X(i)}" y="${pt}" width="${bw}" height="${H - pt - pb}" tabindex="0" data-v="${i}" data-tip="${esc(`<b>${esc(c)} · ${esc(verLabel(S, i))}</b>${S.m[i][2] ? `<div class="catatan-tip">${esc(tglId(S.m[i][2]))}</div>` : ''}` + brTip(JENIS[j]?.[1], 'Pagu', rp(S.t[i][0])) + brTip('merah', 'Blokir', rp(S.t[i][1])) + brTip('', 'Pagu efektif', rp(ef[i])) + (i ? brTip('', 'Perubahan pagu', rpBeda(d)) : ''))}"/>`;
-      });
-      const a = S.t[0][0], z = S.t[n - 1][0];
-      s += `<text class="lbl-kuat anim-pudar" x="${X(n - 1) + bw * .88}" y="${Y(z) - 8}" text-anchor="end">${rp(z)} (${rpBeda(z - a)})</text>`;
-      return s;
-    });
   }
   function grafikGeser(el) {
     const A = D.A, m = new Map(), kunci = { akun: i => A2.akun[i], keg: i => A2.keg[i], ro: i => A2.roK[i], satker: i => A.s[i] }[ST.geser];
@@ -666,9 +646,6 @@
     const opsiVer = sel => S.v.map((c, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(c)} · ${esc(verLabel(S, i))}${S.m[i][2] ? ' · ' + esc(tglId(S.m[i][2])) : ''}</option>`).join('');
     const d = S.t[nv - 1][0] - S.t[0][0];
     $('#hal').innerHTML = kepalaSatker(S, 'Perjalanan pagu', `Dari ${rp(S.t[0][0])} di DIPA awal menjadi <b>${rp(S.t[nv - 1][0])}</b> di ${esc(S.v[nv - 1])} (<b class="${d < 0 ? 'turun-teks' : 'naik-teks'}">${rpBeda(d)}</b>) lewat ${nf0.format(nv - 1)} revisi.`) + `
-     <div class="lembar" data-masuk><div class="lembar-kepala"><h3>Tangga pagu per versi</h3><span class="catatan kanan">Klik kolom untuk membandingkan versi itu dengan versi sebelumnya</span></div>
-      <div class="legenda">${['AWAL', ...URUT_JENIS].filter(j => S.m.some(m => m[0] === j)).map(j => `<span><i class="kotak" style="background:var(--${JENIS[j][1]})"></i>${JENIS[j][0]}</span>`).join('')}<span><i class="kotak k-arsir"></i>Blokir</span></div>
-      <div class="grafik" id="gTangga"></div></div>
      <div class="alat-pok" id="alatJalan">
       <div class="segmen" role="group" aria-label="Mode">${[['banding', 'Bandingkan dua versi'], ['matriks', 'Semua versi']].map(([k, l]) => `<button type="button" data-mode="${k}" aria-pressed="${JLN.mode === k}">${l}</button>`).join('')}</div>
       <div class="medan" ${JLN.mode === 'banding' ? '' : 'hidden'}><label for="jDari">Dari</label><select id="jDari">${opsiVer(JLN.dari)}</select></div>
@@ -681,8 +658,6 @@
      <div id="ringkasBanding"></div>
      <div class="bungkus-tabel bungkus-pok"><table class="pok ${JLN.mode === 'matriks' ? 'matriks' : ''}" id="tJalan"></table></div>
      <p class="kaki-tabel" id="kakiJalan"></p>`;
-    grafikTangga($('#gTangga'), S, { sorot: JLN.mode === 'banding' ? [JLN.dari, JLN.ke] : [] });
-    $('#gTangga').addEventListener('click', e => { const r = e.target.closest('[data-v]'); if (!r) return; const i = +r.dataset.v; JLN.mode = 'banding'; JLN.ke = i; JLN.dari = Math.max(0, i - 1); halJalan(S, X); $('#alatJalan').scrollIntoView({ block: 'start', behavior: G.boleh() ? 'smooth' : 'auto' }); });
     const nilai = (n, i) => JLN.nilai === 'pe' ? n.p[i] - n.b[i] : n.p[i];
     const gambar = () => {
       const root = bangunPohon(S, X, null);
@@ -707,13 +682,14 @@
         const berubah = n => { if (n.lv === 0) return true; for (let i = 1; i < nv; i++) if (Math.round(nilai(n, i)) !== Math.round(nilai(n, i - 1))) return true; return false; };
         const baris = ratakan(root, JLN.dalam, JLN.tutup, new Set(), JLN.ubah ? berubah : null);
         $('#ringkasBanding').innerHTML = '';
-        $('#tJalan').innerHTML = `<thead><tr><th class="kiri lekat">Kode</th><th class="kiri lekat2">Uraian</th>${S.v.map((c, i) => `<th class="ver ver-${JENIS[S.m[i][0]]?.[1] || 'k0'}" title="${esc(verLabel(S, i))}${S.m[i][2] ? ' · ' + esc(tglId(S.m[i][2])) : ''}">${esc(c)}<small>${esc(S.m[i][2] ? tglId(S.m[i][2]).replace(/ \d{4}$/, '') : '')}</small></th>`).join('')}</tr></thead><tbody>${baris.map(([n, d]) => {
+        $('#tJalan').innerHTML = `<thead><tr><th class="kiri lekat">Kode</th><th class="kiri lekat2">Uraian</th>${S.v.map((c, i) => `<th class="ver ver-${JENIS[S.m[i][0]]?.[1] || 'k0'}" title="${esc(verLabel(S, i))}${S.m[i][2] ? ' · ' + esc(tglId(S.m[i][2])) : ''}">${esc(c)}<small>${esc(S.m[i][2] ? tglId(S.m[i][2]).replace(/ \d{4}$/, '') : '')}</small></th>${i ? `<th class="sel">Selisih<small>vs ${esc(S.v[i - 1])}</small></th>` : ''}`).join('')}</tr></thead><tbody>${baris.map(([n, d]) => {
           const it = n.it;
           return `<tr class="${kelasRef(n)}" ${n._punyaAnak && n.lv > 0 ? `data-id="${esc(n.id)}" aria-expanded="${n._terbuka}"` : ''}><td class="kiri kode lekat">${esc(n.kode)}</td><td class="kiri uraian lekat2" style="--d:${d}"><span class="tw"><i aria-hidden="true">${n._punyaAnak && n.lv > 0 ? (n._terbuka ? '▾' : '▸') : ''}</i><span>${esc(n.nm)}</span></span></td>${S.v.map((c, i) => {
             const x = nilai(n, i), pr = i ? nilai(n, i - 1) : x; const ada = !it || it.p[i] || it.b[i];
-            return `<td class="${!ada ? 'arsir' : Math.round(x) !== Math.round(pr) ? (x > pr ? 'naik-sel' : 'turun-sel') : ''}">${ada ? penuh(x) : ''}</td>`; }).join('')}</tr>`; }).join('')}</tbody>`;
-        $('#kakiJalan').textContent = `${nf0.format(baris.length)} baris. Sel hijau naik dan sel bata turun dibanding versi sebelumnya; sel berarsir berarti item belum ada atau sudah dihapus.`;
-        window._baris = [['Level', 'Kode', 'Uraian', ...S.v]].concat(baris.map(([n]) => [LV[n.lv], n.kode, n.nm, ...S.v.map((c, i) => Math.round(nilai(n, i)))]));
+            const dd = Math.round(x - pr);
+            return `<td class="${!ada ? 'arsir' : dd ? (dd > 0 ? 'naik-sel' : 'turun-sel') : ''}">${ada ? penuh(x) : ''}</td>${i ? `<td class="sel ${dd > 0 ? 'naik-teks' : dd < 0 ? 'turun-teks' : 'nol'}">${dd ? (dd > 0 ? '+' : '') + penuh(dd) : '0'}</td>` : ''}`; }).join('')}</tr>`; }).join('')}</tbody>`;
+        $('#kakiJalan').textContent = `${nf0.format(baris.length)} baris. Kolom Selisih = versi itu dikurangi versi sebelumnya (hijau naik, bata turun); sel berarsir berarti item belum ada atau sudah dihapus.`;
+        window._baris = [['Level', 'Kode', 'Uraian', ...S.v.flatMap((c, i) => i ? [c, 'Selisih ' + c] : [c])]].concat(baris.map(([n]) => [LV[n.lv], n.kode, n.nm, ...S.v.flatMap((c, i) => i ? [Math.round(nilai(n, i)), Math.round(nilai(n, i) - nilai(n, i - 1))] : [Math.round(nilai(n, i))])]));
       }
     };
     gambar();

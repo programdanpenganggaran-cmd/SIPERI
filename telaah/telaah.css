@@ -436,7 +436,6 @@ table.data tbody tr[aria-selected=true] td { background: var(--hijau-lembut); }
 .g-waktu-garis { fill: none; stroke: var(--k1); stroke-width: 2.5; stroke-linejoin: round; }
 .g-waktu-area { fill: var(--k1); opacity: .08; }
 .g-waktu-titik { fill: var(--k1); stroke: var(--lembar); stroke-width: 2; }
-.g-tangga-garis { fill: none; stroke: var(--tinta-2); stroke-width: 1.2; stroke-dasharray: 2 3; }
 .k-arsir-svg { fill: var(--merah); opacity: .5; }
 .sorot rect:first-child { stroke: var(--tinta); stroke-width: 2; }
 .grafik text.kecil { font-size: 10.5px; }
@@ -518,11 +517,13 @@ table.pok.matriks .lekat { position: sticky; left: 0; z-index: 2; min-width: 84p
 table.pok.matriks .lekat2 { position: sticky; left: 84px; z-index: 2; min-width: 260px; max-width: 320px; box-shadow: 1px 0 0 var(--garis); }
 table.pok.matriks th.lekat, table.pok.matriks th.lekat2 { z-index: 4; }
 table.pok th.ver { box-shadow: inset 0 3px 0 var(--k0); color: var(--tinta); font-weight: 600; }
-table.pok th.ver small { display: block; font-weight: 400; color: var(--redup); }
+table.pok th.ver small, table.pok th.sel small { display: block; font-weight: 400; color: var(--redup); }
+table.pok th.sel { color: var(--redup); font-weight: 500; }
+table.pok td.sel { font-size: .78rem; padding-left: 4px; border-right: 1px solid var(--garis); }
+table.pok td.sel.nol { color: var(--redup); }
 table.pok th.ver-k1 { box-shadow: inset 0 3px 0 var(--k1); } table.pok th.ver-k2 { box-shadow: inset 0 3px 0 var(--k2); } table.pok th.ver-k3 { box-shadow: inset 0 3px 0 var(--k3); } table.pok th.ver-k4 { box-shadow: inset 0 3px 0 var(--k4); }
 table.pok td.arsir { background-image: repeating-linear-gradient(135deg, var(--garis) 0 1px, transparent 1px 6px) !important; }
-table.pok td.naik-sel { color: var(--ok-teks); font-weight: 600; }
-table.pok td.turun-sel { color: var(--turun); font-weight: 600; }
+table.pok td.naik-sel, table.pok td.turun-sel { font-weight: 600; }
 
 @media (max-width: 1180px) {
   .tab-utama { margin-left: 0; }
