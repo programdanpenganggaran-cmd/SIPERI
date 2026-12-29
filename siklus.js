@@ -211,5 +211,7 @@
   addEventListener('scroll', navState, { passive: true });
   addEventListener('resize', ukurNav, { passive: true });
   addEventListener('hashchange', () => requestAnimationFrame(navState));
+  // app.js bisa mengganti halaman setelah skrip ini jalan (tautan langsung seperti #kartu-dipa).
+  if (main && typeof MutationObserver === 'function') new MutationObserver(navState).observe(main, { attributes: true, attributeFilter: ['class'] });
   ukurNav();
 })();

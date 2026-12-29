@@ -7,9 +7,9 @@
 :root { font-family: "Gantari", Arial, "Segoe UI", sans-serif; }
 h1, h2, h3, .brand-copy { letter-spacing: -.03em; }
 .intro h1 { letter-spacing: -.035em; }
-.brand-copy small { letter-spacing: .01em; font-size: .68rem; }
+.brand-copy small { letter-spacing: .01em; font-size: .78rem; }
 .portal-context { font-size: .8rem; }
-.mobile-tabbar > a, .mobile-tabbar > button { font-size: .72rem; }
+.mobile-tabbar > a, .mobile-tabbar > button { font-size: .76rem; }
 @media (max-width: 359px) { .mobile-tabbar > a, .mobile-tabbar > button { font-size: .69rem; } }
 
 /* ---------- Hero ----------
@@ -67,7 +67,7 @@ body { background: #fff; }
 .now-intro { margin: 0 0 14px; color: #4a6686; font-size: .9rem; line-height: 1.6; }
 .now-card dl { margin: 0; }
 .now-card dl > div { padding: 14px 0; border-top: 1px solid #e1ebf7; }
-.now-card dt, .lane-tag, .cycle-lanes > span { display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .01em; }
+.now-card dt, .lane-tag, .cycle-lanes > span { display: flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .01em; }
 .now-card dt::before, .lane-tag::before, .cycle-lanes > span:not(:first-child)::before { content: ''; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .lane-now > dt, .lane-now > .lane-tag, .cycle-lanes .lane-now { color: var(--lane-now); }
 .lane-next > dt, .lane-next > .lane-tag, .cycle-lanes .lane-next { color: var(--lane-next); }
@@ -101,7 +101,7 @@ body { background: #fff; }
 .period-month::before { content: ''; position: absolute; left: 0; top: .6em; width: 14px; height: 14px; margin-top: -7px; border: 2px solid var(--line); border-radius: 50%; background: var(--surface); box-sizing: border-box; transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .period.is-active .period-month { color: var(--text); }
 .period.is-active .period-month::before { background: var(--lane-now); border-color: var(--lane-now); box-shadow: 0 0 0 5px color-mix(in srgb, var(--lane-now) 22%, transparent); }
-.now-badge { display: block; width: fit-content; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .72rem; font-weight: 700; letter-spacing: 0; }
+.now-badge { display: block; width: fit-content; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .78rem; font-weight: 700; letter-spacing: 0; }
 .lane-tag { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lane-work { margin: 0 0 14px; max-width: 34ch; color: var(--text); font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
 .lane-links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; }
@@ -207,7 +207,7 @@ body { background: #fff; }
 .bidik__kepala em { font-style: normal; font-weight: 600; color: #ffd67a; }
 .bidik__unggah { display: grid; justify-items: center; gap: 6px; padding: 16px 10px; border: 1.5px dashed rgb(237 244 255 / .45); border-radius: 10px; text-align: center; }
 .bidik__unggah svg { width: 30px; height: 30px; fill: none; stroke: #ffd67a; stroke-width: 2; }
-.bidik__unggah small { opacity: .78; }
+.bidik__unggah small { font-size: .78rem; opacity: .85; }
 .bidik__tombol { justify-self: end; padding: 6px 14px; border-radius: 999px; background: #ffd67a; color: #0c326a; font-weight: 700; }
 [data-theme=dark] .aplikasi { --app-biru: #8fc0ff; }
 [data-theme=dark] .app__ikon[data-warna="biru"] { background: #203e5e; }
@@ -387,7 +387,7 @@ body { background: #fff; }
 .period-tab[aria-selected="true"] { color: var(--text); }
 .period-tab[aria-selected="true"] .period-tab-dot { border-color: var(--lane-now); background: var(--lane-now); box-shadow: 0 0 0 5px color-mix(in srgb, var(--lane-now) 22%, transparent); }
 .period-tab-label { font-size: clamp(.9rem, 1.25vw, 1.08rem); line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
-.period-tab-now { padding: 3px 9px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .7rem; font-weight: 700; line-height: 1.4; }
+.period-tab-now { padding: 3px 9px; border-radius: 999px; background: #ffd67a; color: #4d3300; font-size: .78rem; font-weight: 700; line-height: 1.4; }
 .cycle.is-tabbed { --cycle-cols: minmax(0, 1fr) minmax(0, 1fr); }
 .cycle.is-tabbed .cycle-lanes { display: none; }
 /* Periode terpilih tampil sebagai kartu (seperti kartu Bulan ini di hero); label jalur dan tahunnya ada di dalam kartu. */

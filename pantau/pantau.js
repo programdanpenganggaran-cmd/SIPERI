@@ -33,7 +33,7 @@ var SKALA = [
   {b:100, isi:'#2d63b3', teks:'#1f4f96', gelap:'#6ea6ec', t:'90–100%'},
   {b:Infinity, isi:'#13294f', teks:'#13294f', gelap:'#c9dcf7', t:'>100%'}
 ];
-var KOSONG = {isi:'#e3e8ee', teks:'#6b7a8c', gelap:'#9fb1c6', t:'tanpa data'};
+var KOSONG = {isi:'#e3e8ee', teks:'#5a697b', gelap:'#9fb1c6', t:'tanpa data'};
 var LEBIH = SKALA.length-1;
 function kelas(pc){ if(pc===null) return KOSONG;
   if(pc>100) return SKALA[LEBIH];
@@ -110,7 +110,7 @@ function isiMs(d,q){
     return '<label class="it"><input type="checkbox" value="'+o.i+'"'+
       (F[d.k].has(o.i)?' checked':'')+' onchange="pilihMs(\''+d.k+'\','+o.i+',this.checked)">'+
       '<span>'+o.t+'</span></label>'; }).join('')
-    : '<div class="it" style="color:#8a97a4">tidak ada yang cocok</div>';
+    : '<div class="it" style="color:var(--muted)">tidak ada yang cocok</div>';
   box.dataset.tampil = arr.map(function(o){return o.i;}).join(',');
 }
 /* Pintas seperti "Semua PN": pilih semua nilai yang lolos uji, sekali klik. */

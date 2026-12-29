@@ -24,7 +24,7 @@
   color-scheme: dark;
   --canvas: #102238; --surface: #162d49; --raised: #1b3655; --hover: #244464;
   --text: #edf4ff; --muted: #b9cbe1; --line: #3e5773; --line-soft: #2a4563; --control-border: #809bb9;
-  --link: #a8d0ff; --focus: #ffd67a; --blue: #4a8ee0; --blue-dark: #a8d0ff; --blue-soft: #2d5176;
+  --link: #a8d0ff; --focus: #ffd67a; --blue: #2f6fc4; --blue-dark: #a8d0ff; --blue-soft: #2d5176;
   --warn-bg: #3a2f14; --warn-line: #6e5a26; --warn-text: #ffe3a3;
   --map-stroke: #162d49; --map-empty: #2a4058; --map-hover: #ffd67a;
   --tip-bg: #edf4ff; --tip-text: #10233a;
@@ -68,7 +68,7 @@ button svg, a svg, .tab-icon svg, .cari svg { width: 18px; height: 18px; fill: n
 /* ---------- tombol ---------- */
 .tbl { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: .86rem; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease; }
 .tbl:hover { background: var(--hover); border-color: var(--control-border); }
-.tbl:disabled { opacity: .45; cursor: default; background: var(--surface); border-color: var(--line); }
+.tbl:disabled { opacity: .65; cursor: default; background: var(--surface); border-color: var(--line); }
 .tbl-kecil { min-height: 36px; padding: 6px 12px; font-size: .82rem; }
 .tbl-utama { background: var(--blue); border-color: var(--blue); color: #fff; }
 .tbl-utama:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
@@ -271,7 +271,7 @@ tr.a td:first-child { padding-left: 30px; }
 tr.a2 td { background: var(--row-a2); font-size: .78rem; color: var(--muted); }
 th.sub, td.sub { font-size: .74rem; font-weight: 500; }
 th.sub { text-transform: none; letter-spacing: 0; }
-.mk { color: var(--blue); font-weight: 700; padding: 0 2px; cursor: pointer; }
+.mk { color: var(--link); font-weight: 700; padding: 0 2px; cursor: pointer; }
 .kode { color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
 .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .78rem; font-weight: 650; white-space: nowrap; }
 .tPN { background: var(--blue-soft); color: var(--blue-dark); }
