@@ -2,12 +2,18 @@
 /* Tema Tahun Baru beranda SiPERI.
    Roket naik dari balik siluet kota lalu mekar; secara berkala percikannya membentuk angka tahun.
    Posisi percikan dihitung langsung dari umurnya, jadi tidak ada jejak yang tertinggal di kanvas.
+   Aktif otomatis 26 Desember sampai 10 Januari, di luar itu beranda tampil biasa;
+   ?tahunbaru memaksa aktif, ?tahunbaru=0 mematikan.
    Mengikuti tombol jeda animasi situs (kelas motion-ok) dan berhenti saat hero tidak terlihat. */
 (() => {
   const hero = document.querySelector('.intro');
   if (!hero) return;
+  const q = new URLSearchParams(location.search);
+  const kini = new Date(), bl = kini.getMonth() + 1, tgl = kini.getDate();
+  const musim = (bl === 12 && tgl >= 26) || (bl === 1 && tgl <= 10);
+  if (q.get('tahunbaru') === '0' || (!musim && !q.has('tahunbaru'))) return;
   const root = document.documentElement;
-  const TAHUN = '2027';
+  const TAHUN = String(kini.getFullYear() + (bl > 6 ? 1 : 0));
   root.classList.add('tahunbaru-aktif');
 
   const lapis = document.createElement('div');
