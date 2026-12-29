@@ -8,10 +8,8 @@ console.log('Static website prepared in public/');
 fs.mkdirSync(path.join(directory, 'kartu-dipa'), { recursive: true });
 for (const file of fs.readdirSync(path.join(__dirname, 'kartu-dipa'))) if (file.endsWith('.webp')) fs.copyFileSync(path.join(__dirname, 'kartu-dipa', file), path.join(directory, 'kartu-dipa', file));
 fs.mkdirSync(path.join(directory, 'fonts'), { recursive: true });
-// Tema Natal beranda: natal.css, natal.js dan ikon di natal/.
-fs.mkdirSync(path.join(directory, 'natal'), { recursive: true });
-for (const file of fs.readdirSync(path.join(__dirname, 'natal'))) if (file.endsWith('.png')) fs.copyFileSync(path.join(__dirname, 'natal', file), path.join(directory, 'natal', file));
-for (const file of ['natal.css', 'natal.js']) fs.copyFileSync(path.join(__dirname, file), path.join(directory, file));
+// Tema Tahun Baru beranda. Tema Natal (natal.css, natal.js, natal/) disimpan di repo tetapi tidak diterbitkan.
+for (const file of ['tahunbaru.css', 'tahunbaru.js']) fs.copyFileSync(path.join(__dirname, file), path.join(directory, file));
 for (const file of ['robots.txt', 'sitemap.xml', 'pantau-preview.webp', 'kawal-preview.webp', 'telaah-preview.webp', 'light.css', 'themes.css', 'themes.js', 'clarity.css', 'mobile-nav.css', 'mobile-nav.js', 'siklus.css', 'siklus.js', 'fonts/gantari-latin.woff2', 'fonts/literata-latin.woff2', 'fonts/gantari-latin-ext.woff2']) {
   fs.copyFileSync(path.join(__dirname, file), path.join(directory, file));
 }
@@ -23,7 +21,7 @@ for (const file of ['arsip-data.html', 'dashboard.html', 'style.css', 'hero-home
 const crypto = require('node:crypto');
 const indexPath = path.join(directory,'index.html');
 let html = fs.readFileSync(indexPath,'utf8');
-for(const file of ['styles.css','app.js','portal-motion.js','buku-saku.js','bot-config.js','bot.js','light.css','themes.css','themes.js','clarity.css','mobile-nav.css','mobile-nav.js','siklus.css','siklus.js','natal.css','natal.js','kartu-dipa.js','kartu.css']) {
+for(const file of ['styles.css','app.js','portal-motion.js','buku-saku.js','bot-config.js','bot.js','light.css','themes.css','themes.js','clarity.css','mobile-nav.css','mobile-nav.js','siklus.css','siklus.js','tahunbaru.css','tahunbaru.js','kartu-dipa.js','kartu.css']) {
   const version = crypto.createHash('sha256').update(fs.readFileSync(path.join(directory,file))).digest('hex').slice(0,12);
   html = html.replace(new RegExp('(["\\\'])'+file.replaceAll('.','\\.')+'(?:\\?[^"\\\']*)?(["\\\'])','g'), '$1'+file+'?v='+version+'$2');
 }

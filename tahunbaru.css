@@ -1,0 +1,37 @@
+/* Tema Tahun Baru beranda SiPERI: langit malam, kembang api, dan siluet kota dengan Monas.
+   Semua dekorasi aria-hidden dan pointer-events:none, jadi tidak mengganggu klik atau pembaca layar. */
+.tahunbaru-aktif .is-home .intro { isolation: isolate; background: linear-gradient(180deg, #071c40 0%, #0c326a 58%, #1d4c8c 100%); }
+[data-theme=dark].tahunbaru-aktif .is-home .intro { background: linear-gradient(180deg, #040d1f 0%, #0a2447 60%, #143763 100%); }
+.tahunbaru { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+main:not(.is-home) .tahunbaru, main:not(.is-home) .tahunbaru-ucapan { display: none; }
+.tahunbaru canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tahunbaru__kota { position: absolute; left: 0; bottom: 0; width: 100%; overflow: visible; }
+.tahunbaru__kota .jauh { fill: #174079; }
+.tahunbaru__kota .dekat { fill: #06152f; }
+.tahunbaru__kota .jendela { fill: #ffd67a; }
+[data-theme=dark] .tahunbaru__kota .jauh { fill: #0f2c53; }
+[data-theme=dark] .tahunbaru__kota .dekat { fill: #030a18; }
+.motion-ok .tahunbaru__kota .kedip { animation: tb-kedip 5s ease-in-out infinite alternate; }
+@keyframes tb-kedip { 0%, 60% { opacity: .85; } 100% { opacity: .15; } }
+
+/* "2027" kini digambar kembang api, jadi angka tahun bergaris di hero disembunyikan. */
+.tahunbaru-aktif .is-home .intro > .latar-tahun { display: none; }
+
+/* Ucapan di atas judul. */
+.is-home .intro > .tahunbaru-ucapan { position: relative; z-index: 1; grid-column: 1; grid-row: 1; align-self: end; max-width: none; margin: 0;
+  color: #ffd67a; font: 600 clamp(1.25rem, 1.9vw, 1.75rem)/1.2 "Literata", Georgia, serif; }
+.motion-ok .is-home .intro > .tahunbaru-ucapan { animation: siperi-rise .9s cubic-bezier(.22, 1, .36, 1) both; }
+.tahunbaru-aktif .is-home .intro > :is(h1, p, form, aside, .tahunbaru-ucapan) { z-index: 1; }
+
+@media (min-width: 701px) {
+  .tahunbaru-aktif .is-home .intro { padding-bottom: 160px; }
+}
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) and (max-width: 1000px) {
+  /* Ruang di atas untuk "2027"; ucapan menempel tepat di atas judul. */
+  .tahunbaru-aktif .is-home .intro { padding-top: 212px; padding-bottom: 190px; }
+  .is-home .intro > .tahunbaru-ucapan { position: absolute; grid-area: auto; top: 176px; left: var(--gutter); }
+}
+
+/* Latar di balik header (lihat siklus.css) disamakan dengan puncak langit malam. */
+:root.tahunbaru-aktif:has(main.is-home), :root.tahunbaru-aktif:has(main.is-home) body { background: #fff linear-gradient(#071c40 0 0) top / 100% 240px no-repeat; }
+[data-theme=dark].tahunbaru-aktif:has(main.is-home), [data-theme=dark].tahunbaru-aktif:has(main.is-home) body { background: var(--canvas) linear-gradient(#040d1f 0 0) top / 100% 240px no-repeat; }
