@@ -31,6 +31,11 @@ fs.writeFileSync(indexPath,html);
 fs.mkdirSync(path.join(directory, 'bidik'), { recursive: true });
 fs.copyFileSync(path.join(__dirname, 'bidik', 'index.html'), path.join(directory, 'bidik', 'index.html'));
 
+// Input Dokumen Kelengkapan (siperi.id/unggah/). Dibangun dari Index.html repo Apps Script
+// dengan tools/akses-luar/bangun.cjs; jangan disunting langsung di sini.
+fs.mkdirSync(path.join(directory, 'unggah'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'unggah', 'index.html'), path.join(directory, 'unggah', 'index.html'));
+
 // KAWAL ATR/BPN (siperi.id/kawal/). Halaman dibangun dari kawal-src/build-static.cjs;
 // datanya tertutup di Worker telaah-api dan TIDAK boleh ikut terbit di situs ini.
 fs.mkdirSync(path.join(directory, 'kawal'), { recursive: true });

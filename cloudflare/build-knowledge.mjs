@@ -30,6 +30,6 @@ for (const source of read('catalog-sources.json').sources) {
 for (const [stage, items] of Object.entries(read('services.json'))) {
   for (const item of items) chunks.push({ id: `service-${chunks.length}`, kind: 'catalog', title: item.title, url: item.url, text: `${item.title}. Kelompok: ${stage}. Periode: ${item.year || 'belum dikonfirmasi'}. Ini metadata tautan; isi file tujuan belum diindeks.` });
 }
-chunks.push({ id: 'input-kelengkapan', kind: 'catalog', title: 'Input Dokumen Kelengkapan', url: 'https://script.google.com/macros/s/AKfycbzvBpZ_x2EGgGf6fBf2toq_4PuV1EoMbKhNT1BEmMr7xC03MaDT_r9YSRro052pGVugaQ/exec', text: 'Input Dokumen Kelengkapan. Aplikasi untuk mengunggah dokumen kelengkapan revisi anggaran. Gunakan aplikasi ini untuk input data dukung.' });
+chunks.push({ id: 'input-kelengkapan', kind: 'catalog', title: 'Input Dokumen Kelengkapan', url: 'https://siperi.id/unggah/', text: 'Input Dokumen Kelengkapan. Aplikasi untuk mengunggah dokumen kelengkapan revisi anggaran. Gunakan aplikasi ini untuk input data dukung.' });
 fs.writeFileSync(path.join(root, 'src/knowledge.json'), JSON.stringify({ version: '2026-12-22', chunks }));
 console.log(`${chunks.length} potongan dari buku, kartu pengetahuan, dan katalog publik; tidak mengambil dokumen privat.`);
