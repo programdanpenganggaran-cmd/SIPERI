@@ -269,11 +269,12 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
 </script>
 <script>
     let bootstrap = null;
+    let periodeDipilih = false; // pengguna sudah mengubah pilihan periode sendiri
+    let periodeTerbaru = false; // true setelah status buka/tutup diterima dari server
     let satkers = [];
     let campaigns = [];
     let overview = null;
     let busy = false;
-    let requirementMap = {};
     let selectedSatkerText = "";
     let overviewLoadToken = 0;
     const submitButtonDefaultText = "Unggah Dokumen";
@@ -497,8 +498,9 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
     });
 
     document.addEventListener("DOMContentLoaded", initApp);
-    campaignSelect.addEventListener("change", onCampaignChanged);
+    campaignSelect.addEventListener("change", function() { periodeDipilih = true; onCampaignChanged(); });
     showPreviousCampaigns.addEventListener("change", function() {
+      periodeDipilih = true;
       const previousId = campaignSelect.value;
       renderCampaignOptions(previousId);
       if (previousId !== campaignSelect.value) onCampaignChanged();
@@ -558,10 +560,59 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
 
     async function initApp() {
       try {
-        showStatus("info", "⏳ Memuat konfigurasi dan master satker...");
+        // Kunjungan berikutnya langsung memakai daftar terakhir di browser ini, sambil mengambil yang terbaru.
+        let lama = bacaSimpanan();
+        try { if (lama) pakaiBootstrap(lama); } catch (error) { lama = null; }
+        if (lama) {
+          showStatus("info", "Pilih satker sambil menunggu. Status periode sedang diperbarui...");
+        } else {
+          showStatus("info", "⏳ Memuat konfigurasi dan master satker...");
+        }
         const res = await withRetry(callBootstrap, 3);
         if (!res || !res.success) throw new Error((res && res.message) || "Bootstrap gagal.");
+        tulisSimpanan(res);
+        if (lama) segarkanBootstrap(res); else pakaiBootstrap(res);
+        periodeTerbaru = true;
+        updateUploadInputState();
+        if (!kodeSatker.value) showStatus("info", "Sistem siap. Pilih satker dan kategori dokumen.");
+      } catch (error) {
+        showStatus("error", formatError(error));
+      }
+    }
 
+    const KUNCI_SIMPANAN = "dukung-bootstrap-1";
+    function bacaSimpanan() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KUNCI_SIMPANAN));
+        return s && Date.now() - s.pada < 14 * 864e5 && s.isi.satkers.length && s.isi.campaigns.length ? s.isi : null;
+      } catch (error) { return null; }
+    }
+    function tulisSimpanan(res) {
+      try { localStorage.setItem(KUNCI_SIMPANAN, JSON.stringify({ pada: Date.now(), isi: Object.assign({}, res, { activeUserEmail: "" }) })); }
+      catch (error) { /* Tanpa simpanan, halaman tetap berjalan seperti biasa. */ }
+    }
+
+    // Data terbaru menggantikan simpanan tanpa menghapus satker dan isian yang sudah dipilih.
+    function segarkanBootstrap(res) {
+      const dipilih = campaignSelect.value, sebelum = JSON.stringify(campaigns);
+      bootstrap = res; satkers = res.satkers || [];
+      if (!uploaderName.value) uploaderName.value = res.activeUserEmail || "";
+      if (JSON.stringify(res.campaigns || []) === sebelum) return;
+      campaigns = res.campaigns || [];
+      if (!campaigns.length) throw new Error("Belum ada campaign aktif pada Config_V3.gs.");
+      const sudahMemilih = periodeDipilih || !!kodeSatker.value;
+      aturPeriodeSebelumnya(sudahMemilih ? showPreviousCampaigns.checked : undefined);
+      renderCampaignOptions(sudahMemilih ? dipilih : undefined);
+      if (kodeSatker.value && campaignSelect.value !== dipilih) return onCampaignChanged();
+      updateCampaignUi(); updateModeOptions(); updateModeUi();
+    }
+    function aturPeriodeSebelumnya(tampil) {
+      document.getElementById("previousCampaignsControl").hidden =
+        !campaigns.some(c => !c.open) || !campaigns.some(c => c.open);
+      showPreviousCampaigns.checked = tampil === undefined ? !campaigns.some(c => c.open) : tampil;
+    }
+
+    function pakaiBootstrap(res) {
         bootstrap = res;
         satkers = res.satkers || [];
         campaigns = res.campaigns || [];
@@ -576,10 +627,8 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
         uploaderName.value = res.activeUserEmail || "";
 
         if (!campaigns.length) throw new Error("Belum ada campaign aktif pada Config_V3.gs.");
-        document.getElementById("previousCampaignsControl").hidden =
-          !campaigns.some(c => !c.open) || !campaigns.some(c => c.open);
+        aturPeriodeSebelumnya();
         showPreviousCampaigns.disabled = false;
-        showPreviousCampaigns.checked = !campaigns.some(c => c.open);
         renderCampaignOptions();
 
         campaignSelect.disabled = false;
@@ -592,10 +641,6 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
         updateModeOptions();
         updateModeUi();
         updateUploadInputState();
-        showStatus("info", "Sistem siap. Pilih satker dan kategori dokumen.");
-      } catch (error) {
-        showStatus("error", formatError(error));
-      }
     }
 
     function currentCampaign() { return campaigns.find(c => c.id === campaignSelect.value) || null; }
@@ -702,14 +747,7 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
       try {
         showStatus("info", "⏳ Memuat status dokumen satker...");
 
-        // Ambil overview dan requirement secara paralel
-        const results = await Promise.all([
-          withRetry(() => callOverview(campaignId, code), 3),
-          withRetry(() => callRequirements(campaignId), 3)
-        ]);
-
-        const res = results[0];
-        const requirements = results[1];
+        const res = await withRetry(() => callOverview(campaignId, code), 3);
         if (loadToken !== overviewLoadToken || code !== kodeSatker.value || campaignId !== campaignSelect.value) return;
 
         if (!res || !res.success) {
@@ -719,22 +757,6 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
         }
 
         overview = res;
-
-        // Reset requirement map
-        requirementMap = {};
-
-        // Bentuk lookup berdasarkan CODE
-        (requirements || []).forEach(function(req) {
-          const code = String(req.code || "").trim().toUpperCase();
-
-          if (!code) return;
-
-          requirementMap[code] = {
-            required: String(req.required).toUpperCase() === "TRUE",
-            active: String(req.active).toUpperCase() === "TRUE",
-            documentName: req.documentName || ""
-          };
-        });
 
         renderOverview();
         rebuildCategoryDropdown();
@@ -749,7 +771,6 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
       } catch (error) {
         if (loadToken !== overviewLoadToken || code !== kodeSatker.value || campaignId !== campaignSelect.value) return;
         overview = null;
-        requirementMap = {};
 
         clearOverview("Status dokumen belum dapat dimuat.");
         rebuildCategoryDropdown();
@@ -914,7 +935,7 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
       const c = currentCampaign();
       const mode = processMode.value;
       const hasSatker = !!kodeSatker.value;
-      const campaignOpen = !!(c && c.open);
+      const campaignOpen = !!(c && c.open && periodeTerbaru);
       const baseReady = !busy && hasSatker && campaignOpen && !!overview;
       const categoryId = mode === "folder" ? folderCategory.value : subfolder.value;
       const category = c && (c.categories || []).find(item => item.id === categoryId);
@@ -1252,7 +1273,6 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
 
     function callBootstrap(){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getBootstrapData())}
     function callOverview(campaignId,code){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getSatkerOverviewV3(campaignId,code))}
-    function callRequirements(campaignId) {return new Promise((resolve, reject) => {google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).ADMIN_getRequirementListV38(campaignId);});}
     function callUpload(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).uploadFileToDriveV3(payload))}
     function callBeginFolder(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).beginFolderUploadV382(payload))}
     function callFolderFile(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).uploadFolderFileV382(payload))}
