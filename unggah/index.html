@@ -561,6 +561,8 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
     async function initApp() {
       try {
         // Kunjungan berikutnya langsung memakai daftar terakhir di browser ini, sambil mengambil yang terbaru.
+        // Server menyiapkan daftar berkas selagi satker dicari. Bila gagal, data satker tetap dibaca seperti biasa.
+        callSiapkan().catch(function() {});
         let lama = bacaSimpanan();
         try { if (lama) pakaiBootstrap(lama); } catch (error) { lama = null; }
         if (lama) {
@@ -1272,6 +1274,7 @@ window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
     function newRequestId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + "-" + Math.random().toString(36).slice(2)); }
 
     function callBootstrap(){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getBootstrapData())}
+    function callSiapkan(){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).siapkanDaftarBerkas())}
     function callOverview(campaignId,code){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getSatkerOverviewV3(campaignId,code))}
     function callUpload(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).uploadFileToDriveV3(payload))}
     function callBeginFolder(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).beginFolderUploadV382(payload))}
