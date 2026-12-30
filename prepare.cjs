@@ -34,7 +34,8 @@ fs.copyFileSync(path.join(__dirname, 'bidik', 'index.html'), path.join(directory
 // Input Dokumen Kelengkapan (siperi.id/unggah/). Dibangun dari Index.html repo Apps Script
 // dengan tools/akses-luar/bangun.cjs; jangan disunting langsung di sini.
 fs.mkdirSync(path.join(directory, 'unggah'), { recursive: true });
-fs.copyFileSync(path.join(__dirname, 'unggah', 'index.html'), path.join(directory, 'unggah', 'index.html'));
+// pdf.js + cek-ttd.mjs memeriksa ttd di browser pengunggah; halaman di script.google.com juga memuatnya dari sini.
+for (const file of ['index.html', 'cek-ttd.mjs', 'tabel-ba.mjs', 'pdf.min.mjs', 'pdf.worker.min.mjs', 'pdfjs-LICENSE.txt']) fs.copyFileSync(path.join(__dirname, 'unggah', file), path.join(directory, 'unggah', file));
 
 // KAWAL ATR/BPN (siperi.id/kawal/). Halaman dibangun dari kawal-src/build-static.cjs;
 // datanya tertutup di Worker telaah-api dan TIDAK boleh ikut terbit di situs ini.

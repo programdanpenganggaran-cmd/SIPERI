@@ -49,10 +49,17 @@
     .field-error{margin:7px 0 0;font-size:13px;line-height:1.5;color:var(--red-700)}
     #previousCampaignsControl{display:flex;align-items:center;gap:8px;min-height:44px}.checkbox-row{min-height:44px}
     [aria-invalid="true"]{border-color:var(--red-700)!important}
+    .drop-area{padding:14px;border:1.5px dashed #9db3c8;border-radius:12px;background:var(--gray-100)}.drop-area.siap{border-color:var(--blue-700);background:var(--blue-100)}
+    #fileSelectionList,#ttdList{max-height:340px;overflow-y:auto;scrollbar-color:#9db3c8 transparent;scrollbar-width:thin}
+    .item-kanan{display:flex;align-items:center;gap:12px;flex:none}.item-pesan{display:block;color:var(--red-700);white-space:pre-line}
+    .selected-files .item-status{font-weight:700}.selected-files .item-status.ok{color:var(--green-700)}.selected-files .item-status.gagal{color:var(--red-700)}.selected-files .item-status.kirim,.selected-files .item-status.ulang{color:var(--blue-700)}
+    .file-selection.sibuk .btn-kecil{display:none}@media(pointer:coarse){.btn-kecil{min-height:44px!important}}
+    .btn-kecil{min-height:32px;padding:4px 10px;border:1px solid #9db3c8;border-radius:8px;background:var(--white);color:var(--blue-800);font:600 12.5px/1.4 "Segoe UI",Arial,sans-serif;cursor:pointer}.btn-kecil:hover{background:var(--blue-100)}.btn-kecil[aria-pressed="true"]{background:var(--blue-800);border-color:var(--blue-800);color:var(--white)}
+    .ttd-tanya{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.ttd-semua{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:10px 0;padding:10px 12px;border:1px solid #efd897;border-radius:10px;background:var(--amber-100);font-size:13px;line-height:1.5}
     .file-selection{margin-top:20px;padding:16px;border:1px solid var(--gray-300);border-radius:12px;background:var(--gray-100)}
     .selection-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.selection-heading h3{margin:0;color:var(--blue-900);font-size:15px}
     .file-selection p{font-size:13px;color:var(--gray-700);line-height:1.6;margin:8px 0}
-    .selected-files{list-style:none;padding:0;margin:8px 0 0}.selected-files li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--gray-300);font-size:13px;line-height:1.5}.selected-files span{overflow-wrap:anywhere;min-width:0}.selected-files small{white-space:nowrap;color:var(--gray-600);font-size:12px}
+    .selected-files{list-style:none;padding:0;margin:8px 0 0}.selected-files li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--gray-300);font-size:13px;line-height:1.5}.selected-files li>span:first-child{overflow-wrap:anywhere;min-width:0}.selected-files small{white-space:nowrap;color:var(--gray-600);font-size:12px}
     .upload-progress{margin-top:16px;padding:16px;background:var(--blue-100);border-radius:12px;color:var(--blue-900)}.upload-progress label{font-weight:700;font-size:14px}.upload-progress progress{display:block;width:100%;height:14px;margin:12px 0;accent-color:var(--blue-700)}.upload-progress p{margin:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
     .upload-progress progress{appearance:none;border:0;border-radius:6px;overflow:hidden;background:#c4d8e9;color:var(--blue-700)}
     .upload-progress progress::-webkit-progress-bar{background:#c4d8e9;border-radius:6px}
@@ -61,6 +68,7 @@
     .status{white-space:pre-line;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12.5px;line-height:1.45}.status.hidden{display:none}.status.info{background:var(--blue-100);color:var(--blue-800);border:1px solid #cfe2f4}.status.success{background:var(--green-100);color:var(--green-700);border:1px solid #bfe1cd}.status.error{background:var(--red-100);color:var(--red-700);border:1px solid #efb9b9}
     .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(23,70,111,.22);border-top-color:var(--blue-700);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}
     .campaign-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:10.5px;font-weight:800;border:1px solid var(--gray-200);background:var(--gray-100);color:var(--gray-700)}.badge.test{background:var(--amber-100);border-color:#efd897;color:var(--amber-700)}.badge.prod{background:var(--green-100);border-color:#bfe1cd;color:var(--green-700)}
+    .badge.ttd{font-size:12px;font-weight:700;white-space:nowrap}#ttdBox h3{margin:0;color:var(--blue-900);font-size:15px}
     .status-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.status-pill{padding:6px 9px;border-radius:999px;font-size:11px;font-weight:750;background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200)}.status-pill.done{background:var(--green-100);color:var(--green-700);border-color:#c4e6d4}
     .table-wrap{overflow-x:auto;border:1px solid var(--gray-200);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:780px}th,td{padding:11px 12px;border-bottom:1px solid var(--gray-200);text-align:left;vertical-align:top;font-size:12.5px}th{background:#f7f9fb;color:var(--gray-700);font-size:11px;text-transform:uppercase;letter-spacing:.35px}tr:last-child td{border-bottom:0}.category-cell{color:var(--blue-800);font-weight:700}.file-cell{font-weight:650;color:var(--gray-950);word-break:break-word}.empty-state{padding:24px;text-align:center;color:var(--gray-600);font-size:13px}.readonly-note{margin:-8px 0 14px;font-size:12px;color:var(--gray-600)}.target-badge{display:inline-block;padding:7px 10px;border-radius:8px;background:#dbeefe;color:var(--blue-800);font-size:12px;font-weight:800;margin-bottom:10px}
     @media(max-width:760px){.page{width:min(100% - 18px,1080px);margin-top:12px}.header-card{align-items:flex-start;padding:18px;gap:12px}.logo-wrap{width:48px;min-width:48px;height:56px}.logo-wrap img{max-width:46px;max-height:54px}.header-copy{min-width:0}.header-copy h1{font-size:14px}.panel{padding:18px}.grid{grid-template-columns:1fr;gap:14px}.grid>*{min-width:0}.span-2{grid-column:span 1}.button-row{flex-direction:column}.table-wrap{overflow:visible;border:0}table{min-width:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody{display:block}tbody tr{display:block;border:1px solid var(--gray-300);border-radius:10px;padding:12px;margin-bottom:12px}tbody td{display:block;width:auto!important;padding:6px 0;border:0;overflow-wrap:anywhere}tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;line-height:1.5;font-weight:600;color:var(--gray-700);margin-bottom:2px}.checkbox-row{min-height:44px;align-items:center}.checkbox-row input{width:20px;height:20px;flex-shrink:0}.selected-files li{gap:8px}.status{overflow-wrap:anywhere}}
@@ -129,7 +137,10 @@
             </div>
             <div class="field span-2">
               <label class="required" for="fileInput">Pilih Berkas</label>
-              <input type="file" id="fileInput" multiple disabled>
+              <div id="dropArea" class="drop-area">
+                <input type="file" id="fileInput" multiple disabled aria-describedby="dropHint">
+                <div class="hint" id="dropHint">Bisa pilih banyak berkas sekaligus, atau tarik berkasnya ke kotak ini. Pilihan berikutnya akan ditambahkan ke daftar.</div>
+              </div>
               <div class="hint" id="fileLimitHint">Pastikan berkas yang dipilih benar-benar sesuai dengan kategori dokumen.</div>
             </div>
           </div>
@@ -214,6 +225,10 @@
       <div class="button-row"><button type="button" id="btnSubmit" class="btn-primary" disabled>Unggah Dokumen</button></div>
       <section id="uploadProgressBox" class="upload-progress" hidden aria-labelledby="uploadProgressLabel"><label id="uploadProgressLabel" for="uploadProgress">Kemajuan pengunggahan</label><progress id="uploadProgress" max="1" value="0" aria-describedby="uploadProgressText"></progress><p id="uploadProgressText" role="status"></p></section>
       <div id="uploadResult" class="status" role="status" aria-atomic="true" hidden></div>
+      <section id="ttdBox" class="file-selection" hidden aria-labelledby="ttdTitle">
+        <h3 id="ttdTitle">Cek tanda tangan</h3>
+        <p id="ttdSummary" role="status"></p><div id="ttdSemua" class="ttd-semua" hidden><span id="ttdSemuaTeks"></span><button id="ttdSemuaTombol" class="btn-kecil" type="button">Semuanya sudah ditandatangani</button></div><ul id="ttdList" class="selected-files"></ul><p id="ttdNote" hidden></p>
+      </section>
       <div id="status" class="status info" role="status" aria-atomic="true">Memuat sistem...</div>
     </main>
 
@@ -223,8 +238,8 @@
       <div id="categoryStatus" class="status-strip"></div>
       <div class="table-wrap">
         <table role="table" aria-label="Dokumen tersimpan pada satker terpilih">
-          <thead><tr role="row"><th scope="col" style="width:31%">Kategori</th><th scope="col">Nama File</th><th scope="col" style="width:18%">Pengunggah</th><th scope="col" style="width:17%">Tanggal Upload</th></tr></thead>
-          <tbody id="fileTableBody"><tr><td colspan="4" class="empty-state">Pilih satker untuk melihat dokumen.</td></tr></tbody>
+          <thead><tr role="row"><th scope="col" style="width:25%">Kategori</th><th scope="col">Nama File</th><th scope="col" style="width:15%">Tanda Tangan</th><th scope="col" style="width:16%">Pengunggah</th><th scope="col" style="width:14%">Tanggal Upload</th></tr></thead>
+          <tbody id="fileTableBody"><tr><td colspan="5" class="empty-state">Pilih satker untuk melihat dokumen.</td></tr></tbody>
         </table>
       </div>
       <div id="fileListNote" class="hint"></div>
@@ -232,6 +247,7 @@
   </div>
 
   <script>
+window.TTD_BASE = './'; // pdf.js dan cek-ttd.mjs disajikan di folder yang sama
 (function () {
   var URL_API = "https://script.google.com/macros/s/AKfycbzvBpZ_x2EGgGf6fBf2toq_4PuV1EoMbKhNT1BEmMr7xC03MaDT_r9YSRro052pGVugaQ/exec";
   function panggil(nama, args, ok, gagal) {
@@ -305,39 +321,113 @@
       document.getElementById("uploadResult").hidden = true;
       document.getElementById("uploadProgressBox").hidden = true;
     }
-    function updateFileSelection() {
-      const mode = processMode.value;
-      const input = mode === "folder" ? folderInput : fileInput;
-      const files = Array.from(input.files || []);
-      document.getElementById("fileSelection").hidden = !files.length;
-      const list = document.getElementById("fileSelectionList"); list.replaceChildren();
-      clearFieldError(input.id);
-      if (!files.length) return;
-      const bytes = files.reduce((sum, file) => sum + file.size, 0);
-      document.getElementById("fileSelectionSummary").textContent = files.length + " berkas dipilih · Total " + formatFileSize(bytes);
-      files.slice(0, 5).forEach(function(file) {
-        const row = document.createElement("li"), name = document.createElement("span"), size = document.createElement("small");
-        name.textContent = file.webkitRelativePath || file.name; size.textContent = formatFileSize(file.size);
-        row.append(name, size); list.appendChild(row);
+    // ====================================================
+    // PILIHAN BERKAS
+    // Berkas dipilih bertahap: pilihan berikutnya menambah daftar, tidak menggantikan.
+    // ====================================================
+    const TEKS_ITEM = { tunggu: "", kirim: "Mengirim...", ulang: "Mencoba lagi...", ok: "Tersimpan", gagal: "Gagal" };
+    const BARIS_TAMPIL = 100;
+    const pilihan = { berkas: [], folder: [] };
+
+    function daftarPilihan() { return processMode.value === "folder" ? pilihan.folder : pilihan.berkas; }
+    function kategoriTerpilih() { return overview && (overview.categories || []).find(item => item.id === subfolder.value); }
+    function itemBaru(file) { return { file: file, nama: file.webkitRelativePath || file.name, requestId: newRequestId(), status: "tunggu", pesan: "" }; }
+    function batasMb() { return bootstrap && bootstrap.maxFileSizeMb || (processMode.value === "folder" ? 10 : 35); }
+    function alasanTolak(file) {
+      // Format berkas diputuskan server; daftar ekstensi di halaman hanya saringan dialog pilih berkas.
+      return file.size > batasMb() * 1024 * 1024 ? "melebihi batas " + batasMb() + " MB" : "";
+    }
+    function masalahPilihan() {
+      const mode = processMode.value, items = daftarPilihan(), category = kategoriTerpilih();
+      const salah = items.find(item => alasanTolak(item.file));
+      if (salah) return salah.nama + " " + alasanTolak(salah.file) + ". Hapus dari daftar atau pilih ulang berkasnya.";
+      if (mode === "revisi" && items.length > 1) return "Revisi hanya menerima satu berkas pengganti.";
+      if (mode === "baru" && category && !category.allowMultipleFiles && items.length > 1) return "Kategori ini hanya menerima satu berkas.";
+      return "";
+    }
+    function tambahBerkas(files) {
+      const category = kategoriTerpilih(), ditolak = [];
+      const sah = files.filter(function(file) {
+        const alasan = alasanTolak(file);
+        if (alasan) ditolak.push(file.name + " (" + alasan + ")");
+        return !alasan;
       });
-      document.getElementById("fileSelectionNote").textContent = (files.length > 5 ? "Menampilkan 5 berkas pertama. " : "") + "Periksa tujuan dan nama berkas sebelum mengunggah. Validasi akhir dilakukan oleh sistem.";
-      const limit = bootstrap && bootstrap.maxFileSizeMb || (mode === "folder" ? 10 : 35);
-      const oversized = files.find(file => file.size > limit * 1024 * 1024);
-      const category = overview && (overview.categories || []).find(item => item.id === subfolder.value);
-      if (oversized) setFieldError(input.id, oversized.name + " melebihi batas " + limit + " MB per berkas. Pilih ulang berkas yang sesuai.");
-      else if (mode === "revisi" && files.length > 1) setFieldError(input.id, "Revisi hanya menerima satu berkas pengganti.");
-      else if (mode === "baru" && category && !category.allowMultipleFiles && files.length > 1) setFieldError(input.id, "Kategori ini hanya menerima satu berkas.");
+      const banyak = processMode.value === "baru" && category && category.allowMultipleFiles;
+      if (!banyak) pilihan.berkas = [];
+      sah.forEach(function(file) {
+        const sama = item => item.file.name === file.name && item.file.size === file.size && item.file.lastModified === file.lastModified;
+        if (!pilihan.berkas.some(sama)) pilihan.berkas.push(itemBaru(file));
+      });
+      samakanInput(); resetUploadFeedback(); updateFileSelection();
+      if (ditolak.length) setFieldError("fileInput", ditolak.length + " berkas tidak ditambahkan: " + ditolak.slice(0, 5).join(", ") + (ditolak.length > 5 ? ", dan lainnya" : "") + ".");
+    }
+    // Kolom berkas bawaan browser mengikuti daftar, supaya jumlah yang tertulis di sana benar.
+    function samakanInput() {
+      try {
+        const dt = new DataTransfer();
+        pilihan.berkas.forEach(item => dt.items.add(item.file));
+        fileInput.files = dt.files;
+      } catch (error) { if (!pilihan.berkas.length) fileInput.value = ""; }
+    }
+    function hapusItem(item) {
+      const i = pilihan.berkas.indexOf(item);
+      if (busy || i < 0) return;
+      pilihan.berkas.splice(i, 1); samakanInput(); updateFileSelection();
+      const tombol = document.querySelectorAll("#fileSelectionList button");
+      (tombol[Math.min(i, tombol.length - 1)] || fileInput).focus();
+    }
+    function ubahItem(item, status, pesan) {
+      item.status = status; item.pesan = pesan || "";
+      if (!item.el) return;
+      gambarItem(item);
+      const list = document.getElementById("fileSelectionList");
+      if (status === "kirim" && !list.matches(":hover, :focus-within")) list.scrollTop = item.el.offsetTop - list.offsetTop - 60;
+    }
+    function gambarItem(item) {
+      const el = item.el, tanda = el.querySelector(".item-status"), pesan = el.querySelector(".item-pesan");
+      tanda.textContent = TEKS_ITEM[item.status];
+      tanda.className = "item-status " + item.status;
+      pesan.textContent = item.pesan; pesan.hidden = !item.pesan;
+    }
+    function buatBaris(item) {
+      const el = document.createElement("li"), nama = document.createElement("span"), kanan = document.createElement("span");
+      const pesan = document.createElement("span"), size = document.createElement("small"), tanda = document.createElement("small");
+      nama.textContent = item.nama; pesan.className = "item-pesan"; nama.appendChild(pesan);
+      size.textContent = formatFileSize(item.file.size); kanan.className = "item-kanan";
+      kanan.append(tanda, size); tanda.className = "item-status"; el.append(nama, kanan);
+      if (processMode.value !== "folder") {
+        const hapus = document.createElement("button");
+        hapus.type = "button"; hapus.className = "btn-kecil"; hapus.textContent = "Hapus";
+        hapus.setAttribute("aria-label", "Hapus " + item.nama + " dari pilihan");
+        hapus.addEventListener("click", () => hapusItem(item)); kanan.appendChild(hapus);
+      }
+      item.el = el; return el;
+    }
+    function updateFileSelection() {
+      const input = processMode.value === "folder" ? folderInput : fileInput;
+      const items = daftarPilihan(), gagal = items.filter(i => i.status === "gagal").length;
+      document.getElementById("fileSelection").hidden = !items.length;
+      clearFieldError(input.id);
+      if (!busy) btnSubmit.textContent = gagal ? "Kirim Ulang " + items.filter(i => i.status !== "ok").length + " Berkas" : submitButtonDefaultText;
+      document.getElementById("fileSelectionList").replaceChildren(...items.slice(0, BARIS_TAMPIL).map(function(item) {
+        const el = item.el || buatBaris(item); gambarItem(item); return el;
+      }));
+      if (!items.length) return;
+      document.getElementById("fileSelectionSummary").textContent = items.length + " berkas dipilih · Total " + formatFileSize(items.reduce((sum, item) => sum + item.file.size, 0));
+      document.getElementById("fileSelectionNote").textContent = (items.length > BARIS_TAMPIL ? "Menampilkan " + BARIS_TAMPIL + " berkas pertama. " : "") + "Periksa tujuan dan nama berkas sebelum mengunggah. Validasi akhir dilakukan oleh sistem.";
+      const masalah = masalahPilihan();
+      if (masalah) setFieldError(input.id, masalah);
     }
     function beginUploadProgress(total) {
-      resetUploadFeedback();
+      resetUploadFeedback(); mulaiCekTtd();
       const progress = document.getElementById("uploadProgress"); progress.max = total; progress.value = 0;
       document.getElementById("uploadProgressBox").hidden = false;
       document.getElementById("uploadProgressText").textContent = "0 dari " + total + " berkas selesai diproses. Menyiapkan unggahan...";
       document.getElementById("uploadProgressBox").scrollIntoView({block:"nearest"});
     }
-    function updateUploadProgress(completed, total) {
+    function updateUploadProgress(completed, total, gagal) {
       const progress = document.getElementById("uploadProgress"); progress.max = total; progress.value = completed;
-      document.getElementById("uploadProgressText").textContent = completed + " dari " + total + " berkas selesai diproses. Konfirmasi diterima dari sistem.";
+      document.getElementById("uploadProgressText").textContent = completed + " dari " + total + " berkas sudah tersimpan." + (gagal ? " " + gagal + " gagal." : "");
     }
     function showUploadResult(type, message) {
       const result = document.getElementById("uploadResult");
@@ -346,14 +436,42 @@
       const progress = document.getElementById("uploadProgress");
       if (type === "success") progress.value = progress.max;
       else if (!progress.hasAttribute("value")) progress.value = progress.max;
-      document.getElementById("uploadProgressText").textContent = type === "success" ? "Proses selesai. Lihat ringkasan hasil di bawah." : "Proses berhenti. Periksa ringkasan hasil sebelum mencoba lagi.";
+      document.getElementById("uploadProgressText").textContent = type === "success" ? "Proses selesai. Lihat ringkasan hasil di bawah." : "Belum semua berkas tersimpan. Periksa ringkasan hasil di bawah.";
       showStatus(type, message);
     }
 
-    [fileInput, folderInput].forEach(input => input.addEventListener("change", updateFileSelection));
+    fileInput.addEventListener("change", function() {
+      const files = Array.from(fileInput.files || []);
+      if (files.length) tambahBerkas(files); else samakanInput(); // dialog dibatalkan: pilihan lama tetap
+    });
+    folderInput.addEventListener("change", function() {
+      pilihan.folder = Array.from(folderInput.files || []).map(itemBaru);
+      resetUploadFeedback(); updateFileSelection();
+    });
+
+    // Tarik dan lepas. Di luar kotaknya, berkas yang terlepas tidak boleh membuka PDF dan menghilangkan isian.
+    const dropArea = document.getElementById("dropArea");
+    ["dragover", "drop"].forEach(nama => window.addEventListener(nama, function(event) {
+      if (Array.from(event.dataTransfer && event.dataTransfer.types || []).includes("Files")) event.preventDefault();
+    }));
+    ["dragenter", "dragover"].forEach(nama => dropArea.addEventListener(nama, () => dropArea.classList.toggle("siap", !fileInput.disabled)));
+    dropArea.addEventListener("dragleave", function(event) { if (!dropArea.contains(event.relatedTarget)) dropArea.classList.remove("siap"); });
+    dropArea.addEventListener("drop", function(event) {
+      event.preventDefault(); dropArea.classList.remove("siap");
+      if (busy) return;
+      if (fileInput.disabled) return setFieldError("fileInput", "Pilih satker dan kategori dokumen dulu, lalu tarik lagi berkasnya.");
+      const isi = Array.from(event.dataTransfer.items || []);
+      if (isi.some(i => { const e = i.webkitGetAsEntry && i.webkitGetAsEntry(); return e && e.isDirectory; }))
+        return setFieldError("fileInput", "Folder diunggah lewat Jenis Pengunggahan \"Tambah Folder\". Di sini, tarik berkasnya saja.");
+      tambahBerkas(Array.from(event.dataTransfer.files || []));
+    });
+    window.addEventListener("beforeunload", function(event) {
+      if (busy || ttdBaris.some(b => !b.selesai) || ttdSimpan.length || ttdJawaban.size) { event.preventDefault(); event.returnValue = ""; }
+    });
     document.getElementById("clearSelectedFiles").addEventListener("click", function() {
       if (busy) return;
-      const input = processMode.value === "folder" ? folderInput : fileInput;
+      const folder = processMode.value === "folder", input = folder ? folderInput : fileInput;
+      pilihan[folder ? "folder" : "berkas"] = [];
       input.value = ""; updateFileSelection(); input.focus();
     });
     ["campaignSelect", "satkerSearch", "uploaderName", "subfolder", "folderCategory", "revisionTargetFile", "revisionReference", "revisionReason", "revisionConsent"].forEach(function(id) {
@@ -655,16 +773,17 @@
 
       const files = overview.files || [];
       if (!files.length) {
-        tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Belum ada file yang tersimpan pada campaign ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Belum ada file yang tersimpan pada campaign ini.</td></tr>';
       } else {
         files.forEach(function(file) {
           const tr = document.createElement("tr");
           tr.setAttribute("role", "row");
-          tr.innerHTML = '<td role="cell" data-label="Kategori" class="category-cell"></td><td role="cell" data-label="Nama berkas" class="file-cell"></td><td role="cell" data-label="Pengunggah"></td><td role="cell" data-label="Tanggal unggah"></td>';
+          tr.innerHTML = '<td role="cell" data-label="Kategori" class="category-cell"></td><td role="cell" data-label="Nama berkas" class="file-cell"></td><td role="cell" data-label="Tanda tangan"></td><td role="cell" data-label="Pengunggah"></td><td role="cell" data-label="Tanggal unggah"></td>';
           tr.children[0].textContent = file.category;
           tr.children[1].textContent = file.relativePath ? (file.relativePath + "/" + file.name) : file.name;
-          tr.children[2].textContent = file.uploader;
-          tr.children[3].textContent = file.uploadDate;
+          tr.children[2].appendChild(lencanaTtd(ttdHasil[file.requestId] || file.ttd, file.butuhTtd, file.name));
+          tr.children[3].textContent = file.uploader;
+          tr.children[4].textContent = file.uploadDate;
           tbody.appendChild(tr);
         });
       }
@@ -673,12 +792,14 @@
 
     function clearOverview(message) {
       document.getElementById("categoryStatus").innerHTML = "";
-      document.getElementById("fileTableBody").innerHTML = '<tr><td colspan="4" class="empty-state">' + escapeHtml(message || "") + '</td></tr>';
+      document.getElementById("fileTableBody").innerHTML = '<tr><td colspan="5" class="empty-state">' + escapeHtml(message || "") + '</td></tr>';
     }
 
     function rebuildCategoryDropdown() {
 
       const mode = processMode.value;
+      const sebelumnya = subfolder.dataset.mode === mode ? subfolder.value : "";
+      subfolder.dataset.mode = mode;
 
       subfolder.innerHTML = "";
 
@@ -731,6 +852,7 @@
           new Option(item.name, item.id)
         );
       });
+      if (candidates.some(item => item.id === sebelumnya)) subfolder.value = sebelumnya;
       refreshRevisionTargetOptions();
 
       subfolder.disabled =
@@ -745,10 +867,12 @@
     }
 
     function updateFolderCategoryDropdown() {
+      const sebelumnya = folderCategory.value;
       folderCategory.innerHTML = "";
       const c = currentCampaign();
       const categories = (c ? c.categories : []).filter(x => x.allowFolderUpload);
       categories.forEach(function(item) { folderCategory.add(new Option(item.name, item.id)); });
+      if (categories.some(item => item.id === sebelumnya)) folderCategory.value = sebelumnya;
       updateFolderTargetBadge();
     }
 
@@ -835,901 +959,163 @@
       else await submitSingleFile(c, code, uploader, mode);
     }
 
-    async function submitSingleFile(
-  campaign,
-  code,
-  uploader,
-  mode
-) {
-
-  const categoryId =
-    subfolder.value;
-
-
-  const selectedFiles =
-    Array.from(
-      fileInput.files || []
-    );
-  
-  const revisionTargetFileId =
-  mode === "revisi"
-    ? String(
-        document
-          .getElementById("revisionTargetFile")
-          .value || ""
-      ).trim()
-    : "";
-
-
-  if (!categoryId) {
-
-    return failField(
-      "subfolder",
-      "Pilih kategori dokumen terlebih dahulu."
-    );
-
-  }
-
-
-  if (!selectedFiles.length) {
-
-    return failField(
-      "fileInput",
-      "Pilih file yang akan diunggah."
-    );
-
-  }
-
-
-  const category =
-    (overview &&
-      overview.categories
-      ? overview.categories
-      : []
-    )
-    .find(function(item) {
-      return item.id === categoryId;
-    });
-
-
-// ======================================================
-// REVISI TETAP SATU FILE + WAJIB PILIH FILE LAMA
-// ======================================================
-
-  if (mode === "revisi") {
-
-    if (!revisionTargetFileId) {
-
-      return failField(
-        "revisionTargetFile",
-        "Pilih file lama yang akan direvisi."
-      );
-
-    }
-
-
-    if (selectedFiles.length !== 1) {
-
-      return failField(
-        "fileInput",
-        "Mode Revisi hanya dapat memproses satu file dalam satu kali pengunggahan."
-      );
-
-    }
-
-  }
-
-
-  // ======================================================
-  // KATEGORI SINGLE FILE
-  // ======================================================
-
-  if (
-    mode === "baru" &&
-    selectedFiles.length > 1 &&
-    category &&
-    !category.allowMultipleFiles
-  ) {
-
-    return failField(
-      "fileInput",
-      "Kategori ini hanya menerima satu file."
-    );
-
-  }
-
-
-  // ======================================================
-  // VALIDASI UKURAN SEMUA FILE
-  // ======================================================
-
-  for (
-    let i = 0;
-    i < selectedFiles.length;
-    i++
-  ) {
-
-    const file =
-      selectedFiles[i];
-
-
-    if (
-      bootstrap &&
-      file.size >
-      bootstrap.maxFileSizeMb *
-      1024 *
-      1024
-    ) {
-
-      return failField(
-        "fileInput",
-        "File " +
-        file.name +
-        " melebihi batas " +
-        bootstrap.maxFileSizeMb +
-        " MB."
-      );
-
-    }
-
-  }
-
-
-  // ======================================================
-  // DATA REVISI
-  // ======================================================
-
-  let revisionApproval =
-    null;
-
-
-  if (mode === "revisi") {
-
-    const reference =
-      document
-        .getElementById(
-          "revisionReference"
-        )
-        .value
-        .trim();
-
-
-    const reason =
-      document
-        .getElementById(
-          "revisionReason"
-        )
-        .value
-        .trim();
-
-
-    const consent =
-      document
-        .getElementById(
-          "revisionConsent"
-        )
-        .checked;
-
-
-    if (!reason) return failField("revisionReason", "Jelaskan alasan penggantian dokumen.");
-    if (!consent) return failField("revisionConsent", "Centang pernyataan persetujuan sebelum mengunggah revisi.");
-
-
-    revisionApproval = {
-
-      reference:
-        reference,
-
-      reason:
-        reason,
-
-      consent:
-        consent
-
-    };
-
-  }
-
-
-  let uploaded = 0;
-
-  let duplicates = 0;
-
-
-  try {
-
-    beginUploadProgress(selectedFiles.length);
-    setBusy(
-      true,
-      "Menyiapkan " +
-      selectedFiles.length +
-      " file..."
-    );
-
-
-    // ====================================================
-    // UPLOAD BERURUTAN
-    // ====================================================
-
-    for (
-      let i = 0;
-      i < selectedFiles.length;
-      i++
-    ) {
-
-      const file =
-        selectedFiles[i];
-
-
-      showStatus(
-        "info",
-        "⏳ Mengunggah file " +
-        (i + 1) +
-        " / " +
-        selectedFiles.length +
-        "\n\n" +
-        file.name +
-        "\n" +
-        formatFileSize(
-          file.size
-        ) +
-        "\n\nJangan tutup atau muat ulang halaman."
-      );
-
-
-      const fileData =
-        await readFileAsBase64(
-          file
-        );
-
-
-      // Request ID HARUS berbeda
-      // untuk setiap file.
-      const requestId =
-        newRequestId();
-
-
-      const payload = {
-
-        campaignId:
-          campaign.id,
-
-        kodeSatker:
-          code,
-
-        uploaderName:
-          uploader,
-
-        mode:
-          mode,
-
-        categoryId:
-          categoryId,
-
-        revisionTargetFileId:
-          revisionTargetFileId,
-
-        revisionApproval:
-          revisionApproval,
-
-        requestId:
-          requestId,
-
-        file:
-          fileData
-
-      };
-
-
-      const res =
-        await withUploadRetry(
-
-          function() {
-            return callUpload(
-              payload
-            );
+    async function submitSingleFile(campaign, code, uploader, mode) {
+      const categoryId = subfolder.value;
+      const category = kategoriTerpilih();
+      const revisionTargetFileId = mode === "revisi" ? String(document.getElementById("revisionTargetFile").value || "").trim() : "";
+      const items = pilihan.berkas;
+
+      if (!categoryId) return failField("subfolder", "Pilih kategori dokumen terlebih dahulu.");
+      if (!items.length) return failField("fileInput", "Pilih file yang akan diunggah.");
+      if (mode === "revisi" && !revisionTargetFileId) return failField("revisionTargetFile", "Pilih file lama yang akan direvisi.");
+      const masalah = masalahPilihan();
+      if (masalah) return failField("fileInput", masalah);
+
+      let revisionApproval = null;
+      if (mode === "revisi") {
+        const reference = document.getElementById("revisionReference").value.trim();
+        const reason = document.getElementById("revisionReason").value.trim();
+        const consent = document.getElementById("revisionConsent").checked;
+        if (!reason) return failField("revisionReason", "Jelaskan alasan penggantian dokumen.");
+        if (!consent) return failField("revisionConsent", "Centang pernyataan persetujuan sebelum mengunggah revisi.");
+        revisionApproval = { reference: reference, reason: reason, consent: consent };
+      }
+
+      siapkanItem(items, [campaign.id, code, categoryId, mode].join("|"));
+      beginUploadProgress(items.length);
+      setBusy(true, "Mengunggah " + items.length + " berkas. Jangan tutup atau muat ulang halaman.");
+      let hasil;
+      try {
+        hasil = await kirimSemua(items, {
+          bersamaan: mode === "baru" && category && category.unggahBersamaan || 1,
+          // Berkas pertama dikirim sendiri supaya folder tujuan di Drive sudah pasti ada.
+          sendiri: items.slice(0, 1),
+          kirim: async function(item, onRetry) {
+            const payload = {
+              campaignId: campaign.id, kodeSatker: code, uploaderName: uploader, mode: mode,
+              categoryId: categoryId, revisionTargetFileId: revisionTargetFileId,
+              revisionApproval: revisionApproval, requestId: item.requestId,
+              file: await readFileAsBase64(item.file)
+            };
+            return withUploadRetry(() => callUpload(payload), 4, onRetry);
           },
-
-          4,
-
-          function(
-            attempt,
-            maxAttempts
-          ) {
-
-            showStatus(
-              "info",
-              "⏳ Memverifikasi file " +
-              (i + 1) +
-              " / " +
-              selectedFiles.length +
-              "\n\n" +
-              file.name +
-              "\n\nPercobaan " +
-              attempt +
-              " / " +
-              maxAttempts
-            );
-
-          }
-
-        );
-
-
-      if (
-        !res ||
-        !res.success
-      ) {
-
-        throw new Error(
-          "File ditolak: " +
-          file.name +
-          "\n\n" +
-          (
-            (res && res.message) ||
-            "File tidak memenuhi ketentuan kategori."
-          )
-        );
-
-      }
-
-
-      if (
-        res.duplicateRequest
-      ) {
-
-        duplicates++;
-
-      } else {
-
-        uploaded++;
-
-      }
-
-      updateUploadProgress(uploaded + duplicates, selectedFiles.length);
-
+          tersimpan: item => antreCekTtd(item.file, item.requestId, category && category.butuhTtd)
+        });
+      } finally { akhiriUnggahan("berkas", hasil); }
+      if (hasil.selesai) clearRevisionForm();
+      laporkanHasil(hasil, "✅ Pengunggahan selesai.");
+      // Kolom sudah bisa dipakai lagi selagi daftar dokumen dimuat ulang.
+      await refreshOverviewAsync();
     }
-
-
-    // ====================================================
-    // SELESAI
-    // ====================================================
-
-    fileInput.value = "";
-    updateFileSelection();
-
-    clearRevisionForm();
-
-
-    showUploadResult(
-      "success",
-
-      "✅ Pengunggahan selesai." +
-
-      "\n\nTotal dipilih: " +
-      selectedFiles.length +
-
-      "\nBerhasil: " +
-      uploaded +
-
-      (
-        duplicates
-          ? "\nSudah tersimpan: " +
-            duplicates
-          : ""
-      )
-    );
-
-
-    await refreshOverviewAsync();
-
-
-  } catch (error) {
-
-    showUploadResult(
-      "error",
-
-      "Upload berhenti sebelum seluruh file selesai." +
-
-      "\n\nFile berhasil: " +
-      uploaded +
-
-      "\nFile lainnya yang sudah berhasil tetap tersimpan." +
-
-      "\n\n" +
-      formatError(
-        error
-      )
-    );
-
-
-  } finally {
-
-    setBusy(false);
-
-  }
-
-}
 
     async function submitFolderUpload(campaign, code, uploader) {
+      const categoryId = folderCategory.value;
+      const items = pilihan.folder;
+      if (!categoryId) return failField("folderCategory", "Pilih kategori tujuan folder.");
+      if (!items.length) return failField("folderInput", "Pilih satu folder dari Explorer.");
+      const rootFolderName = (items[0].file.webkitRelativePath || "").split("/")[0];
+      if (!rootFolderName) return failField("folderInput", "Nama folder sumber tidak dapat dibaca browser.");
+      const masalah = masalahPilihan();
+      if (masalah) return failField("folderInput", masalah);
+      const category = overview && (overview.categories || []).find(item => item.id === categoryId);
 
-      const categoryId =
-        folderCategory.value;
-
-      const files =
-        Array.from(
-          folderInput.files || []
-        );
-
-      if (!categoryId) {
-        return failField(
-          "folderCategory",
-          "Pilih kategori tujuan folder."
-        );
-      }
-
-      if (!files.length) {
-        return failField(
-          "folderInput",
-          "Pilih satu folder dari Explorer."
-        );
-      }
-
-      // ----------------------------------------------------------
-      // ROOT FOLDER
-      // ----------------------------------------------------------
-
-      const firstPath =
-        files[0].webkitRelativePath || "";
-
-      const rootFolderName =
-        firstPath.split("/")[0];
-
-      if (!rootFolderName) {
-        return failField(
-          "folderInput",
-          "Nama folder sumber tidak dapat dibaca browser."
-        );
-      }
-
-      // ----------------------------------------------------------
-      // CEK UKURAN SEBELUM MULAI
-      // ----------------------------------------------------------
-
-      const maxBytes =
-        bootstrap &&
-        bootstrap.maxFileSizeMb
-          ? bootstrap.maxFileSizeMb *
-            1024 *
-            1024
-          : 10 *
-            1024 *
-            1024;
-
-      const oversized =
-        files.find(function(file) {
-          return file.size > maxBytes;
-        });
-
-      if (oversized) {
-
-        failField(
-          "folderInput",
-
-          "Upload dibatalkan sebelum dimulai.\n" +
-
-          "File melebihi batas " +
-          (bootstrap &&
-          bootstrap.maxFileSizeMb
-            ? bootstrap.maxFileSizeMb
-            : 10) +
-
-          " MB:\n" +
-
-          (oversized.webkitRelativePath ||
-            oversized.name)
-        );
-
-        return;
-      }
-
-      // ----------------------------------------------------------
-      // SESSION
-      // ----------------------------------------------------------
-
-      let sessionId = "";
-
-      let uploaded = 0;
-      let skipped = 0;
-      let failed = 0;
-
-      const startedAt =
-        Date.now();
-
+      siapkanItem(items, [campaign.id, code, categoryId, "folder"].join("|"));
+      const sisa = items.filter(item => item.status !== "ok");
+      beginUploadProgress(items.length);
+      setBusy(true, "Mengunggah folder " + rootFolderName + ". Jangan tutup atau muat ulang halaman.");
+      let hasil = null, galat = null;
       try {
-
-        beginUploadProgress(files.length);
-
-        // --------------------------------------------------------
-        // BEGIN
-        // --------------------------------------------------------
-
-        setBusy(
-          true,
-          "Menyiapkan folder tujuan...\n" +
-          "Jumlah file: " +
-          files.length
-        );
-
-        const beginRequestId =
-          newRequestId();
-
-        const begin =
-          await withUploadRetry(
-            function() {
-              return callBeginFolder({
-                campaignId:
-                  campaign.id,
-
-                categoryId:
-                  categoryId,
-
-                kodeSatker:
-                  code,
-
-                uploaderName:
-                  uploader,
-
-                rootFolderName:
-                  rootFolderName,
-
-                requestId:
-                  beginRequestId
-              });
-            },
-            3,
-            function(
-              attempt,
-              maxAttempts
-            ) {
-              showStatus(
-                "info",
-
-                "⏳ Menyiapkan folder...\n" +
-                "Percobaan " +
-                attempt +
-                "/" +
-                maxAttempts
-              );
-            }
-          );
-
-        if (
-          !begin ||
-          !begin.success
-        ) {
-          throw new Error(
-            (begin &&
-              begin.message) ||
-            "Gagal menyiapkan folder."
-          );
-        }
-
-        sessionId =
-          begin.sessionId;
-
-        // --------------------------------------------------------
-        // UPLOAD FILE SATU PER SATU
-        //
-        // TETAP SERIAL.
-        // Ini sengaja agar struktur subfolder Drive aman.
-        // Tetapi backend sudah FAST PATH.
-        // --------------------------------------------------------
-
-        for (
-          let i = 0;
-          i < files.length;
-          i++
-        ) {
-
-          const file =
-            files[i];
-
-          const number =
-            i + 1;
-
-          const relativePath =
-            file.webkitRelativePath ||
-            (
-              rootFolderName +
-              "/" +
-              file.name
-            );
-
-          // ------------------------------------------------------
-          // ESTIMASI WAKTU
-          // ------------------------------------------------------
-
-          let etaText = "";
-
-          if (uploaded > 0) {
-
-            const elapsed =
-              Date.now() -
-              startedAt;
-
-            const average =
-              elapsed /
-              uploaded;
-
-            const remaining =
-              files.length -
-              uploaded -
-              skipped;
-
-            const etaMs =
-              average *
-              remaining;
-
-            if (
-              etaMs > 1000
-            ) {
-
-              const etaSeconds =
-                Math.ceil(
-                  etaMs / 1000
-                );
-
-              if (
-                etaSeconds < 60
-              ) {
-
-                etaText =
-                  "\nPerkiraan sisa: " +
-                  etaSeconds +
-                  " detik";
-
-              } else {
-
-                const minutes =
-                  Math.floor(
-                    etaSeconds / 60
-                  );
-
-                const seconds =
-                  etaSeconds % 60;
-
-                etaText =
-                  "\nPerkiraan sisa: " +
-                  minutes +
-                  " m " +
-                  seconds +
-                  " dtk";
-              }
-            }
-          }
-
-          showStatus(
-            "info",
-
-            "⏳ Mengunggah folder: " +
-            number +
-            " / " +
-            files.length +
-
-            "\n" +
-
-            relativePath +
-
-            "\n\n" +
-
-            "Berhasil: " +
-            uploaded +
-
-            " | Dilewati: " +
-            skipped +
-
-            etaText +
-
-            "\n\n" +
-
-            "Jangan tutup atau muat ulang halaman."
-          );
-
-          // ------------------------------------------------------
-          // BACA FILE
-          // ------------------------------------------------------
-
-          const fileData =
-            await readFileAsBase64(
-              file
-            );
-
-          const payload = {
-
-            sessionId:
-              sessionId,
-
-            relativePath:
-              relativePath,
-
-            requestId:
-              newRequestId(),
-
-            file:
-              fileData
-          };
-
-          // ------------------------------------------------------
-          // UPLOAD + RETRY TERKONTROL
-          // ------------------------------------------------------
-
-          const res =
-            await withUploadRetry(
-
-              function() {
-                return callFolderFile(
-                  payload
-                );
-              },
-
-              3,
-
-              function(
-                attempt,
-                maxAttempts
-              ) {
-
-                showStatus(
-                  "info",
-
-                  "⏳ Memverifikasi file " +
-                  number +
-                  " / " +
-                  files.length +
-
-                  "\n" +
-
-                  relativePath +
-
-                  "\n\n" +
-
-                  "Percobaan " +
-                  attempt +
-                  " / " +
-                  maxAttempts +
-
-                  "\n\n" +
-
-                  "Jangan tutup halaman."
-                );
-              }
-            );
-
-          if (
-            !res ||
-            !res.success
-          ) {
-
-            throw new Error(
-              "File ditolak:\n" +
-              relativePath +
-              "\n\n" +
-              (
-                (res && res.message) ||
-                "File tidak lolos validasi."
-              )
-            );
-          }
-
-          if (
-            res.skipped
-          ) {
-            skipped++;
-          } else {
-            uploaded++;
-          }
-          updateUploadProgress(uploaded + skipped, files.length);
-        }
-
-        // --------------------------------------------------------
-        // FINISH
-        // --------------------------------------------------------
-
-        showStatus(
-          "info",
-          "⏳ Menyelesaikan upload folder...\n" +
-          "Memastikan sesi dan manifest selesai."
-        );
-
-        document.getElementById("uploadProgress").removeAttribute("value");
-        document.getElementById("uploadProgressText").textContent = "Semua berkas telah diproses. Menunggu konfirmasi penyelesaian sesi...";
-        const finish = await withUploadRetry(
-          function() {
-            return callFinishFolder(
-              sessionId
-            );
+        const beginRequestId = newRequestId();
+        const begin = await withUploadRetry(() => callBeginFolder({
+          campaignId: campaign.id, categoryId: categoryId, kodeSatker: code, uploaderName: uploader,
+          rootFolderName: rootFolderName, requestId: beginRequestId
+        }), 3);
+        if (!begin || !begin.success) throw new Error(begin && begin.message || "Gagal menyiapkan folder.");
+
+        // Satu berkas dari tiap subfolder dikirim lebih dulu, bergiliran, supaya tidak terbentuk
+        // subfolder ganda di Drive. Sisanya boleh bersamaan.
+        const folderSudah = new Set();
+        const sendiri = sisa.filter(function(item) {
+          const induk = item.nama.split("/").slice(0, -1).join("/");
+          if (folderSudah.has(induk)) return false;
+          folderSudah.add(induk); return true;
+        });
+        hasil = await kirimSemua(items, {
+          bersamaan: category && category.unggahBersamaan || 1,
+          sendiri: sendiri,
+          kirim: async function(item, onRetry) {
+            const payload = { sessionId: begin.sessionId, relativePath: item.nama, requestId: item.requestId, file: await readFileAsBase64(item.file) };
+            return withUploadRetry(() => callFolderFile(payload), 3, onRetry);
           },
-          3
-        );
-        if (!finish || !finish.success) throw new Error(finish && finish.message || "Penyelesaian sesi belum dikonfirmasi sistem.");
+          // Berkas yang dilanjutkan dari unggahan lama sudah punya hasil cek sendiri.
+          tersimpan: (item, res) => { if (!res.resumed) antreCekTtd(item.file, item.requestId, category && category.butuhTtd); }
+        });
+        if (hasil.selesai) {
+          document.getElementById("uploadProgress").removeAttribute("value");
+          document.getElementById("uploadProgressText").textContent = "Semua berkas telah diproses. Menunggu konfirmasi penyelesaian sesi...";
+          const finish = await withUploadRetry(() => callFinishFolder(begin.sessionId), 3);
+          if (!finish || !finish.success) throw new Error(finish && finish.message || "Penyelesaian sesi belum dikonfirmasi sistem.");
+        }
+      } catch (error) { galat = error; }
+      finally { akhiriUnggahan("folder", galat ? null : hasil); }
+      if (galat) showUploadResult("error", "Upload folder berhenti.\n\nBerkas yang sudah berhasil tetap tersimpan. Tekan tombol unggah untuk melanjutkan.\n\n" + formatError(galat));
+      else laporkanHasil(hasil, "✅ Upload folder selesai.");
+      await refreshOverviewAsync();
+    }
 
-        sessionId = "";
+    // Pilihan yang sama dikirim ulang dengan ID yang sama, sehingga server mengenali berkas yang
+    // ternyata sudah tersimpan. Tujuan berbeda berarti kiriman baru.
+    function siapkanItem(items, tujuan) {
+      items.forEach(function(item) {
+        if (item.tujuan !== tujuan) { item.tujuan = tujuan; item.requestId = newRequestId(); item.status = "tunggu"; }
+        if (item.status !== "ok") { item.status = "tunggu"; item.pesan = ""; }
+      });
+    }
 
-        folderInput.value = "";
-        updateFileSelection();
+    /**
+     * Mengirim daftar berkas. Yang gagal tidak menghentikan yang lain, kecuali tiga berturut-turut
+     * (biasanya jaringan putus atau periode ditutup). Bila server sibuk, jumlah kiriman bersamaan dikurangi.
+     */
+    async function kirimSemua(items, opsi) {
+      let aktif = opsi.bersamaan, beruntun = 0, dobel = 0;
+      const maju = function() {
+        updateUploadProgress(items.filter(i => i.status === "ok").length, items.length, items.filter(i => i.status === "gagal").length);
+      };
+      const satu = async function(item) {
+        ubahItem(item, "kirim");
+        try {
+          const res = await opsi.kirim(item, function() { aktif = Math.max(1, aktif - 1); ubahItem(item, "ulang"); });
+          if (!res || !res.success) throw new Error(res && res.message || "Berkas tidak memenuhi ketentuan kategori.");
+          if (res.duplicateRequest || res.skipped) dobel++;
+          beruntun = 0; ubahItem(item, "ok"); opsi.tersimpan(item, res);
+        } catch (error) { beruntun++; ubahItem(item, "gagal", formatError(error)); }
+        maju();
+      };
+      maju();
+      const antre = items.filter(i => i.status !== "ok" && !opsi.sendiri.includes(i));
+      for (const item of opsi.sendiri) { if (beruntun >= 3) break; if (item.status !== "ok") await satu(item); }
+      await Promise.all(Array.from({ length: opsi.bersamaan }, async function(_, n) {
+        while (beruntun < 3 && n < aktif && antre.length) await satu(antre.shift());
+      }));
+      const hitung = status => items.filter(i => i.status === status).length;
+      const hasil = { total: items.length, ok: hitung("ok"), dobel: dobel, gagal: hitung("gagal"), belum: hitung("tunggu") };
+      hasil.selesai = hasil.ok === hasil.total;
+      return hasil;
+    }
 
-        // --------------------------------------------------------
-        // SUCCESS
-        // --------------------------------------------------------
-
-        const total =
-          uploaded +
-          skipped;
-
-        showUploadResult(
-          "success",
-
-          "✅ Upload folder selesai.\n\n" +
-
-          "Total file: " +
-          files.length +
-
-          "\nBerhasil: " +
-          uploaded +
-
-          (
-            skipped
-              ? "\nDilewati: " +
-                skipped
-              : ""
-          ) +
-
-          "\nDiproses: " +
-          total
-        );
-
-        await refreshOverviewAsync();
-
-      } catch (error) {
-
-        failed =
-          files.length -
-          uploaded -
-          skipped;
-
-        showUploadResult(
-          "error",
-
-          "❌ Upload folder berhenti.\n\n" +
-
-          "File berhasil: " +
-          uploaded +
-
-          "\nFile dilewati: " +
-          skipped +
-
-          "\nFile belum diproses: " +
-          Math.max(
-            0,
-            failed
-          ) +
-
-          "\n\n" +
-
-          "File yang sudah berhasil tetap tersimpan.\n" +
-
-          formatError(
-            error
-          )
-        );
-
-      } finally {
-
-        setBusy(
-          false
-        );
-      }
+    // Berkas yang tersimpan keluar dari pilihan; yang gagal tinggal supaya bisa langsung dikirim ulang.
+    function akhiriUnggahan(jenis, hasil) {
+      if (jenis === "berkas") { pilihan.berkas = pilihan.berkas.filter(i => i.status !== "ok"); samakanInput(); }
+      else if (hasil && hasil.selesai) { pilihan.folder = []; folderInput.value = ""; }
+      setBusy(false);
+    }
+    function laporkanHasil(hasil, judul) {
+      const dobel = hasil.dobel ? "\nSudah tersimpan sebelumnya: " + hasil.dobel : "";
+      if (hasil.selesai) return showUploadResult("success", judul + "\n\nTotal dipilih: " + hasil.total + "\nBerhasil: " + hasil.ok + dobel);
+      showUploadResult("error", (hasil.belum ? "Pengunggahan berhenti karena beberapa berkas berturut-turut gagal." : "Sebagian berkas gagal terkirim.") +
+        "\n\nBerhasil: " + hasil.ok + (hasil.ok ? " (tetap tersimpan)" : "") + dobel + "\nGagal: " + hasil.gagal +
+        (hasil.belum ? "\nBelum dikirim: " + hasil.belum : "") +
+        "\n\nBerkas yang belum terkirim masih ada di daftar beserta alasannya. Tekan tombol unggah untuk mengirimnya lagi.");
     }
 
     function clearRevisionForm() {
@@ -1746,9 +1132,10 @@
   }
 
     function setBusy(isBusy, message) {
-      busy = isBusy;
+      busy = isBusy; tampilCekTtd();
       document.getElementById("uploadFields").setAttribute("aria-busy", String(isBusy));
       document.getElementById("clearSelectedFiles").disabled = isBusy;
+      document.getElementById("fileSelection").classList.toggle("sibuk", isBusy);
       ["revisionTargetFile", "revisionReference", "revisionReason", "revisionConsent"].forEach(id => document.getElementById(id).disabled = isBusy);
       btnSubmit.disabled = isBusy;
       btnSubmit.textContent = isBusy ? "Sedang Mengunggah..." : submitButtonDefaultText;
@@ -1870,6 +1257,158 @@
     function callBeginFolder(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).beginFolderUploadV382(payload))}
     function callFolderFile(payload){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).uploadFolderFileV382(payload))}
     function callFinishFolder(sessionId){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).finishFolderUploadV382(sessionId))}
+
+    function callPernyataanTtd(daftar){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).simpanPernyataanTtd(daftar))}
+    function callSimpanTtd(daftar){return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).simpanHasilCekTtd(daftar))}
+
+    // ====================================================
+    // CEK TANDA TANGAN
+    // Berjalan di browser ini setelah berkas diterima sistem, jadi tidak menahan unggahan
+    // dan dokumen tidak dikirim ke layanan lain. Hasilnya tidak pernah menolak berkas.
+    // ====================================================
+    const TTD_BASE = new URL(window.TTD_BASE || "https://siperi.id/unggah/", location.href).href;
+    const ttdHasil = {};      // requestId -> hasil, dipakai daftar dokumen sebelum server memuatnya
+    let ttdBaris = [];        // berkas pada unggahan terakhir
+    let ttdSimpan = [];       // hasil yang menunggu dikirim
+    const ttdJawaban = new Map(); // jawaban pengunggah yang menunggu dikirim
+    let ttdMengirim = false, ttdJadwal = 0;
+    let ttdAntrean = Promise.resolve();
+    let ttdModul = null;
+
+    function muatModulTtd() {
+      if (!ttdModul) {
+        ttdModul = Promise.all([import(TTD_BASE + "pdf.min.mjs"), import(TTD_BASE + "cek-ttd.mjs")]).then(function(m) {
+          m[0].GlobalWorkerOptions.workerSrc = TTD_BASE + "pdf.worker.min.mjs";
+          return { pdfjs: m[0], cekTtd: m[1].cekTtd };
+        });
+        ttdModul.catch(function() { ttdModul = null; });
+      }
+      return ttdModul;
+    }
+    function mulaiCekTtd() { ttdBaris = []; tampilCekTtd(); }
+    function antreCekTtd(file, requestId, butuhTtd) {
+      const butuh = Number(butuhTtd) || 0;
+      if (!butuh) return;
+      const baris = { nama: file.webkitRelativePath || file.name, pdf: /\.pdf$/i.test(file.name), requestId: requestId, butuh: butuh, hasil: null, selesai: false };
+      ttdBaris.push(baris); tampilCekTtd();
+      if (!baris.pdf) { baris.selesai = true; return tampilCekTtd(); }
+      ttdAntrean = ttdAntrean.then(async function() {
+        try {
+          const modul = await muatModulTtd();
+          const kerja = modul.cekTtd(modul.pdfjs, new Uint8Array(await file.arrayBuffer()), { butuh: butuh });
+          const r = await Promise.race([kerja, sleep(90000).then(() => ({ status: "PERLU_DICEK", jumlah: 0, jenis: "", rinci: ["waktu pemeriksaan habis"] }))]);
+          baris.hasil = ttdHasil[requestId] = { status: r.status, jumlah: r.jumlah, butuh: butuh, jenis: r.jenis };
+          ttdSimpan.push({ requestId: requestId, status: r.status, jumlah: r.jumlah, jenis: r.jenis, rinci: r.rinci.join("; ").slice(0, 300) });
+          jadwalkanKirimTtd();
+          // Daftar bisa termuat lebih dulu daripada hasil cek; segarkan bila berkasnya sudah tampil.
+          if (overview && (overview.files || []).some(f => f.requestId === requestId)) renderOverview();
+        } catch (error) { console.warn("Cek ttd dilewati:", error); }
+        baris.selesai = true; tampilCekTtd();
+        await sleep(30); // beri jeda supaya halaman tetap lancar saat berkasnya puluhan
+      });
+    }
+
+    // Berkas PDF yang tidak terbaca otomatis ditanyakan kepada pengunggahnya.
+    function perluTanya(b) { return b.selesai && b.pdf && (!b.hasil || b.hasil.status === "PERLU_DICEK"); }
+    function belumDijawab(b) { return perluTanya(b) && !(b.hasil && b.hasil.pernyataan); }
+    function jawabTtd(daftar, jawaban) {
+      daftar.forEach(function(b) {
+        b.hasil = ttdHasil[b.requestId] = Object.assign({ status: "PERLU_DICEK", jumlah: 0, butuh: b.butuh, jenis: "" }, b.hasil, { pernyataan: jawaban });
+        ttdJawaban.set(b.requestId, jawaban);
+      });
+      jadwalkanKirimTtd(); tampilCekTtd();
+      if (overview && (overview.files || []).some(f => daftar.some(b => b.requestId === f.requestId))) renderOverview();
+    }
+    // Hasil dikumpulkan sebentar lalu dikirim sekaligus, bukan satu permintaan per berkas.
+    function jadwalkanKirimTtd() {
+      if (!ttdJadwal) ttdJadwal = setTimeout(function() { ttdJadwal = 0; kirimHasilTtd(); }, 2500);
+    }
+    async function kirimHasilTtd() {
+      if (ttdMengirim) return jadwalkanKirimTtd();
+      ttdMengirim = true;
+      while (ttdSimpan.length) {
+        const kirim = ttdSimpan.splice(0, 50);
+        try { await withRetry(() => callSimpanTtd(kirim), 3); }
+        catch (error) { console.warn("Hasil cek ttd belum tersimpan:", error); }
+      }
+      while (ttdJawaban.size) {
+        const jawab = Array.from(ttdJawaban).slice(0, 50);
+        jawab.forEach(j => ttdJawaban.delete(j[0]));
+        try { await withRetry(() => callPernyataanTtd(jawab.map(j => ({ requestId: j[0], jawaban: j[1] }))), 3); }
+        catch (error) { console.warn("Pernyataan ttd belum tersimpan:", error); }
+      }
+      ttdMengirim = false;
+      if (ttdSimpan.length) jadwalkanKirimTtd();
+    }
+    function lencanaTtd(hasil, butuh, nama) {
+      const el = document.createElement("span");
+      if (!butuh) { el.textContent = "Tidak wajib"; return el; }
+      let jenis = "", teks = /\.pdf$/i.test(nama || "") ? "Belum dicek" : "Bukan PDF";
+      if (hasil && hasil.status === "ADA") { jenis = " prod"; teks = butuh > 1 ? butuh + " ttd lengkap" : "Ada ttd"; }
+      else if (hasil && hasil.status === "BELUM_LENGKAP") { jenis = " test"; teks = hasil.jumlah ? hasil.jumlah + " dari " + butuh + " ttd" : "Ttd belum ada"; }
+      else if (hasil && hasil.pernyataan === "SUDAH") { jenis = " prod"; teks = "Ada ttd (pernyataan)"; }
+      else if (hasil && hasil.pernyataan === "BELUM") { jenis = " test"; teks = "Ttd belum ada"; }
+      else if (hasil) teks = "Belum terbaca otomatis";
+      el.className = "badge ttd" + jenis; el.textContent = teks;
+      return el;
+    }
+    function tampilCekTtd() {
+      document.getElementById("ttdBox").hidden = !ttdBaris.length;
+      if (!ttdBaris.length) return;
+      const berjalan = busy || ttdBaris.some(b => !b.selesai);
+      const lengkap = b => b.hasil && (b.hasil.status === "ADA" || (b.hasil.status === "PERLU_DICEK" && b.hasil.pernyataan === "SUDAH"));
+      const ada = ttdBaris.filter(lengkap).length, tanya = ttdBaris.filter(belumDijawab);
+      const kurang = ttdBaris.some(b => b.hasil && (b.hasil.status === "BELUM_LENGKAP" || (b.hasil.status === "PERLU_DICEK" && b.hasil.pernyataan === "BELUM")));
+      const ringkas = berjalan ? "Berkas sudah diterima. Tanda tangannya sedang diperiksa."
+        : tanya.length ? "Tanda tangan di " + tanya.length + " berkas belum bisa dibaca otomatis. Jawab pertanyaannya di bawah."
+        : ada === ttdBaris.length ? "Tanda tangan ditemukan di semua berkas."
+        : "Tanda tangan lengkap di " + ada + " dari " + ttdBaris.length + " berkas.";
+      const summary = document.getElementById("ttdSummary");
+      if (summary.textContent !== ringkas) summary.textContent = ringkas;
+      document.getElementById("ttdSemua").hidden = tanya.length < 2;
+      document.getElementById("ttdSemuaTeks").textContent = tanya.length + " berkas menunggu jawabanmu.";
+
+      // Unggahan besar: tampilkan yang perlu diperhatikan saja.
+      const tampil = ttdBaris.length <= 5 ? ttdBaris : ttdBaris.filter(b => b.selesai && !(b.hasil && b.hasil.status === "ADA")).slice(0, BARIS_TAMPIL);
+      const list = document.getElementById("ttdList");
+      tampil.forEach(gambarTtd);
+      // Baris tidak dipasang ulang bila isinya sama, supaya fokus keyboard tidak hilang.
+      if (list.children.length !== tampil.length || tampil.some((b, i) => list.children[i] !== b.el)) list.replaceChildren(...tampil.map(b => b.el));
+      const note = document.getElementById("ttdNote");
+      note.hidden = berjalan || !(kurang || tanya.length);
+      note.textContent = [
+        kurang ? "Semua berkas tetap tersimpan. Jika ada yang memang belum ditandatangani, kirim gantinya lewat mode Revisi." : "",
+        tanya.length ? "Berkas yang tidak dijawab akan dilihat oleh admin." : ""
+      ].filter(Boolean).join(" ");
+    }
+    function gambarTtd(b) {
+      if (!b.el) {
+        b.el = document.createElement("li");
+        const kiri = document.createElement("span"), kanan = document.createElement("span");
+        kiri.textContent = b.nama; b.el.append(kiri, kanan);
+      }
+      const kiri = b.el.children[0], kanan = b.el.children[1];
+      let tanda = lencanaTtd(b.hasil, b.butuh, b.nama);
+      if (!b.selesai) { tanda = document.createElement("small"); tanda.textContent = "Memeriksa..."; }
+      kanan.replaceChildren(tanda);
+      if (!perluTanya(b)) return;
+      if (!b.tanya) {
+        b.tanya = document.createElement("span"); b.tanya.className = "ttd-tanya";
+        b.tanya.setAttribute("role", "group"); b.tanya.setAttribute("aria-label", "Tanda tangan pada " + b.nama);
+        b.tanya.append(b.butuh > 1 ? "Sudah ada " + b.butuh + " tanda tangan?" : "Sudah ditandatangani?");
+        [["SUDAH", "Sudah"], ["BELUM", "Belum"]].forEach(function(p) {
+          const tombol = document.createElement("button");
+          tombol.type = "button"; tombol.className = "btn-kecil"; tombol.textContent = p[1]; tombol.dataset.jawaban = p[0];
+          tombol.addEventListener("click", () => jawabTtd([b], p[0])); b.tanya.appendChild(tombol);
+        });
+        kiri.appendChild(b.tanya);
+      }
+      b.tanya.querySelectorAll("button").forEach(t => t.setAttribute("aria-pressed", String(!!b.hasil && b.hasil.pernyataan === t.dataset.jawaban)));
+    }
+    document.getElementById("ttdSemuaTombol").addEventListener("click", function() {
+      jawabTtd(ttdBaris.filter(belumDijawab), "SUDAH");
+      document.querySelector("#ttdList .btn-kecil").focus();
+    });
 
     function showStatus(type,message){statusBox.className="status "+type;statusBox.textContent=message||""}
     function formatError(err){if(!err)return"Kesalahan tidak diketahui.";return typeof err==="string"?err:(err.message||String(err))}
